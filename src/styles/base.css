@@ -18,6 +18,14 @@
   --secondary-family: var(--font-diatype-expanded, system-ui, sans-serif);
   --secondary-medium: 500;
 
+  /* Footer */
+  --footer-mark-width: clamp(8rem, 16.3vw, 15rem);
+  --footer-tagline-size: clamp(1.75rem, 2.75vw, 2.5rem);
+  --footer-meta-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --footer-meta-size: 0.75rem;
+  --footer-meta-tracking: 0.04em;
+  --footer-wordmark-ratio: 12 / 1;
+
   /* Letter spacing */
   --letter-spacing-tight: -0.03em;
   --letter-spacing-normal: 0em;

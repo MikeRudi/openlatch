@@ -288,6 +288,8 @@ const { render = true, navOverlap = false } = Astro.props;
         padding: 0;
         gap: var(--space-4);
         font-size: var(--text-small);
+        pointer-events: none;
+        opacity: 0;
         & > li + li {
           border-top: 0;
         }
@@ -314,6 +316,9 @@ const { render = true, navOverlap = false } = Astro.props;
         display: flex;
         justify-content: flex-end;
         align-items: center;
+      }
+      .nav_inner {
+        max-width: none;
       }
     }
   }
