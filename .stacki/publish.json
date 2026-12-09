@@ -9,5 +9,14 @@
   },
   "buildScript": "build",
   "beforePublish": [],
-  "afterPublish": []
+  "afterPublish": [],
+  "publishedSite": {
+    "hosting": {
+      "provider": "vercel",
+      "organizationId": "team_VZXeRbUGlu7noJv0eEvGvmjA",
+      "projectId": "prj_cQHGNPxVOJylMqtpPrtpyGXChhFY"
+    },
+    "source": "discovered",
+    "url": "https://openlatch.vercel.app"
+  }
 }
