@@ -21,17 +21,17 @@ const { render = true } = Astro.props;
               Home
             </a>
           </li>
-          <li>
+          <li class="hide">
             <a class="footer_link" href="https://www.google.com">
               Product
             </a>
           </li>
-          <li>
+          <li class="hide">
             <a class="footer_link" href="https://www.google.com">
               Use cases
             </a>
           </li>
-          <li>
+          <li class="hide">
             <a class="footer_link" href="https://www.google.com">
               About us
             </a>
@@ -41,7 +41,7 @@ const { render = true } = Astro.props;
               Meet us
             </a>
           </li>
-          <li>
+          <li class="hide">
             <a class="footer_link" href="https://www.google.com">
               Docs
             </a>
@@ -220,6 +220,8 @@ const { render = true } = Astro.props;
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-3) var(--space-6);
+      justify-content: flex-start;
+      align-items: center;
     }
 
     .footer_copyright {
@@ -268,6 +270,9 @@ const { render = true } = Astro.props;
           gap: var(--space-3) var(--space-4);
         }
       }
+    }
+    .hide {
+      display: none;
     }
   }
 </style>
