@@ -164,11 +164,14 @@ const named = {
       justify-content: center;
       align-items: center;
       gap: var(--space-1);
-      padding: var(--space-2) var(--space-4);
+      padding-top: var(--space-2);
+      padding-bottom: var(--space-2);
+      padding-right: var(--space-3);
+      padding-left: var(--space-3);
       background-color: var(--button-background);
       color: var(--button-text);
       border: var(--border-width) solid var(--button-border);
-      border-radius: var(--radius-small);
+      border-radius: var(--radius-round);
       line-height: var(--line-height-medium);
       text-decoration: none;
       text-align: center;
@@ -176,6 +179,8 @@ const named = {
         background-color var(--hover-duration) var(--hover-ease),
         color var(--hover-duration) var(--hover-ease),
         border-color var(--hover-duration) var(--hover-ease);
+      font-size: var(--text-small);
+      font-weight: 500;
       @media (hover: hover) {
         &:hover:not(:disabled) {
           background-color: var(--button-background-hover);

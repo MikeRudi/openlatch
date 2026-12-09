@@ -13,15 +13,39 @@ export default defineConfig({
   ],
   fonts: [
     {
-      name: "Inter",
-      cssVariable: "--font-inter",
+      name: "PP Neue Montreal",
+      cssVariable: "--font-neue-montreal",
       provider: fontProviders.local(),
       options: {
         variants: [
           {
             weight: 400,
             style: "normal",
-            src: ["./src/assets/fonts/inter-regular.woff2"],
+            src: ["./src/assets/fonts/pp-neue-montreal-regular.woff2"],
+          },
+          {
+            weight: 500,
+            style: "normal",
+            src: ["./src/assets/fonts/pp-neue-montreal-medium.woff2"],
+          },
+          {
+            weight: 600,
+            style: "normal",
+            src: ["./src/assets/fonts/pp-neue-montreal-semibold.woff2"],
+          },
+        ],
+      },
+    },
+    {
+      name: "ABC Diatype Expanded",
+      cssVariable: "--font-diatype-expanded",
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            weight: 500,
+            style: "normal",
+            src: ["./src/assets/fonts/abc-diatype-expanded-medium.woff2"],
           },
         ],
       },

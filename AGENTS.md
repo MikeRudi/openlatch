@@ -4,6 +4,29 @@ This is **Lumos for Astro**, an Astro component framework styled with plain CSS
 and custom properties. Do not apply conventions from **Lumos for Webflow**.
 Project conventions live in `LUMOS.md` and `.agents/skills/`.
 
+For Stacki designer compatibility and the workflow learned from the user's
+training videos, read `docs/stacki-workflow.md` before changing pages,
+components, styles, or shared content.
+
+## Michael's workflow
+
+Adapted from `C:/Users/miker/OneDrive/Desktop/github repos/mharris-webflow/AGENTS.md`.
+
+- Michael builds the site in Stacki. Make only the changes he requests and preserve his existing layout, content, component bindings, and animation hooks.
+- Prefer file edits and background tools. Ask before taking over his mouse, keyboard, or foreground app, wait for his go-ahead, and tell him when control is released.
+- Keep this site self-contained. Reference code from other projects is a starting point to copy and adapt, never a live runtime dependency.
+- Keep code simple, with small named functions called from a clear site initializer. Group editable motion controls at the top of each behavior; use separate attributes for behavior hooks.
+- Prefer existing Lumos components and typography/spacing tokens. Mobile includes tablet; use this project's actual component breakpoints rather than Webflow's numbers. Keep one responsive component instead of separate desktop/mobile copies.
+- Start new GSAP motion with Michael's preferred `power1.in` ease unless the requested behavior calls for another. Preserve specifically chosen existing eases.
+- Test a new behavior when first adding it. For routine refinements, save promptly and let Michael judge the change; avoid repeated browser sessions or new tests unless he requests them or reports a failure. Give an early update when work will take more than two minutes.
+- GitHub/CDN loaders, jQuery startup, Webflow class attributes, and Webflow publishing rules are specific to the older project. Here, Astro bundles local scripts and styles and Lumos governs markup.
+
+Lenis lives in `src/scripts/site.js`, loaded by `BaseLayout.astro`. Its controls match Imprint Engine's `lerp: 0.1` and `wheelMultiplier: 0.7`, with native touch scrolling. It uses its own animation clock until GSAP is actually needed; when adding GSAP ScrollTrigger, synchronize the clocks instead of adding a second loop. Stacki design mode uses native scrolling. Use `data-lenis-prevent` on a region that should handle its own scrolling.
+
+## Stacki feedback
+
+Feedback Pins is installed in `.stacki/apps/feedback-pins/`. Read its `AGENTS.md` before working with comments. Use `node .stacki/apps/feedback-pins/feedback.mjs list --status all --json` to inspect saved feedback and its page/component context; data lives in `.stacki/app-data/feedback-pins.json`. Pins share specific feedback, not a continuous live view of the designer. Do not mark a thread resolved without Michael's confirmation or rewrite another person's comment.
+
 ## Development
 
 Start the dev server in background mode:

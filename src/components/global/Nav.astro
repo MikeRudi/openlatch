@@ -1,8 +1,9 @@
 ---
 import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
-import logo from "@/assets/logo/logo.svg";
 import { SITE_NAME } from "@/consts.ts";
+import Nav_Logo from '@/assets/logo/Nav Logo.svg';
+import Button from '@/components/Button.astro';
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -15,10 +16,10 @@ const { render = true, navOverlap = false } = Astro.props;
 ---
 
 {render && (
-  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]}>
+  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]} class="theme-dark">
     <div class="nav_inner">
       <a class="nav_logo" href="/" aria-label={SITE_NAME}>
-        <Icon src={logo} variant="full-width" />
+        <Icon src={Nav_Logo} variant="full-width" />
       </a>
       <button
         class="nav_toggle"
@@ -32,11 +33,16 @@ const { render = true, navOverlap = false } = Astro.props;
       <nav class="nav_menu" id="nav-menu" aria-label="Main">
         <div class="nav_menu_inner">
           <ul class="nav_links">
-            <NavLink href="/">Home</NavLink>
-            <NavLink href="/example-components">Example Components</NavLink>
+            <NavLink href="/">Product</NavLink>
+            <NavLink href="/example-components">Use cases</NavLink>
+            <NavLink href="/example-components">About us</NavLink>
+            <NavLink href="/example-components">Docs</NavLink>
           </ul>
         </div>
       </nav>
+      <div class="nav-btn-wrap">
+        <Button>Meet us</Button>
+      </div>
     </div>
   </header>
 )}
@@ -53,6 +59,9 @@ const { render = true, navOverlap = false } = Astro.props;
     }
     .nav_menu_inner {
       opacity: 1;
+    }
+    div {
+      box-sizing: content-box;
     }
   </style>
 </noscript>
@@ -133,7 +142,7 @@ const { render = true, navOverlap = false } = Astro.props;
     .nav_logo {
       display: flex;
       align-items: center;
-      width: 6.5rem;
+      width: 12rem;
       transition: opacity var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
@@ -286,9 +295,25 @@ const { render = true, navOverlap = false } = Astro.props;
 
       .nav_link {
         padding-block: 0;
+        letter-spacing:var(--letter-spacing-normal);
         &[aria-current="page"] {
           text-decoration: underline;
         }
+      }
+      .nav_wrap {
+        padding-right: var(--space-6);
+        padding-left: var(--space-6);
+        margin-left: var(--site-margin);
+        margin-right: var(--site-margin);
+        border-radius: var(--radius-main);
+        top: var(--site-margin);
+        margin-bottom: var(--site-margin);
+      }
+      .nav-btn-wrap {
+        width: 12rem;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
       }
     }
   }

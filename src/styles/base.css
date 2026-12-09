@@ -2,19 +2,21 @@
 :root {
   /* Swatches */
   --light-100: #ffffff;
-  --light-200: #ebebeb;
-  --light-300: #d9d9d9;
+  --light-200: #F5F2EF;
+  --light-300: #E4DBD1;
   --dark-700: #453e42;
   --dark-800: #2f2b2d;
-  --dark-900: #1f1d1e;
-  --brand-500: #c6fb50;
+  --dark-900: #1F1814;
+  --brand-500: #D6FDA4;
   --brand-text: var(--dark-900);
 
   /* Typography primitives */
-  --primary-family: var(--font-inter, system-ui, sans-serif);
+  --primary-family: var(--font-neue-montreal, system-ui, sans-serif);
   --primary-regular: 400;
   --primary-medium: 500;
-  --primary-bold: 700;
+  --primary-bold: 600;
+  --secondary-family: var(--font-diatype-expanded, system-ui, sans-serif);
+  --secondary-medium: 500;
 
   /* Letter spacing */
   --letter-spacing-tight: -0.03em;
@@ -42,7 +44,7 @@
 
   /* Radius */
   --radius-small: 0.5rem;
-  --radius-main: 1rem;
+  --radius-main: 1.25rem;
   --radius-round: 100vw;
 
   /* Fluid scale range */
@@ -55,7 +57,7 @@
   --max-width-full: 100%;
 
   /* Nav */
-  --nav-height: 5rem;
+  --nav-height: 4.125rem;
 
   /* Typography styles */
   --display: clamp(var(--display-min) / 16 * 1rem, ((var(--display-min) - ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--display-max) / 16 * 1rem);
@@ -181,7 +183,7 @@
   /* Site layout */
   --site-margin: clamp(var(--site-margin-min) / 16 * 1rem, ((var(--site-margin-min) - ((var(--site-margin-max) - var(--site-margin-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--site-margin-max) - var(--site-margin-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--site-margin-max) / 16 * 1rem);
   --site-margin-min: 16;
-  --site-margin-max: 48;
+  --site-margin-max: 24;
 
   --site-gutter: clamp(var(--site-gutter-min) / 16 * 1rem, ((var(--site-gutter-min) - ((var(--site-gutter-max) - var(--site-gutter-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--site-gutter-max) - var(--site-gutter-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--site-gutter-max) / 16 * 1rem);
   --site-gutter-min: 16;
@@ -231,7 +233,6 @@
 
 /* Color themes */
 :root,
-.theme-light,
 .theme-dark .theme-invert,
 .theme-brand .theme-invert {
   color-scheme: light;
@@ -267,6 +268,41 @@
   --link-text-hover: var(--text);
   --link-border-hover: var(--brand-500);
 }
+.theme-light {
+  color-scheme: light;
+
+  --background: var(--light-100);
+  --background-2: var(--light-200);
+  --background-3: var(--light-300);
+  --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
+  --text: var(--dark-900);
+  --text-2: color-mix(in lab, currentcolor 60%, transparent);
+  --border: color-mix(in lab, var(--text) 20%, transparent);
+  --heading-accent: color-mix(in srgb, var(--brand-500), black 20%);
+
+  --selection-background: var(--text);
+  --selection-text: var(--background);
+
+  --button-background: var(--brand-500);
+  --button-border: var(--button-background);
+  --button-text: var(--brand-text);
+  --button-background-hover: var(--text);
+  --button-border-hover: var(--button-background-hover);
+  --button-text-hover: var(--background);
+
+  --button-2-background: transparent;
+  --button-2-border: var(--border);
+  --button-2-text: var(--text);
+  --button-2-background-hover: var(--text);
+  --button-2-border-hover: var(--button-2-background-hover);
+  --button-2-text-hover: var(--background);
+
+  --link-text: var(--text);
+  --link-border: var(--border);
+  --link-text-hover: var(--text);
+  --link-border-hover: var(--brand-500);
+  background-color: var(--background-2);
+}
 
 .theme-dark,
 .theme-light .theme-invert {
@@ -300,8 +336,8 @@
 
   --link-text: var(--text);
   --link-border: var(--border);
-  --link-text-hover: var(--text);
-  --link-border-hover: var(--text);
+  --link-text-hover: var(--light-300);
+  --link-border-hover: var(--light-300);
 }
 
 .theme-brand {
