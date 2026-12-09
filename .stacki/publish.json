@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "defaultTarget": "all",
+  "githubAccount": "MikeRudi",
+  "hosting": {
+    "provider": "vercel",
+    "organizationId": "team_VZXeRbUGlu7noJv0eEvGvmjA",
+    "projectId": "prj_cQHGNPxVOJylMqtpPrtpyGXChhFY"
+  },
+  "buildScript": "build",
+  "beforePublish": [],
+  "afterPublish": []
+}

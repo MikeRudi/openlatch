@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "destinations": [
+    {
+      "id": "d-eaceddf2",
+      "label": "Staging",
+      "target": {
+        "kind": "vercel"
+      },
+      "buildScript": "build",
+      "beforePublish": [],
+      "afterPublish": []
+    }
+  ]
+}

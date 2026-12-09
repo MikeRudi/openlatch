@@ -25,6 +25,8 @@ Lenis lives in `src/scripts/site.js`, loaded by `BaseLayout.astro`. Its controls
 
 ## Stacki feedback
 
+The local `stacki-openlatch` MCP server is configured in Codex for this project, with read-only tools enabled. It runs `C:/Users/miker/Tools/stacki-mcp/dist/cli/stacki.cjs` through Node and pins the absolute OpenLatch project path. Its scope is project configuration and the documented CLI operations; it does not provide a live canvas or current designer selection. Configuration is not proof that the current chat has loaded it: verify tool availability after restarting Codex.
+
 Feedback Pins is installed in `.stacki/apps/feedback-pins/`. Read its `AGENTS.md` before working with comments. Use `node .stacki/apps/feedback-pins/feedback.mjs list --status all --json` to inspect saved feedback and its page/component context; data lives in `.stacki/app-data/feedback-pins.json`. Pins share specific feedback, not a continuous live view of the designer. Do not mark a thread resolved without Michael's confirmation or rewrite another person's comment.
 
 ## Development
