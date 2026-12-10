@@ -5,3 +5,7 @@
 @import "./base.css" layer(base);
 @import "./patterns.css" layer(patterns);
 @import "./utilities.css" layer(utilities);
+.middle{
+	margin-top: var(--space-8);
+	margin-bottom: var(--space-6);
+}

@@ -3,7 +3,6 @@
 }
 
 .text {
-  margin-top: var(--space-4);
   max-width: var(--_mw, none);
 }
 

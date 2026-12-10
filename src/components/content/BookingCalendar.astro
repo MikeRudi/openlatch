@@ -22,7 +22,7 @@ const {
     data-state="loading"
     {...rest}
   >
-    <div class="cal-booking_panel theme-dark">
+    <div class="cal-booking_panel">
       <div class="cal-booking_embed" data-cal-embed data-lenis-prevent />
       <div class="cal-booking_fallback">
         <p class="cal-booking_status" role="status" data-cal-status>
@@ -80,7 +80,7 @@ const {
         "cal-border-muted": token("--calendar-border"),
         "cal-border-booker": "transparent",
         "cal-border-booker-width": "0rem",
-        radius: token("--calendar-control-radius"),
+        radius: `calc(${token("--radius-main")} + 0.125rem)`,
       };
       if (!initialized) {
         cal("on", {
@@ -90,8 +90,8 @@ const {
             const frame = root.querySelector("iframe");
             if (frame) {
               frame.title = "Book a meeting with the OpenLatch founders";
-              frame.style.backgroundColor = token("--calendar-background");
-              frame.style.colorScheme = "dark";
+              frame.style.backgroundColor = "transparent";
+              frame.style.colorScheme = "light";
             }
           },
         });
@@ -110,7 +110,7 @@ const {
           calLink: root.dataset.calLink!,
           config: {
             layout: "month_view",
-            theme: "dark",
+            theme: "light",
             "ui.autoscroll": "false",
             iframeAttrs: {
               title: "Book a meeting with the OpenLatch founders",
@@ -119,13 +119,13 @@ const {
         });
       }
       cal("ui", {
-        theme: "dark",
+        theme: "light",
         layout: "month_view",
         hideEventTypeDetails: false,
-        colorScheme: "dark",
+        colorScheme: "light",
         ...{ disableAutoScroll: true },
         styles: {
-          body: { background: token("--calendar-background") },
+          body: { background: "transparent" },
           align: "left",
         },
         cssVarsPerTheme: { light: colors, dark: colors },
@@ -157,27 +157,16 @@ const {
       min-height: var(--calendar-min-height);
       border-radius: var(--radius-main);
       overflow: clip;
-      background-color: var(--calendar-background);
+      background-color: transparent;
       color: var(--calendar-text);
-      color-scheme: dark;
+      color-scheme: light;
     }
     .cal-booking_embed {
       width: 100%;
       min-width: 0;
     }
-    .cal-booking_attribution {
-      align-self: flex-start;
-      font-family: var(--primary-family);
-      font-size: var(--text-small);
-      font-weight: var(--primary-medium);
-      line-height: var(--line-height-huge);
-      color: var(--dark-900);
-      text-decoration: none;
-    }
-    .cal-booking_attribution:hover {
-      text-decoration: underline;
-    }
     .cal-booking_fallback {
+      background-color: var(--calendar-background);
       padding: var(--space-5);
       display: flex;
       flex-wrap: wrap;
