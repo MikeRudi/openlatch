@@ -2,9 +2,13 @@
   margin-bottom: var(--_margin-bottom);
 }
 
-.heading,
 .text {
-  margin-top: var(--_margin-top);
+  margin-top: var(--space-4);
+  max-width: var(--_mw, none);
+}
+
+.heading {
+  margin-top: var(--space-4);
   max-width: var(--_mw, none);
 }
 
@@ -89,6 +93,7 @@
   align-content: center;
   align-items: center;
   justify-content: var(--_alignment, start);
+  margin-top: var(--space-2);
 }
 
 .flex-horizontal-nowrap {
