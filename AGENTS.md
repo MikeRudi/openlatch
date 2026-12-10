@@ -21,7 +21,7 @@ Adapted from `C:/Users/miker/OneDrive/Desktop/github repos/mharris-webflow/AGENT
 - Test a new behavior when first adding it. For routine refinements, save promptly and let Michael judge the change; avoid repeated browser sessions or new tests unless he requests them or reports a failure. Give an early update when work will take more than two minutes.
 - GitHub/CDN loaders, jQuery startup, Webflow class attributes, and Webflow publishing rules are specific to the older project. Here, Astro bundles local scripts and styles and Lumos governs markup.
 
-Lenis lives in `src/scripts/site.js`, loaded by `BaseLayout.astro`. Its controls match Imprint Engine's `lerp: 0.1` and `wheelMultiplier: 0.7`, with native touch scrolling. It uses its own animation clock until GSAP is actually needed; when adding GSAP ScrollTrigger, synchronize the clocks instead of adding a second loop. Stacki design mode uses native scrolling. Use `data-lenis-prevent` on a region that should handle its own scrolling.
+Lenis lives in `src/scripts/site.js`, loaded by `BaseLayout.astro`. Its controls match Imprint Engine's `lerp: 0.1` and `wheelMultiplier: 0.7`, with native touch scrolling. It uses its own animation clock until GSAP is actually needed; when adding GSAP ScrollTrigger, synchronize the clocks instead of adding a second loop. Stacki design mode uses native scrolling. Pages can opt out through `BaseLayout` with `smoothScroll={false}`; the Meet us page does this so the Cal.com iframe uses native scrolling throughout. Use `data-lenis-prevent` on a region that should handle its own scrolling.
 
 ## Stacki feedback
 

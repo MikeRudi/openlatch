@@ -2,8 +2,8 @@
 import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import { SITE_NAME } from "@/consts.ts";
-import Nav_Logo from '@/assets/logo/Nav Logo.svg';
-import Button from '@/components/Button.astro';
+import Nav_Logo from "@/assets/logo/Nav Logo.svg";
+import Button from "@/components/Button.astro";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -16,7 +16,7 @@ const { render = true, navOverlap = false } = Astro.props;
 ---
 
 {render && (
-  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]} class="theme-dark">
+  <header class:list={["nav_wrap", "theme-dark", navOverlap && "nav-overlap"]}>
     <div class="nav_inner">
       <a class="nav_logo" href="/" aria-label={SITE_NAME}>
         <Icon src={Nav_Logo} variant="full-width" />
@@ -41,7 +41,7 @@ const { render = true, navOverlap = false } = Astro.props;
         </div>
       </nav>
       <div class="nav-btn-wrap">
-        <Button>Meet us</Button>
+        <Button href="/meet-us/">Meet us</Button>
       </div>
     </div>
   </header>
@@ -113,6 +113,9 @@ const { render = true, navOverlap = false } = Astro.props;
       z-index: 100;
       display: flex;
       justify-content: center;
+      width: var(--site-width);
+      max-width: calc(var(--max-width-large) - var(--site-margin) * 2);
+      margin-inline: auto;
       padding-inline: var(--site-margin);
       background-color: var(--background);
       color: var(--text);
@@ -126,7 +129,7 @@ const { render = true, navOverlap = false } = Astro.props;
 
     .nav_inner {
       width: 100%;
-      max-width: var(--max-width-main);
+      max-width: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -297,28 +300,24 @@ const { render = true, navOverlap = false } = Astro.props;
 
       .nav_link {
         padding-block: 0;
-        letter-spacing:var(--letter-spacing-normal);
+        letter-spacing: var(--letter-spacing-normal);
         &[aria-current="page"] {
           text-decoration: underline;
         }
       }
-      .nav_wrap {
-        padding-right: var(--space-6);
-        padding-left: var(--space-6);
-        margin-left: var(--site-margin);
-        margin-right: var(--site-margin);
-        border-radius: var(--radius-main);
-        top: var(--site-margin);
-        margin-bottom: var(--site-margin);
-      }
+
       .nav-btn-wrap {
         width: 12rem;
         display: flex;
         justify-content: flex-end;
         align-items: center;
       }
-      .nav_inner {
-        max-width: none;
+      .nav_wrap {
+        padding-inline: var(--space-6);
+        margin-inline: auto;
+        border-radius: var(--radius-main);
+        top: var(--site-margin);
+        margin-bottom: var(--site-margin);
       }
     }
   }

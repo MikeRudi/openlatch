@@ -1,0 +1,211 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Cal.com booking path, without the domain. */
+  calLink?: string;
+}
+const {
+  render = true,
+  calLink = "openlatch/founders",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && calLink && (
+  <div
+    class:list={["cal-booking_wrap", className]}
+    data-booking-calendar
+    data-cal-link={calLink}
+    data-state="loading"
+    {...rest}
+  >
+    <div class="cal-booking_panel theme-dark">
+      <div class="cal-booking_embed" data-cal-embed data-lenis-prevent />
+      <div class="cal-booking_fallback">
+        <p class="cal-booking_status" role="status" data-cal-status>
+          Loading live availability…
+        </p>
+        <a
+          class="cal-booking_link"
+          href={`https://cal.com/${calLink}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open the booking calendar ↗
+        </a>
+      </div>
+    </div>
+    <a
+      class="cal-booking_attribution"
+      href="https://go.cal.com/booking"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Cal.com
+    </a>
+  </div>
+)}
+
+<script>
+  import EmbedSnippet from "@calcom/embed-snippet";
+
+  function initBookingCalendars() {
+    const calendars = document.querySelectorAll<HTMLElement>(
+      "[data-booking-calendar]",
+    );
+    for (const [index, root] of calendars.entries()) {
+      const initialized = root.dataset.calInitialized === "true";
+      const mount = root.querySelector<HTMLElement>("[data-cal-embed]");
+      if (!mount) continue;
+      root.dataset.calInitialized = "true";
+      const namespace = `openlatch-founders-${index}`;
+      const Cal = EmbedSnippet("https://app.cal.com/embed/embed.js");
+      if (!initialized) Cal("init", namespace, { origin: "https://cal.com" });
+      const cal = Cal.ns[namespace];
+      const styles = getComputedStyle(root);
+      const token = (name: string) => styles.getPropertyValue(name).trim();
+      const colors = {
+        "cal-brand": token("--calendar-accent"),
+        "cal-brand-emphasis": token("--calendar-accent"),
+        "cal-brand-text": token("--calendar-accent-text"),
+        "cal-brand-accent": token("--calendar-accent-text"),
+        "cal-text": token("--calendar-text"),
+        "cal-text-emphasis": token("--calendar-text"),
+        "cal-text-subtle": token("--calendar-text-subtle"),
+        "cal-text-muted": token("--calendar-text-muted"),
+        "cal-text-inverted": token("--calendar-background"),
+        "cal-bg": token("--calendar-background"),
+        "cal-bg-emphasis": token("--calendar-surface-hover"),
+        "cal-bg-subtle": token("--calendar-surface"),
+        "cal-bg-muted": token("--calendar-background"),
+        "cal-bg-inverted": token("--calendar-text"),
+        "cal-border": token("--calendar-border"),
+        "cal-border-emphasis": token("--calendar-text-muted"),
+        "cal-border-subtle": token("--calendar-border"),
+        "cal-border-muted": token("--calendar-border"),
+        "cal-border-booker": "transparent",
+        "cal-border-booker-width": "0rem",
+        radius: token("--calendar-control-radius"),
+      };
+      if (!initialized) {
+        cal("on", {
+          action: "linkReady",
+          callback: () => {
+            root.dataset.state = "ready";
+            const frame = root.querySelector("iframe");
+            if (frame) {
+              frame.title = "Book a meeting with the OpenLatch founders";
+              frame.style.backgroundColor = token("--calendar-background");
+              frame.style.colorScheme = "dark";
+            }
+          },
+        });
+        cal("on", {
+          action: "linkFailed",
+          callback: () => {
+            root.dataset.state = "error";
+            const status = root.querySelector("[data-cal-status]");
+            if (status)
+              status.textContent =
+                "The calendar could not load. Open it directly to choose a time.";
+          },
+        });
+        cal("inline", {
+          elementOrSelector: mount,
+          calLink: root.dataset.calLink!,
+          config: {
+            layout: "month_view",
+            theme: "dark",
+            "ui.autoscroll": "false",
+            iframeAttrs: {
+              title: "Book a meeting with the OpenLatch founders",
+            },
+          },
+        });
+      }
+      cal("ui", {
+        theme: "dark",
+        layout: "month_view",
+        hideEventTypeDetails: false,
+        colorScheme: "dark",
+        ...{ disableAutoScroll: true },
+        styles: {
+          body: { background: token("--calendar-background") },
+          align: "left",
+        },
+        cssVarsPerTheme: { light: colors, dark: colors },
+      });
+    }
+  }
+
+  initBookingCalendars();
+  document.addEventListener("astro:page-load", initBookingCalendars);
+  if (import.meta.hot)
+    import.meta.hot.dispose(() =>
+      document.removeEventListener("astro:page-load", initBookingCalendars),
+    );
+</script>
+
+<style is:global>
+  @layer components {
+    .cal-booking_wrap {
+      width: var(--calendar-max-width);
+      max-width: 100%;
+      align-self: flex-start;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .cal-booking_panel {
+      min-width: 0;
+      min-height: var(--calendar-min-height);
+      border-radius: var(--radius-main);
+      overflow: clip;
+      background-color: var(--calendar-background);
+      color: var(--calendar-text);
+      color-scheme: dark;
+    }
+    .cal-booking_embed {
+      width: 100%;
+      min-width: 0;
+    }
+    .cal-booking_attribution {
+      align-self: flex-start;
+      font-family: var(--primary-family);
+      font-size: var(--text-small);
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-huge);
+      color: var(--dark-900);
+      text-decoration: none;
+    }
+    .cal-booking_attribution:hover {
+      text-decoration: underline;
+    }
+    .cal-booking_fallback {
+      padding: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-5);
+      align-items: center;
+      font-size: var(--text-small);
+    }
+    .cal-booking_wrap[data-state="ready"] .cal-booking_fallback {
+      display: none;
+    }
+    .cal-booking_wrap[data-state="error"] .cal-booking_embed {
+      display: none;
+    }
+    .cal-booking_status {
+      margin: 0;
+    }
+    .cal-booking_link {
+      color: var(--calendar-accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+</style>

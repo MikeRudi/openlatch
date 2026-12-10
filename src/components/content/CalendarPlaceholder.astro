@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import placeholder from "@/assets/graphics/lumos-background.svg";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Image source. Imports are optimized; `public/` files are served as-is. */
+  src?: ImageMetadata | string;
+}
+const {
+  render = true,
+  src = placeholder,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && src && (
+  <div class:list={["calendar-placeholder_wrap", className]} {...rest}>
+    <img
+      class="calendar-placeholder_image"
+      src={typeof src === "string" ? src : src.src}
+      width={1170}
+      height={382}
+      alt="Calendar placeholder — booking calendar to be added."
+      loading="lazy"
+    />
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .calendar-placeholder_wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--meet-us-calendar-ratio);
+      border-radius: var(--radius-main);
+      overflow: clip;
+      background-color: var(--dark-900);
+    }
+    .calendar-placeholder_image {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>

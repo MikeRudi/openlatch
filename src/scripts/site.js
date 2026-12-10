@@ -42,7 +42,9 @@ function cleanupSite() {
 function initSite() {
   cleanupSite();
   designing = document.documentElement.classList.contains("stacki-designer");
-  if (!designing) cleanupLenis = initLenis();
+  if (!designing && document.documentElement.dataset.smoothScroll !== "false") {
+    cleanupLenis = initLenis();
+  }
   editorWatcher.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],

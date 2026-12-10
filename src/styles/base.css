@@ -26,6 +26,30 @@
   --footer-meta-tracking: 0.04em;
   --footer-wordmark-ratio: 12 / 1;
 
+  /* Meet us */
+  --meet-us-height: 64.9375rem;
+  --meet-us-inset: clamp(1.5rem, calc(12.25vw - 3rem), 8rem);
+  --meet-us-radius: 2rem;
+  --meet-us-label-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --meet-us-label-size: 0.75rem;
+  --meet-us-badge-padding: 0.125rem;
+  --meet-us-badge-radius: 0.1875rem;
+  --meet-us-calendar-ratio: 1170 / 382;
+
+  /* Booking calendar */
+  --calendar-background: var(--dark-900);
+  --calendar-surface: color-mix(in srgb, var(--dark-900) 95%, var(--light-100));
+  --calendar-surface-hover: color-mix(in srgb, var(--dark-900) 88%, var(--light-100));
+  --calendar-text: var(--light-100);
+  --calendar-text-subtle: color-mix(in srgb, var(--light-100) 70%, var(--dark-900));
+  --calendar-text-muted: color-mix(in srgb, var(--light-100) 45%, var(--dark-900));
+  --calendar-border: color-mix(in srgb, var(--light-100) 14%, var(--dark-900));
+  --calendar-accent: var(--brand-500);
+  --calendar-accent-text: var(--brand-text);
+  --calendar-control-radius: var(--radius-small);
+  --calendar-min-height: 23.875rem;
+  --calendar-max-width: 65rem;
+
   /* Letter spacing */
   --letter-spacing-tight: -0.03em;
   --letter-spacing-normal: 0em;
@@ -61,7 +85,8 @@
 
   /* Max width */
   --max-width-small: 70rem;
-  --max-width-main: calc(var(--viewport-max) / 16 * 1rem);
+  --max-width-main: 90rem;
+  --max-width-large: 120rem;
   --max-width-full: 100%;
 
   /* Nav */

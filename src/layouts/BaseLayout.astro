@@ -5,12 +5,6 @@ import BaseHead from "@/components/utility/BaseHead.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 import Nav from "@/components/global/Nav.astro";
 import Footer from "@/components/global/Footer.astro";
-import Section from '@/components/wrapper/Section.astro';
-import ContentWrapper from '@/components/wrapper/ContentWrapper.astro';
-import Eyebrow from '@/components/typography/Eyebrow.astro';
-import Heading from '@/components/typography/Heading.astro';
-import ButtonWrapper from '@/components/wrapper/ButtonWrapper.astro';
-import Button from '@/components/Button.astro';
 import type { SeoProps } from "@/types.ts";
 
 type Props = SeoProps & {
@@ -22,19 +16,25 @@ type Props = SeoProps & {
    * `paddingTop="navoverlap"` to clear the bar.
    */
   navOverlap?: boolean;
+  /** Enable Lenis smooth scrolling on this page. */
+  smoothScroll?: boolean;
 };
 
 const {
   theme = "inherit",
   navOverlap = false,
+  smoothScroll = true,
   schemaType = "WebPage",
   ...seo
 } = Astro.props;
-const heading = "We build things that help people work smarter";
 ---
 
 <!doctype html>
-<html lang="en" class:list={[theme !== "inherit" && `theme-${theme}`]}>
+<html
+  lang="en"
+  class:list={[theme !== "inherit" && `theme-${theme}`]}
+  data-smooth-scroll={smoothScroll ? "true" : "false"}
+>
   <head>
     <BaseHead {...seo} schemaType={schemaType} />
     <slot name="head" />
@@ -43,42 +43,7 @@ const heading = "We build things that help people work smarter";
     <SkipLink />
     <Nav navOverlap={navOverlap} />
     <main id="main" tabindex="-1">
-      <slot><Section paddingTop="small" paddingBottom="small">
-          <ContentWrapper>
-            <Eyebrow>buttons</Eyebrow>
-            <Heading tag="h2" variant="h3" maxWidth={17}>
-              {heading}
-            </Heading>
-            <ButtonWrapper>
-              <Button href="/">Get started</Button>
-              <Button emphasis="secondary" element="button">
-                Get started
-              </Button>
-              <Button variant="link" element="button">
-                Get started
-              </Button>
-            </ButtonWrapper>
-            <ButtonWrapper>
-              <Button variant="arrow" direction="back" element="button" />
-              <Button variant="arrow" element="button" />
-              <Button variant="play" element="button" />
-              <Button variant="play" pressed={true} element="button" />
-              <Button variant="close" element="button" />
-            </ButtonWrapper>
-            <ButtonWrapper>
-              <Button
-                  variant="arrow"
-                  emphasis="secondary"
-                  direction="back"
-                  element="button"
-                />
-              <Button variant="arrow" emphasis="secondary" element="button" />
-              <Button variant="play" emphasis="secondary" element="button" />
-              <Button variant="play" emphasis="secondary" pressed element="button" />
-              <Button variant="close" emphasis="secondary" element="button" />
-            </ButtonWrapper>
-          </ContentWrapper>
-        </Section></slot>
+      <slot />
     </main>
     <Footer />
   </body>

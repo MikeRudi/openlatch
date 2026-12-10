@@ -787,6 +787,14 @@
   max-width: var(--max-width-small);
 }
 
+.max-width-main {
+  max-width: var(--max-width-main);
+}
+
+.max-width-large {
+  max-width: var(--max-width-large);
+}
+
 .max-width-full {
   max-width: var(--max-width-full);
 }

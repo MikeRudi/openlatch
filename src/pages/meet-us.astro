@@ -1,0 +1,44 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import MeetUs from "@/components/section/MeetUs.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import BookingCalendar from "@/components/content/BookingCalendar.astro";
+---
+
+<Layout theme="light" title="Meet us | OpenLatch" smoothScroll={false}>
+  <!-- Meet us -->
+  <MeetUs aria-labelledby="meet-us-title">
+    <ContentWrapper>
+      <Eyebrow variant="mono">Meet us</Eyebrow>
+      <Heading tag="h1" variant="h1" class="weight-regular" id="meet-us-title">
+        See your rules in action.
+      </Heading>
+      <Paragraph variant="main">
+        Bring the workflows you want to unlock or the use cases you need to
+        tackle. We’ll show you how OpenLatch connects business intent, runtime
+        control and execution evidence.
+      </Paragraph>
+    </ContentWrapper>
+    <ContentWrapper>
+      <Paragraph variant="small">Choose a time to meet the founders.</Paragraph>
+      <ul class="flex-horizontal-wrap gap-1" aria-label="Meeting details">
+        <li>
+          <Eyebrow variant="badge">45 minutes discovery call</Eyebrow>
+        </li>
+        <li>
+          <Eyebrow variant="badge">Live product walkthrough</Eyebrow>
+        </li>
+        <li>
+          <Eyebrow variant="badge">Time zone shown below</Eyebrow>
+        </li>
+      </ul>
+    </ContentWrapper>
+    <BookingCalendar calLink="openlatch/founders" />
+    <Eyebrow variant="mono">
+      Live availability · Select your time zone in the calendar
+    </Eyebrow>
+  </MeetUs>
+</Layout>

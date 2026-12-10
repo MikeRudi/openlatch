@@ -1,0 +1,209 @@
+---
+import { getImage } from "astro:assets";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import { slotContent } from "@/utils/slots.ts";
+import desktop1440 from "@/assets/meet-us/desktop-1440.png";
+import desktop1920 from "@/assets/meet-us/desktop-1920.png";
+import tablet from "@/assets/meet-us/tablet-960.png";
+import mobile from "@/assets/meet-us/mobile-375.png";
+
+type Props = Pick<
+  ComponentProps<typeof Section>,
+  "render" | "theme" | "paddingTop" | "paddingBottom"
+> &
+  HTMLAttributes<"section">;
+const {
+  render = true,
+  theme = "light",
+  paddingTop = "medium",
+  paddingBottom = "medium",
+  class: className,
+  ...rest
+} = Astro.props;
+const content = await slotContent(Astro.slots);
+const [
+  backgroundDesktop1440,
+  backgroundDesktop1920,
+  backgroundTablet,
+  backgroundMobile,
+] = await Promise.all(
+  [desktop1440, desktop1920, tablet, mobile].map((src) =>
+    getImage({ src, format: "webp", quality: 90 }),
+  ),
+);
+const space = {
+  none: "0",
+  even: "sitemargin",
+  small: "small",
+  medium: "medium",
+  large: "large",
+  navoverlap: "navoverlap",
+};
+---
+
+{render && content && (
+  <section
+    class:list={[
+      "meet-us_wrap",
+      theme !== "inherit" && `theme-${theme}`,
+      `padding-top-${space[paddingTop]}`,
+      `padding-bottom-${space[paddingBottom]}`,
+      className,
+    ]}
+    data-footer-reveal
+    {...rest}
+  >
+    <picture class="meet-us_background" aria-hidden="true">
+      <source media="(width < 48rem)" srcset={backgroundMobile.src} />
+      <source media="(width < 64rem)" srcset={backgroundTablet.src} />
+      <source media="(width >= 100rem)" srcset={backgroundDesktop1920.src} />
+      <img
+        class="meet-us_artwork"
+        src={backgroundDesktop1440.src}
+        alt=""
+        width={1440}
+        height={1039}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="meet-us_inner">
+      <Fragment set:html={content} />
+    </div>
+  </section>
+)}
+
+<script>
+  let cleanupFooterReveal: (() => void) | undefined;
+
+  function initFooterReveal() {
+    const revealControls = { scrollRange: 0.4 };
+    cleanupFooterReveal?.();
+    const section = document.querySelector<HTMLElement>("[data-footer-reveal]");
+    const footer = document.querySelector<HTMLElement>("footer");
+    const nav = document.querySelector<HTMLElement>(".nav_wrap");
+    if (
+      !section ||
+      !footer ||
+      !nav ||
+      section !==
+        Array.from(section.parentElement?.children ?? [])
+          .filter((element) => !["SCRIPT", "STYLE"].includes(element.tagName))
+          .at(-1)
+    )
+      return;
+    const controller = new AbortController();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(width >= 64rem)");
+    let frame = 0;
+
+    function updateReveal() {
+      frame = 0;
+      if (!section || !footer || !nav) return;
+      if (!desktop.matches) {
+        section.style.setProperty("--_footer-reveal-offset", "0rem");
+        return;
+      }
+      const gap = parseFloat(getComputedStyle(section).marginBottom);
+      const rootSize = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      const viewport = window.innerHeight;
+      const footerTop = footer.getBoundingClientRect().top;
+      const end = Math.max(
+        nav.getBoundingClientRect().bottom + gap,
+        viewport - footer.offsetHeight,
+      );
+      const start = end + (viewport - end) * revealControls.scrollRange;
+      const progress = Math.max(
+        0,
+        Math.min(1, (start - footerTop) / Math.max(1, start - end)),
+      );
+      const offset = reducedMotion.matches
+        ? 0
+        : progress * Math.max(0, end - gap);
+      section.style.setProperty(
+        "--_footer-reveal-offset",
+        `${offset / rootSize}rem`,
+      );
+    }
+
+    function queueReveal() {
+      if (!frame) frame = requestAnimationFrame(updateReveal);
+    }
+
+    window.addEventListener("scroll", queueReveal, {
+      passive: true,
+      signal: controller.signal,
+    });
+    window.addEventListener("resize", queueReveal, {
+      signal: controller.signal,
+    });
+    reducedMotion.addEventListener("change", queueReveal, {
+      signal: controller.signal,
+    });
+    desktop.addEventListener("change", queueReveal, {
+      signal: controller.signal,
+    });
+    const observer = new ResizeObserver(queueReveal);
+    observer.observe(section);
+    observer.observe(footer);
+    observer.observe(nav);
+    updateReveal();
+    cleanupFooterReveal = () => {
+      controller.abort();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      section.style.removeProperty("--_footer-reveal-offset");
+    };
+  }
+
+  initFooterReveal();
+  document.addEventListener("astro:page-load", initFooterReveal);
+  document.addEventListener("astro:before-swap", () => cleanupFooterReveal?.());
+  if (import.meta.hot)
+    import.meta.hot.dispose(() => {
+      cleanupFooterReveal?.();
+      document.removeEventListener("astro:page-load", initFooterReveal);
+    });
+</script>
+
+<style is:global>
+  @layer components {
+    .meet-us_wrap {
+      position: relative;
+      translate: 0 calc(-1 * var(--_footer-reveal-offset, 0rem));
+      isolation: isolate;
+      width: var(--site-width);
+      max-width: calc(var(--max-width-large) - var(--site-margin) * 2);
+      padding-inline: var(--meet-us-inset);
+      min-height: var(--meet-us-height);
+      margin: var(--site-margin) auto;
+      border-radius: var(--meet-us-radius);
+      overflow: clip;
+      display: flex;
+      align-items: start;
+      background-color: var(--dark-700);
+    }
+    .meet-us_background {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .meet-us_artwork {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
+    .meet-us_inner {
+      width: 100%;
+      min-width: 0;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-7);
+    }
+  }
+</style>

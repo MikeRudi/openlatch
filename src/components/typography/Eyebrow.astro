@@ -8,7 +8,7 @@ type Props = HTMLAttributes<"div"> & {
   /** HTML element. */
   tag?: "span" | "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
   /** Eyebrow style. */
-  variant?: "default" | "tag";
+  variant?: "default" | "tag" | "mono" | "badge";
 };
 
 const {
@@ -49,6 +49,23 @@ const content = await slotContent(Astro.slots);
         color: var(--background);
         padding: var(--space-1) var(--space-2);
         border-radius: var(--radius-small);
+      }
+      &.mono,
+      &.badge {
+        .eyebrow_text {
+          font-family: var(--meet-us-label-family);
+          font-size: var(--meet-us-label-size);
+          line-height: var(--line-height-huge);
+          letter-spacing: var(--letter-spacing-normal);
+          text-transform: uppercase;
+          text-box: normal;
+        }
+      }
+      &.badge {
+        padding: var(--meet-us-badge-padding) var(--space-1);
+        border-radius: var(--meet-us-badge-radius);
+        background-color: var(--text);
+        color: var(--background);
       }
       .eyebrow_marker {
         flex: none;

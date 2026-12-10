@@ -13,87 +13,89 @@ const { render = true } = Astro.props;
 
 {render && (
   <footer class="footer_wrap theme-dark">
-    <div class="footer_inner">
-      <nav class="footer_nav" aria-label="Footer">
-        <ul class="footer_links">
-          <li>
-            <a class="footer_link" href="https://www.google.com">
-              Home
-            </a>
-          </li>
-          <li class="hide">
-            <a class="footer_link" href="https://www.google.com">
-              Product
-            </a>
-          </li>
-          <li class="hide">
-            <a class="footer_link" href="https://www.google.com">
-              Use cases
-            </a>
-          </li>
-          <li class="hide">
-            <a class="footer_link" href="https://www.google.com">
-              About us
-            </a>
-          </li>
-          <li>
-            <a class="footer_link" href="https://www.google.com">
-              Meet us
-            </a>
-          </li>
-          <li class="hide">
-            <a class="footer_link" href="https://www.google.com">
-              Docs
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="footer_brand">
-        <div class="footer_mark">
-          <Icon src={mark} variant="full-width" aria-label="OpenLatch" />
-        </div>
-        <p class="footer_tagline text-style-h3">
-          Free your agents. Control the actions.
-        </p>
-      </div>
-      <div class="footer_bottom">
-        <div class="footer_contact">
-          <p class="footer_copyright">
-            &copy; <span data-footer-year>{new Date().getFullYear()}</span>{" "}
-            OpenLatch
-          </p>
-          <a class="footer_link" href="https://www.google.com">
-            hello@openlatch.ai
-          </a>
-        </div>
-        <nav class="footer_legal" aria-label="Legal and social">
+    <div class="footer_content">
+      <div class="footer_inner">
+        <nav class="footer_nav" aria-label="Footer">
           <ul class="footer_links">
             <li>
+              <a class="footer_link" href="/">
+                Home
+              </a>
+            </li>
+            <li class="hide">
               <a class="footer_link" href="https://www.google.com">
-                Privacy
+                Product
+              </a>
+            </li>
+            <li class="hide">
+              <a class="footer_link" href="https://www.google.com">
+                Use cases
+              </a>
+            </li>
+            <li class="hide">
+              <a class="footer_link" href="https://www.google.com">
+                About us
               </a>
             </li>
             <li>
-              <a class="footer_link" href="https://www.google.com">
-                Legal
+              <a class="footer_link" href="/meet-us/">
+                Meet us
               </a>
             </li>
-            <li>
+            <li class="hide">
               <a class="footer_link" href="https://www.google.com">
-                LinkedIn
+                Docs
               </a>
-            </li>
-            <li>
-              <button class="footer_link" type="button" data-footer-top>
-                Back to top <span aria-hidden="true">↑</span>
-              </button>
             </li>
           </ul>
         </nav>
+        <div class="footer_brand">
+          <div class="footer_mark">
+            <Icon src={mark} variant="full-width" aria-label="OpenLatch" />
+          </div>
+          <p class="footer_tagline text-style-h3">
+            Free your agents. Control the actions.
+          </p>
+        </div>
+        <div class="footer_bottom">
+          <div class="footer_contact">
+            <p class="footer_copyright">
+              &copy; <span data-footer-year>{new Date().getFullYear()}</span>{" "}
+              OpenLatch
+            </p>
+            <a class="footer_link" href="https://www.google.com">
+              hello@openlatch.ai
+            </a>
+          </div>
+          <nav class="footer_legal" aria-label="Legal and social">
+            <ul class="footer_links">
+              <li>
+                <a class="footer_link" href="https://www.google.com">
+                  Privacy
+                </a>
+              </li>
+              <li>
+                <a class="footer_link" href="https://www.google.com">
+                  Legal
+                </a>
+              </li>
+              <li>
+                <a class="footer_link" href="https://www.google.com">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <button class="footer_link" type="button" data-footer-top>
+                  Back to top <span aria-hidden="true">↑</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
-    </div>
-    <div class="footer_wordmark" aria-hidden="true">
-      <Icon src={wordmark} variant="full-width" />
+      <div class="footer_wordmark" aria-hidden="true">
+        <Icon src={wordmark} variant="full-width" />
+      </div>
     </div>
   </footer>
 )}
@@ -116,6 +118,83 @@ const { render = true } = Astro.props;
     });
   }
 
+  let cleanupFooterFit: (() => void) | undefined;
+
+  function initFooterFit() {
+    cleanupFooterFit?.();
+    const footer = document.querySelector<HTMLElement>(".footer_wrap");
+    const inner = footer?.querySelector<HTMLElement>(".footer_inner");
+    const wordmark = footer?.querySelector<HTMLElement>(".footer_wordmark");
+    const nav = document.querySelector<HTMLElement>(".nav_wrap");
+    if (!footer || !inner || !wordmark || !nav) return;
+    const controller = new AbortController();
+    const desktop = window.matchMedia("(width >= 64rem)");
+    let frame = 0;
+
+    function fitFooter() {
+      frame = 0;
+      if (!footer || !inner || !wordmark || !nav) return;
+      if (!desktop.matches) {
+        footer.style.removeProperty("--_footer-top-space");
+        return;
+      }
+      const navStyle = getComputedStyle(nav);
+      const gap = parseFloat(navStyle.top);
+      const available =
+        window.innerHeight - nav.getBoundingClientRect().bottom - gap;
+      const content =
+        inner.getBoundingClientRect().height +
+        wordmark.getBoundingClientRect().height +
+        parseFloat(getComputedStyle(wordmark).marginTop);
+      const rootSize = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      );
+      footer.style.setProperty(
+        "--_footer-top-space",
+        `${Math.max(0, available - content) / rootSize}rem`,
+      );
+    }
+
+    function queueFooterFit() {
+      if (!frame) frame = requestAnimationFrame(fitFooter);
+    }
+
+    const observer = new ResizeObserver(queueFooterFit);
+    observer.observe(inner);
+    observer.observe(wordmark);
+    observer.observe(nav);
+    window.addEventListener("resize", queueFooterFit, {
+      signal: controller.signal,
+    });
+    desktop.addEventListener("change", queueFooterFit, {
+      signal: controller.signal,
+    });
+    document.fonts.ready.then(() => {
+      if (!controller.signal.aborted) queueFooterFit();
+    });
+    fitFooter();
+    cleanupFooterFit = () => {
+      controller.abort();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      footer.style.removeProperty("--_footer-top-space");
+    };
+  }
+
+  function cleanupFooterSizing() {
+    cleanupFooterFit?.();
+  }
+
+  initFooterFit();
+  document.addEventListener("astro:page-load", initFooterFit);
+  document.addEventListener("astro:before-swap", cleanupFooterSizing);
+  if (import.meta.hot)
+    import.meta.hot.dispose(() => {
+      cleanupFooterSizing();
+      document.removeEventListener("astro:page-load", initFooterFit);
+      document.removeEventListener("astro:before-swap", cleanupFooterSizing);
+    });
+
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     "[data-footer-top]",
   )) {
@@ -133,10 +212,16 @@ const { render = true } = Astro.props;
   @layer components {
     .footer_wrap {
       width: 100%;
-      padding-top: var(--section-space-medium);
+      padding-top: var(--_footer-top-space, var(--section-space-medium));
       overflow: clip;
       background-color: var(--background);
       color: var(--text);
+    }
+
+    .footer_content {
+      width: 100%;
+      max-width: var(--max-width-large);
+      margin-inline: auto;
     }
 
     .footer_inner {
