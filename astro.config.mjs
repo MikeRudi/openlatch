@@ -13,6 +13,25 @@ export default defineConfig({
   ],
   fonts: [
     {
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            weight: 400,
+            style: "normal",
+            src: ["./src/assets/fonts/GeistMono-Regular.woff2"],
+          },
+          {
+            weight: 500,
+            style: "normal",
+            src: ["./src/assets/fonts/GeistMono-Medium.woff2"],
+          },
+        ],
+      },
+    },
+    {
       name: "PP Neue Montreal",
       cssVariable: "--font-neue-montreal",
       provider: fontProviders.local(),

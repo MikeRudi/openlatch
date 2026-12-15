@@ -1,0 +1,94 @@
+{
+  "space": [
+    {
+      "name": "desktop section inset",
+      "px": 128
+    },
+    {
+      "name": "desktop section padding",
+      "px": 120
+    },
+    {
+      "name": "matrix inset",
+      "px": 72
+    },
+    {
+      "name": "logo gap",
+      "px": 28.9
+    },
+    {
+      "name": "card gap",
+      "px": 16
+    },
+    {
+      "name": "content gap",
+      "px": 24
+    }
+  ],
+  "type": [
+    {
+      "name": "Headline L desktop",
+      "sizePx": 48,
+      "lineHeightPx": 52.8
+    },
+    {
+      "name": "Headline L mobile",
+      "sizePx": 32,
+      "lineHeightPx": 35.2
+    },
+    {
+      "name": "Headline M desktop",
+      "sizePx": 40,
+      "lineHeightPx": 44
+    },
+    {
+      "name": "Headline S desktop",
+      "sizePx": 32,
+      "lineHeightPx": 36.8
+    },
+    {
+      "name": "Headline S mobile",
+      "sizePx": 24,
+      "lineHeightPx": 27.6
+    },
+    {
+      "name": "Headline XS desktop",
+      "sizePx": 24,
+      "lineHeightPx": 28.8
+    },
+    {
+      "name": "Headline XS mobile",
+      "sizePx": 20,
+      "lineHeightPx": 24
+    },
+    {
+      "name": "Body L",
+      "sizePx": 18,
+      "lineHeightPx": 26.1
+    },
+    {
+      "name": "Body M",
+      "sizePx": 16,
+      "lineHeightPx": 24
+    },
+    {
+      "name": "Body S",
+      "sizePx": 14,
+      "lineHeightPx": 20.3
+    }
+  ],
+  "color": [
+    {
+      "name": "muted body on page",
+      "hex": "#8F857E",
+      "on": "#F5F2EF",
+      "sizePx": 14
+    },
+    {
+      "name": "muted body on card",
+      "hex": "#8F857E",
+      "on": "#FFFFFF",
+      "sizePx": 14
+    }
+  ]
+}

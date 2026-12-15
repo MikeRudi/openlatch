@@ -1,0 +1,244 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/4ef2fdcd-e66b-4130-8043-3f280f9f1cfb";
+const imgGruppe2 = `${assetPathPrefix}/67038c79211fddbe.svg`;
+const imgGroup = `${assetPathPrefix}/6738b4d02fdb385d.svg`;
+const imgGroup1321314968 = `${assetPathPrefix}/630be88487b07095.svg`;
+const imgGroup1 = `${assetPathPrefix}/e1405af23bb5115d.svg`;
+const imgGroup2 = `${assetPathPrefix}/cf79f4ee3dc2e233.svg`;
+const imgGroup3 = `${assetPathPrefix}/d5bacb0a2c7c2f4c.svg`;
+const imgGroup4 = `${assetPathPrefix}/0da000348c45ec21.svg`;
+const imgGroup5 = `${assetPathPrefix}/cae119773354f40e.svg`;
+const imgGroup6 = `${assetPathPrefix}/de765dc065e7ea3d.svg`;
+const imgGroup7 = `${assetPathPrefix}/9fa0f0384f5e2ce2.svg`;
+const imgGroup8 = `${assetPathPrefix}/4b0665b24a09df2f.svg`;
+const imgGroup9 = `${assetPathPrefix}/b2d90b408ca561a3.svg`;
+const imgGroup10 = `${assetPathPrefix}/821eaab971716299.svg`;
+const imgGroup11 = `${assetPathPrefix}/47fb619a29c68a73.svg`;
+const imgGroup12 = `${assetPathPrefix}/e966435512c46c0f.svg`;
+const imgGroup13 = `${assetPathPrefix}/9b5407d84c9178b2.svg`;
+const imgGroup14 = `${assetPathPrefix}/f8c4d8d0ec9000ff.svg`;
+const imgGroup15 = `${assetPathPrefix}/92c0a80a150a857d.svg`;
+const imgGroup16 = `${assetPathPrefix}/f6fd601e298e569f.svg`;
+
+type PersonProps = {
+  className?: string;
+  name?: string;
+  role?: string;
+};
+
+function Person({ className, name = "Renaud Deraison", role = "Co-founder and former CTO, Tenable" }: PersonProps) {
+  return (
+    <div className={className || "[word-break:break-word] content-stretch flex flex-col gap-[var(--layout-stack-gap-xs,8px)] items-start not-italic relative w-[204px]"} data-node-id="1:490" data-name="Person">
+      <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-label-m-size,15px)] tracking-[-0.0375px] w-full" data-node-id="1:491">
+        {name}
+      </p>
+      <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-m-size,16px)] tracking-[-0.04px] w-full" data-node-id="1:492">
+        {role}
+      </p>
+    </div>
+  );
+}
+
+type FounderCardProps = {
+  className?: string;
+  bio?: string;
+  name?: string;
+  role?: string;
+};
+
+function FounderCard({ className, bio = "Started at Apple on WebKit, joined the founding team of France’s national cybersecurity agency ANSSI, then co-founded Alsid as CTO.", name = "Luc Delsalle", role = "Co-founder and CEO" }: FounderCardProps) {
+  return (
+    <div className={className || "bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex gap-[var(--layout-stack-gap-lg,24px)] items-start p-[var(--layout-component-padding-lg,24px)] relative rounded-[var(--radius-l,20px)] w-[572px]"} data-node-id="1:483" data-name="Founder Card">
+      <div className="bg-[var(--color-surface-surface-3,#e4dbd1)] content-stretch flex flex-col items-center justify-center overflow-clip relative rounded-[var(--radius-m,8px)] self-stretch shrink-0 w-[160px]" data-node-id="1:484" data-name="Photo">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-subtle,#8f857e)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:485">
+          Photo
+        </p>
+      </div>
+      <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-sm,12px)] items-start min-w-px not-italic overflow-clip relative" data-node-id="1:486" data-name="Content">
+        <p className="font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-full" data-node-id="1:487">
+          {name}
+        </p>
+        <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-label-m-size,15px)] tracking-[-0.0375px] w-full" data-node-id="1:488">
+          {role}
+        </p>
+        <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-body-m-size,16px)] tracking-[-0.04px] w-full" data-node-id="1:489">
+          {bio}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function Section() {
+  return (
+    <div className="bg-[var(--color-surface-raised,white)] content-stretch flex flex-col gap-[var(--layout-stack-gap-3xl,88px)] items-start overflow-clip px-[128px] py-[var(--layout-section-padding-y,120px)] relative rounded-[var(--radius-xl,32px)] size-full" data-node-id="1:965" data-name="Section">
+      <div className="[word-break:break-word] content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="1:966" data-name="Frame">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start overflow-clip relative shrink-0" data-node-id="1:967" data-name="Frame">
+          <p className="font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:968">
+            The OpenLatch team
+          </p>
+          <p className="font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.1] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-m-size,40px)] tracking-[-0.8px] w-[760px]" data-node-id="1:969">
+            Founders who’ve built enterprise AI and cybersecurity products together for more than a decade.
+          </p>
+        </div>
+        <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] not-italic relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-l-size,18px)] tracking-[-0.09px] w-[340px]" data-node-id="1:970">
+          We’re building OpenLatch so businesses can adopt useful agents with confidence, and create value faster.
+        </p>
+      </div>
+      <div className="content-stretch flex gap-[var(--layout-stack-gap-lg,24px)] items-start overflow-clip relative shrink-0 w-full" data-node-id="1:971" data-name="Frame">
+        <FounderCard bio="Started at Apple on WebKit, joined the founding team of France’s national cybersecurity agency ANSSI, then co-founded Alsid as CTO. After Tenable acquired Alsid he became its VP of Engineering, then shipped some of the first production agentic systems at Ailevate." className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] gap-[var(--layout-stack-gap-lg,24px)] items-start min-w-px p-[var(--layout-component-padding-lg,24px)] relative rounded-[var(--radius-l,20px)]" />
+        <FounderCard bio="Fifteen years in enterprise sales alongside CISOs, CTOs and CIOs, including global roles at Symantec and Forcepoint. Led go-to-market at Alsid, then Tenable’s Southern Europe business and its global Identity organization." className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] gap-[var(--layout-stack-gap-lg,24px)] items-start min-w-px p-[var(--layout-component-padding-lg,24px)] relative rounded-[var(--radius-l,20px)] self-stretch" name="Johann Demangeot" role="Co-founder and COO" />
+      </div>
+      <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-xl,32px)] items-start overflow-clip relative shrink-0 w-full" data-node-id="1:974" data-name="Frame">
+        <div className="bg-[var(--color-border-subtle,#1f18141f)] h-px relative shrink-0 w-full" data-node-id="1:975" data-name="Rectangle" />
+        <div className="content-stretch flex gap-[var(--layout-stack-gap-2xl,48px)] items-center overflow-clip relative shrink-0 w-full" data-node-id="1:976" data-name="Frame">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[160px]" data-node-id="1:977">
+            Backed by
+          </p>
+          <div className="content-stretch flex flex-[1_0_0] items-center justify-between min-w-px overflow-clip relative" data-node-id="1:978" data-name="Backers [abs: logo artwork]">
+            <div className="h-[14.167px] overflow-clip relative shrink-0 w-[145.662px]" data-node-id="1:979" data-name="Frame">
+              <div className="absolute inset-[-0.01%_0_-0.02%_0]" data-node-id="1:980" data-name="Gruppe 2">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGruppe2} />
+              </div>
+            </div>
+            <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0" data-node-id="1:994" data-name="Group">
+              <div className="col-1 h-[22px] ml-0 mt-0 relative row-1 w-[104.153px]" data-node-id="1:995" data-name="Group">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup} />
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-['ABC_Diatype_Mono_Unlicensed_Trial:Medium'] leading-[1.2] not-italic relative shrink-0 text-[#1f1814] text-[3.725px] whitespace-pre" data-node-id="1:1002">
+              {`                                  _ _`}
+              <br aria-hidden />
+              {` __  ___ ___  _ __ ___  _ __ ___ (_) |_`}
+              <br aria-hidden />
+              {` \ \/ __/ _ \| '_ \` _ \| '_ \` _ \| |  _|`}
+              <br aria-hidden />
+              {` / / (_| (_) | | | | | | | | | | | | |_`}
+              <br aria-hidden />
+              /_/ \___\___/|_| |_| |_|_| |_| |_|_|\__|
+            </p>
+            <div className="h-[22px] relative shrink-0 w-[87.331px]" data-node-id="1:1003">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1321314968} />
+            </div>
+            <div className="h-[22px] overflow-clip relative shrink-0 w-[34.131px]" data-node-id="1:1027" data-name="Frame">
+              <div className="absolute contents inset-0" data-node-id="1:1028" data-name="Clip path group">
+                <div className="absolute contents inset-[6.08%_3.61%_4.21%_3.62%]" data-node-id="1:1031" data-name="Group">
+                  <div className="absolute contents inset-[6.08%_3.61%_4.2%_3.62%]" data-node-id="1:1032" data-name="Clip path group">
+                    <div className="absolute contents inset-[49.43%_10.02%_4.2%_8.42%]" data-node-id="1:1035" data-name="Group">
+                      <div className="absolute contents inset-[52.58%_10.02%_22%_75.6%]" data-node-id="1:1036" data-name="Group">
+                        <div className="absolute inset-[52.59%_10.02%_22%_75.6%] mask-position-[-25.802px_-11.569px,_-24.567px_-10.232px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1037" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup3} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[52.97%_24.99%_22.49%_58.82%]" data-node-id="1:1039" data-name="Group">
+                        <div className="absolute inset-[52.97%_24.99%_22.49%_58.82%] mask-position-[-20.076px_-11.654px,_-18.841px_-10.317px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1040" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup4} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[52.58%_42.17%_22.1%_41.32%]" data-node-id="1:1042" data-name="Group">
+                        <div className="absolute inset-[52.59%_42.17%_22.1%_41.32%] mask-position-[-14.103px_-11.569px,_-12.868px_-10.232px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1043" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup5} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[52.24%_59.58%_22.49%_28.48%]" data-node-id="1:1045" data-name="Group">
+                        <div className="absolute inset-[52.24%_59.58%_22.49%_28.48%] mask-position-[-9.721px_-11.494px,_-8.486px_-10.157px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1046" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup6} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[49.43%_74.54%_4.2%_8.42%]" data-node-id="1:1048" data-name="Group">
+                        <div className="absolute inset-[49.43%_74.54%_4.2%_8.42%] mask-position-[-2.874px_-10.875px,_-1.638px_-9.538px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1049" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup7} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute contents inset-[6.08%_3.61%_4.2%_3.62%]" data-node-id="1:1051" data-name="Clip path group">
+                    <div className="absolute contents inset-[6.08%_3.71%_58.33%_3.62%]" data-node-id="1:1054" data-name="Group">
+                      <div className="absolute contents inset-[15.87%_3.71%_58.86%_84.35%]" data-node-id="1:1055" data-name="Group">
+                        <div className="absolute inset-[15.87%_3.71%_58.86%_84.35%] mask-position-[-28.79px_-3.492px,_-27.554px_-2.155px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1056" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup8} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[16.21%_17.65%_58.37%_67.97%]" data-node-id="1:1058" data-name="Group">
+                        <div className="absolute inset-[16.21%_17.65%_58.38%_67.97%] mask-position-[-23.199px_-3.567px,_-21.963px_-2.23px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1059" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup9} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[6.08%_34.2%_58.86%_58.7%]" data-node-id="1:1061" data-name="Group">
+                        <div className="absolute inset-[6.08%_34.2%_58.86%_58.7%] mask-position-[-20.036px_-1.337px,_-18.8px_0px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1062" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup10} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[6.27%_42.95%_58.86%_50.07%]" data-node-id="1:1064" data-name="Group">
+                        <div className="absolute inset-[6.27%_42.95%_58.86%_50.07%] mask-position-[-17.091px_-1.38px,_-15.856px_-0.043px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1065" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup11} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[11.02%_51.28%_58.38%_39.41%]" data-node-id="1:1067" data-name="Group">
+                        <div className="absolute inset-[11.02%_51.28%_58.38%_39.41%] mask-position-[-13.45px_-2.425px,_-12.215px_-1.088px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1068" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup12} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[16.16%_61.73%_58.33%_21.74%]" data-node-id="1:1070" data-name="Group">
+                        <div className="absolute inset-[16.16%_61.73%_58.33%_21.74%] mask-position-[-7.418px_-3.556px,_-6.183px_-2.219px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1071" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup13} />
+                        </div>
+                      </div>
+                      <div className="absolute contents inset-[16.21%_79.87%_58.47%_3.62%]" data-node-id="1:1073" data-name="Group">
+                        <div className="absolute inset-[16.21%_79.87%_58.47%_3.62%] mask-position-[-1.236px_-3.567px,_-0.001px_-2.23px] mask-size-[34.131px_22px,_31.664px_19.738px]" data-node-id="1:1074" style={{ maskImage: `url("${imgGroup1}"), url("${imgGroup2}")` }} data-name="Group">
+                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup14} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="h-[22px] overflow-clip relative shrink-0 w-[217.8px]" data-node-id="1:1076" data-name="Frame">
+              <div className="absolute contents inset-0" data-node-id="1:1077" data-name="Clip path group">
+                <div className="absolute inset-[0_0_-0.03%_0] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[217.8px_22px]" data-node-id="1:1080" style={{ maskImage: `url("${imgGroup15}")` }} data-name="Group">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup16} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-[var(--color-border-subtle,#1f18141f)] h-px relative shrink-0 w-full" data-node-id="1:1096" data-name="Rectangle" />
+        <div className="content-stretch flex gap-[var(--layout-stack-gap-2xl,48px)] items-start overflow-clip relative shrink-0 w-full" data-node-id="1:1097" data-name="Frame">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[160px]" data-node-id="1:1098">
+            Angels and advisors
+          </p>
+          <Person className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-xs,8px)] items-start min-w-px not-italic relative" />
+          <Person className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-xs,8px)] items-start min-w-px not-italic relative" name="Mehdi Ghissassi" role="CPTO, AI71" />
+          <Person className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-xs,8px)] items-start min-w-px not-italic relative" name="Pierre Burgy" role="Co-founder and CEO, Strapi" />
+          <Person className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-xs,8px)] items-start min-w-px not-italic relative" name="Arthur Mensch" role="Co-founder and CEO, Mistral AI" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Mono/Label: Font(family: "var(--font-family-mono)", style: Medium, size: var(--type-mono-label-size), weight: 500, lineHeight: 1.2000000476837158, letterSpacing: 4), Headline/M: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-m-size), weight: 400, lineHeight: 1.100000023841858, letterSpacing: -2), Body/L: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-l-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: -0.5), Headline/XS: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-xs-size), weight: 400, lineHeight: 1.2000000476837158, letterSpacing: -1), Label/M: Font(family: "var(--font-family-body)", style: Medium, size: var(--type-label-m-size), weight: 500, lineHeight: 1.2999999523162842, letterSpacing: -0.25), Body/M: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-m-size), weight: 400, lineHeight: 1.5, letterSpacing: -0.25).
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Founder Card
+**Node ID:** 1:483
+
+Founder bio card. Replace the Photo frame fill with the portrait.
+
+## Person
+**Node ID:** 1:490
+
+Name and role, used for angels and advisors.
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

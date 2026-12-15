@@ -1,0 +1,72 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { homeAsset } from "@/utils/homepage-assets";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const logos = [
+  ["Mistral", "1-583-imgFrame.svg"],
+  ["Formance", "formance.svg"],
+  ["kestra", "1-583-imgFrame1.svg"],
+  ["kheops", "1-583-imgFrame2.svg"],
+  ["OLENO", "1-583-imgLogoOleno1Vectorized.svg"],
+  ["strapi", "1-583-imgFrame3.svg"],
+];
+---
+
+{render && (
+  <div class:list={["trusted-logos_wrap", className]} {...rest}>
+    <p class="trusted-logos_label">Trusted by</p>
+    <div class="trusted-logos_list">
+      {logos.map(([name, file]) => (
+        <img src={homeAsset(file)} alt={name} class="trusted-logos_logo" />
+      ))}
+    </div>
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .trusted-logos_wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      padding-top: var(--space-7);
+      width: 100%;
+    }
+    .trusted-logos_label {
+      font-size: var(--mono-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--home-text-medium);
+    }
+    .trusted-logos_list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      width: 100%;
+      max-width: 64rem;
+    }
+    .trusted-logos_logo {
+      width: auto;
+      height: 2.154rem;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .trusted-logos_wrap {
+      @media (width < 64rem) {
+        .trusted-logos_logo {
+          height: 1.55rem;
+        }
+        .trusted-logos_list {
+          max-width: 24rem;
+          gap: var(--space-3);
+        }
+      }
+    }
+  }
+</style>

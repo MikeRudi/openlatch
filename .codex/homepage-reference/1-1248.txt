@@ -1,0 +1,28 @@
+export default function Frame2147234799() {
+  return (
+    <div className="bg-[var(--color-surface-surface-1,#f5f2ef)] content-stretch flex flex-col items-center justify-center relative rounded-[var(--radius-xl,32px)] size-full" data-node-id="1:1248">
+      <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-3xl,48px)] items-center justify-center overflow-clip px-[20px] py-[var(--layout-section-padding-y,64px)] relative rounded-[var(--radius-xl,32px)] shrink-0 w-full" data-node-id="1:1249" data-name="Desktop - 19">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-xl,24px)] items-start relative shrink-0 w-full" data-node-id="1:1250">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[0] not-italic relative shrink-0 text-[length:var(--type-headline-s-size,24px)] text-black text-pretty tracking-[-0.36px] w-full" data-node-id="1:1251">
+            <span className="leading-[1.15] text-[color:var(--color-text-strong,#1f1814)]">{`Agents act. They run commands, edit files, call tools, and push code, often with the same access as the person who launched them. `}</span>
+            <span className="leading-[1.15] text-[color:var(--color-text-subtle,#8f857e)]">Between a prompt and its result, an agent can take hundreds of actions a minute, and no one can say in advance exactly what they’ll be. Sometimes, agents deliver results that no one saw coming. Sometimes, they deliver results that no one wants.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Headline/S: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-s-size), weight: 400, lineHeight: 1.149999976158142, letterSpacing: -1.5).
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

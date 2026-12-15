@@ -1,3 +1,11 @@
+.text-style-label {
+  font-size: var(--label-main);
+  line-height: var(--line-height-large);
+  font-weight: var(--primary-medium);
+  letter-spacing: var(--text-main-letter-spacing);
+  text-box: normal;
+}
+
 .heading:has(+ .text) {
   margin-bottom: var(--_margin-bottom);
 }
@@ -40,6 +48,41 @@
   & > [class] {
     margin-top: 0;
     margin-bottom: 0;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.line-sweep {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--border-width);
+    pointer-events: none;
+    background-color: currentcolor;
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path var(--sweep-duration) var(--sweep-ease);
+  }
+  &:is([open], :focus-visible, :has(> :focus-visible))::after {
+    clip-path: inset(0);
+    transition: none;
+    animation: draw-line var(--sweep-duration) var(--sweep-ease);
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled)::after {
+      clip-path: inset(0);
+      transition: none;
+      animation: draw-line var(--sweep-duration) var(--sweep-ease);
+    }
   }
 }
 

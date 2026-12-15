@@ -2,6 +2,13 @@
   flex: 1;
 }
 
+.text-color-medium { color: var(--home-text-medium); }
+.text-color-inverse-medium { color: var(--home-text-inverse-medium); }
+.text-color-coverage { color: var(--home-text-coverage); }
+.text-color-subtle { color: var(--home-text-subtle); }
+.align-self-start { align-self: start; }
+.button-border-hover-fill { --button-border-hover: var(--button-background-hover); }
+
 .flex-shrink {
   flex: 0 auto;
 }

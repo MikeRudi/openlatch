@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { homeAsset } from "@/utils/homepage-assets";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+---
+
+{render && (
+  <div
+    class:list={["home-cta-background_wrap", className]}
+    aria-hidden="true"
+    {...rest}
+  >
+    <img
+      class="home-cta-background_artwork"
+      src={homeAsset("1-1116-imgGroup1321314967.svg")}
+      alt=""
+    />
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .home-cta-background_wrap {
+      overflow: hidden;
+      border-radius: inherit;
+      background: var(--dark-900);
+    }
+    .home-cta-background_artwork {
+      position: absolute;
+      width: 147.625rem;
+      max-width: none;
+      height: 117rem;
+      right: -8.31rem;
+      top: -40.84rem;
+    }
+    .home-cta-background_wrap {
+      @media (width < 64rem) {
+        .home-cta-background_artwork {
+          right: -8rem;
+          top: -34.275rem;
+        }
+      }
+    }
+  }
+</style>

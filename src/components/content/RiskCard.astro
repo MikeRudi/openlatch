@@ -1,0 +1,109 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Safety from "@/assets/homepage/1-705-imgArtworkAbsArtwork.svg";
+import Compliance from "@/assets/homepage/1-705-imgArtworkAbsArtwork1.svg";
+import Economics from "@/assets/homepage/1-705-imgArtworkAbsArtwork2.svg";
+import Security from "@/assets/homepage/security.svg";
+import Quality from "@/assets/homepage/1-705-imgArtworkAbsArtwork3.svg";
+
+const illustrations = { Safety, Compliance, Economics, Security, Quality };
+interface Props extends HTMLAttributes<"article"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Card heading. */
+  heading: string;
+  /** Card description. */
+  description: string;
+  /** Illustration asset. */
+  artwork: "Safety" | "Compliance" | "Economics" | "Security" | "Quality";
+}
+const {
+  render = true,
+  heading,
+  description,
+  artwork,
+  class: className,
+  ...rest
+} = Astro.props;
+const Illustration = illustrations[artwork];
+---
+
+{render && heading && Illustration && (
+  <article class:list={["risk-card_wrap", className]} {...rest}>
+    <h3 class="risk-card_heading text-style-h4">{heading}</h3>
+    <Illustration
+      class="risk-card_artwork"
+      data-risk-artwork={artwork}
+      aria-hidden="true"
+    />
+    <p class="risk-card_description">{description}</p>
+  </article>
+)}
+<style is:global>
+  @layer components {
+    .risk-card_wrap {
+      position: relative;
+      container-type: inline-size;
+      isolation: isolate;
+      overflow: clip;
+      background: var(--home-surface);
+      border-radius: var(--radius-main);
+      padding: var(--space-5);
+      min-height: 19rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+    .risk-card_heading {
+      margin: 0;
+    }
+    .risk-card_artwork {
+      --_art-width: 12.8125rem;
+      position: absolute;
+      z-index: -1;
+      width: var(--_art-width);
+      max-width: none;
+      height: auto;
+      left: calc(100% - var(--_art-width));
+      top: var(--space-5);
+      pointer-events: none;
+      &[data-risk-artwork="Security"] {
+        width: calc(var(--_art-width) * 213 / 205);
+      }
+      &[data-risk-artwork="Quality"] {
+        width: calc(var(--_art-width) * 297.733 / 205);
+      }
+      & [data-risk-part] {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+    }
+    .risk-card_description {
+      font: var(--primary-medium) var(--mono-size)/1.2 var(--mono-family);
+      letter-spacing: var(--mono-tracking);
+      text-transform: uppercase;
+      color: var(--home-text-medium);
+      margin: 0;
+    }
+    .risk-card_wrap {
+      @container (width < 18rem) {
+        .risk-card_artwork {
+          --_art-width: min(100cqi, 9.5rem);
+          top: calc(2 * var(--space-5) + var(--space-1));
+        }
+      }
+      @media (width < 48rem) {
+        & {
+          min-height: 24rem;
+          padding: var(--space-5);
+        }
+        .risk-card_artwork {
+          --_art-width: min(100cqi, 12.8125rem);
+          left: calc(100% - var(--_art-width) - var(--space-5));
+          top: calc(var(--space-6) * 2 + var(--space-4));
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,150 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/d469d00d-c0b8-4ec9-b332-e613d38a72e0";
+const imgIcon = `${assetPathPrefix}/1e9c3f523bbcfa6b.svg`;
+const imgFrame2147234873 = `${assetPathPrefix}/335405c172ffab66.svg`;
+const imgFrame = `${assetPathPrefix}/c62a73b99410620e.svg`;
+const imgGroup = `${assetPathPrefix}/92e4cafa7bc839bc.svg`;
+const imgGroup1 = `${assetPathPrefix}/fa7db2ce1d161a90.svg`;
+const imgVector = `${assetPathPrefix}/88175c042e4cd5d1.svg`;
+const imgFrame1 = `${assetPathPrefix}/b1ac2921e6054600.svg`;
+const imgFrame2 = `${assetPathPrefix}/8f5c508843d8027e.svg`;
+const imgLogoOleno1Vectorized = `${assetPathPrefix}/698c45d4aa63074e.svg`;
+const imgFrame3 = `${assetPathPrefix}/9aed38d041861deb.svg`;
+
+type ButtonProps = {
+  className?: string;
+  icon?: React.ReactNode | null;
+  label?: string;
+  showIcon?: boolean;
+  state?: "Default";
+  style?: "Primary" | "Link";
+};
+
+function Button({ className, icon = null, label = "Book A Demo", showIcon = false, state = "Default", style = "Primary" }: ButtonProps) {
+  const isLinkAndDefault = style === "Link" && state === "Default";
+  const isPrimaryAndDefault = style === "Primary" && state === "Default";
+  return (
+    <div className={className || `content-stretch flex gap-[var(--layout-stack-gap-xs,8px)] items-center py-[var(--layout-component-padding-xs,8px)] relative rounded-[var(--radius-full,999px)] ${isLinkAndDefault ? "px-[var(--layout-component-padding-2xs,4px)]" : "bg-[var(--color-action-primary,#1f1814)] px-[var(--layout-component-padding-md,16px)]"}`} id={isLinkAndDefault ? "node-1_101" : "node-1_71"}>
+      {isPrimaryAndDefault && (
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[color:var(--color-action-on-primary,white)] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:72">
+          {label}
+        </p>
+      )}
+      {isPrimaryAndDefault &&
+        showIcon &&
+        (icon || (
+          <div className="relative shrink-0 size-[16px]" data-node-id="1:73" data-name="Icon">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
+          </div>
+        ))}
+      {isLinkAndDefault && (
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:102">
+          {label}
+        </p>
+      )}
+      {isLinkAndDefault &&
+        showIcon &&
+        (icon || (
+          <div className="relative shrink-0 size-[16px]" data-node-id="1:103" data-name="Icon">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon} />
+          </div>
+        ))}
+    </div>
+  );
+}
+
+export default function Frame2147234874() {
+  return (
+    <div className="bg-[var(--color-highlight-lime,#d6fda4)] content-stretch flex flex-col items-start relative rounded-[var(--radius-xl,32px)] size-full" data-node-id="1:583">
+      <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-3xl,88px)] items-start justify-center overflow-clip px-[72px] py-[var(--layout-section-padding-y,120px)] relative rounded-[var(--radius-xl,32px)] shrink-0 w-full" data-node-id="1:584" data-name="Desktop - 19">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-2xl,48px)] items-center relative shrink-0 w-full" data-node-id="1:585">
+          <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-xl,32px)] items-start relative shrink-0" data-node-id="1:586">
+            <div className="[word-break:break-word] content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-center relative shrink-0 text-center w-[646px]" data-node-id="1:587">
+              <p className="font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:588">
+                AI NATIVE EXECUTION CONTROL
+              </p>
+              <p className="font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.1] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-l-size,48px)] tracking-[-0.96px] w-[min-content] whitespace-pre-wrap" data-node-id="1:589">
+                {`Free your agents. `}
+                <br aria-hidden />
+                Control the output.
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-center relative shrink-0 w-[646px]" data-node-id="1:590">
+              <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-s-size,14px)] text-center w-[min-content]" data-node-id="1:591">
+                Finally, control that lives in the harness.. OpenLatch turns your business needs, in plain language, into deterministic guardrails, enforced before each covered action runs, for agents from any AI provider. Now agents can do more, even in your most sensitive workflows.
+              </p>
+              <div className="content-stretch flex gap-[var(--layout-stack-gap-lg,24px)] items-center relative shrink-0" data-node-id="1:592">
+                <div className="content-stretch flex gap-[var(--layout-stack-gap-xs,8px)] items-start relative shrink-0" data-node-id="1:593">
+                  <Button className="bg-[var(--color-action-primary,#1f1814)] content-stretch flex gap-[var(--layout-stack-gap-xs,8px)] items-center px-[var(--layout-component-padding-md,16px)] py-[var(--layout-component-padding-xs,8px)] relative rounded-[var(--radius-full,999px)] shrink-0" />
+                </div>
+                <Button className="content-stretch flex gap-[var(--layout-stack-gap-xs,8px)] items-center px-[var(--layout-component-padding-2xs,4px)] py-[var(--layout-component-padding-xs,8px)] relative rounded-[var(--radius-full,999px)] shrink-0" label="How OpenLatch works" showIcon style="Link" />
+              </div>
+            </div>
+          </div>
+          <div className="h-[590.447px] relative shrink-0 w-[1100.062px]" data-node-id="1:596">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame2147234873} />
+          </div>
+          <div className="content-stretch flex flex-col gap-[24px] items-center pt-[48px] relative shrink-0" data-node-id="1:626">
+            <div className="content-stretch flex flex-col items-center relative shrink-0" data-node-id="1:627">
+              <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['PP_Neue_Montreal:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#5c5c5c] text-[12px] text-center tracking-[0.72px] uppercase whitespace-nowrap" data-node-id="1:628">
+                Trusted by
+              </p>
+            </div>
+            <div className="content-stretch flex gap-[28.9px] items-start justify-center relative shrink-0" data-node-id="1:629">
+              <div className="h-[34.463px] relative shrink-0 w-[153.516px]" data-node-id="1:630" data-name="Frame">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame} />
+              </div>
+              <div className="h-[34.463px] overflow-clip relative shrink-0 w-[158.829px]" data-node-id="1:649" data-name="Frame">
+                <div className="absolute contents inset-[6.52%_81.13%_6.52%_0]" data-node-id="1:650" data-name="Clip path group">
+                  <div className="absolute inset-[6.52%_81.13%_6.52%_0] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[29.968px_29.968px]" data-node-id="1:653" style={{ maskImage: `url("${imgGroup}")` }} data-name="Group">
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
+                  </div>
+                </div>
+                <div className="absolute inset-[23.02%_0.72%_20.52%_22.41%]" data-node-id="1:662" data-name="Vector">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+                </div>
+              </div>
+              <div className="h-[34.463px] relative shrink-0 w-[141.987px]" data-node-id="1:663" data-name="Frame">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame1} />
+              </div>
+              <div className="h-[34.463px] relative shrink-0 w-[127.512px]" data-node-id="1:674" data-name="Frame">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame2} />
+              </div>
+              <div className="h-[34.463px] relative shrink-0 w-[115.351px]" data-node-id="1:678" data-name="logo-oleno 1 [Vectorized]">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogoOleno1Vectorized} />
+              </div>
+              <div className="h-[34.464px] relative shrink-0 w-[142.407px]" data-node-id="1:687" data-name="Frame">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFrame3} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Mono/Label: Font(family: "var(--font-family-mono)", style: Medium, size: var(--type-mono-label-size), weight: 500, lineHeight: 1.2000000476837158, letterSpacing: 4), Headline/L: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-l-size), weight: 400, lineHeight: 1.100000023841858, letterSpacing: -2), Body/S: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-s-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: 0), Label/S: Font(family: "var(--font-family-body)", style: Medium, size: var(--type-label-s-size), weight: 500, lineHeight: 1.2999999523162842, letterSpacing: 0), Latch Black/50: #F6F5F5, Latch Black/100: #E7E6E6.
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Button
+**Node ID:** 1:70
+
+Primary for the main call to action, Secondary for an outlined alternative, Link for inline text actions (turn on Show icon for the arrow). In a dark section, set the frame to the Tokens “dark” mode and Primary turns lime.
+
+## arrow-right
+**Node ID:** 1:46
+
+arrow, right
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

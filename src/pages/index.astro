@@ -1,5 +1,366 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import TrustedLogos from "@/components/content/TrustedLogos.astro";
+import RiskBento from "@/components/content/RiskBento.astro";
+import RiskCard from "@/components/content/RiskCard.astro";
+import ProductStep from "@/components/content/ProductStep.astro";
+import DecisionCells from "@/components/content/DecisionCells.astro";
+import CoverageMatrix from "@/components/content/CoverageMatrix.astro";
+import AgentLogos from "@/components/content/AgentLogos.astro";
+import ControlComparison from "@/components/content/ControlComparison.astro";
+import FounderCard from "@/components/content/FounderCard.astro";
+import TeamBackers from "@/components/content/TeamBackers.astro";
+import FaqRow from "@/components/content/FaqRow.astro";
+import HomeCtaBackground from "@/components/content/HomeCtaBackground.astro";
+import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
 ---
 
-<Layout theme="light" title="Home" />
+<Layout theme="light" title="Home" variant="home">
+  <!-- Hero -->
+  <Section variant="home-hero" theme="brand" aria-labelledby="home-title">
+    <ContentWrapper centered>
+      <Eyebrow variant="label" class="text-color-medium">
+        AI native execution control
+      </Eyebrow>
+      <Heading tag="h1" variant="h1" id="home-title">
+        Free your agents.
+        <br />
+        Control the output.
+      </Heading>
+      <Paragraph variant="small" maxWidth={78} class="text-color-medium">
+        Finally, control that lives in the harness. OpenLatch turns your
+        business needs, in plain language, into deterministic guardrails,
+        enforced before each covered action runs, for agents from any AI
+        provider. Now agents can do more, even in your most sensitive workflows.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/meet-us/">Book A Demo</Button>
+        <Button href="#how-openlatch-works" variant="link">
+          How OpenLatch works
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <Img
+      src={heroArtwork}
+      class="max-width-small"
+      transparent
+      loading="eager"
+      fetchPriority="high"
+    />
+    <TrustedLogos />
+  </Section>
+
+  <!-- Introduction -->
+  <Section variant="home">
+    <ContentWrapper>
+      <Paragraph variant="h3">
+        Agents act. They run commands, edit files, call tools, and push code,
+        often with the same access as the person who launched them.{" "}
+        <span class="text-color-subtle">
+          Between a prompt and its result, an agent can take hundreds of actions
+          a minute, and no one can say in advance exactly what they’ll be.
+          Sometimes, agents deliver results that no one saw coming. Sometimes,
+          they deliver results that no one wants.
+        </span>
+      </Paragraph>
+    </ContentWrapper>
+  </Section>
+
+  <!-- Risks -->
+  <Section variant="home-panel" aria-labelledby="risks-title">
+    <Heading tag="h2" variant="h3" id="risks-title">
+      The potential consequences are very real
+    </Heading>
+    <RiskBento>
+      <RiskCard
+        heading="Safety"
+        description="File deletion / Destructive commands / Production changes / Sandbox evasion"
+        artwork="Safety"
+      />
+      <RiskCard
+        heading="Compliance"
+        description="Exposed data / SOC 2 violations / PII access / Audit gaps"
+        artwork="Compliance"
+      />
+      <RiskCard
+        heading="Economics"
+        description="Token overspend / Runaway loops / Unauthorized spend / Budget burn"
+        artwork="Economics"
+      />
+      <RiskCard
+        heading="Security"
+        description="Prompt injection / Agent hijacking / RAG poisoning / Memory poisoning / +4"
+        artwork="Security"
+      />
+      <RiskCard
+        heading="Quality"
+        description="Skipped review / Skipped tests / Bypassed process / Hallucinated commands"
+        artwork="Quality"
+      />
+    </RiskBento>
+  </Section>
+
+  <!-- How OpenLatch works -->
+  <Section
+    variant="home-dark"
+    theme="dark"
+    id="how-openlatch-works"
+    aria-labelledby="how-title"
+  >
+    <ContentWrapper centered>
+      <Heading tag="h2" variant="h1" id="how-title">
+        How OpenLatch works
+      </Heading>
+      <ButtonWrapper>
+        <Eyebrow variant="label-tag">Discover + Posture Management</Eyebrow>
+        <Eyebrow variant="label-tag">
+          Inspect + AI Detection and{" "}<br />Response (AIDR)
+        </Eyebrow>
+        <Eyebrow variant="label-tag">Monitor + Audit</Eyebrow>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <ProductStep artwork="1-717-imgGroup1321314971.svg">
+      <ContentWrapper>
+        <Eyebrow variant="label">Posture Management</Eyebrow>
+        <Heading tag="h3" variant="h3">
+          Every agent, sanctioned or not: <span class="product-step_phrase">Their identity,</span> what they use, what
+          they can reach
+        </Heading>
+        <Paragraph variant="small" class="text-color-inverse-medium">
+          Agents are already running in your company, some through your official
+          subscriptions, some as shadow AI. OpenLatch tells you what they are,
+          whose they are, and how far its control extends over each.
+        </Paragraph>
+        <ul class="product-step_points text-style-small">
+          <li>
+            One record of every agent OpenLatch finds, sanctioned or not, from
+            any provider or framework.
+          </li>
+          <li>
+            What each agent can actually reach — what it does, the sites it
+            visits, the files it touches — with an alert when its tools or
+            configuration change.
+          </li>
+        </ul>
+      </ContentWrapper>
+    </ProductStep>
+    <ProductStep artwork="1-717-imgGroup1321314972.svg">
+      <ContentWrapper>
+        <Eyebrow variant="label">
+          Runtime execution control layer for AI agents
+        </Eyebrow>
+        <Heading tag="h3" variant="h3">
+          Include every agent in an Autonomy Zone. <span class="product-step_phrase">Then let it work.</span>
+        </Heading>
+        <Paragraph variant="small" class="text-color-inverse-medium">
+          The operating envelope for a set of agents: Guardrails inside the
+          Autonomy Zone are enforced deterministically, with hardwired rules,
+          enforced the same way every time, whatever the model, the context
+          window or the agent’s memory says. You define what they do, the
+          conditions they work under, and the consequences the business accepts.
+          OpenLatch judges every covered action against the Autonomy Zone, and
+          rules on whether to Allow, Ask, Block, or Optimize.
+        </Paragraph>
+        <DecisionCells />
+      </ContentWrapper>
+    </ProductStep>
+    <ProductStep artwork="1-717-imgGroup1321314973.svg">
+      <ContentWrapper>
+        <Eyebrow variant="label">
+          See every action. Enforce on every one.
+        </Eyebrow>
+        <Heading tag="h3" variant="h3">
+          The power of agents. <span class="product-step_phrase">The confidence</span> to let them act.
+        </Heading>
+        <Paragraph variant="small">
+          Thousands of agents. Hundreds of policies. One consistent way to see,
+          control, and audit what happens. OpenLatch unifies control across
+          teams and AI providers, with enforcement built directly into each
+          agent’s execution path.
+        </Paragraph>
+        <ButtonWrapper>
+          <Button href="/meet-us/">Book A Demo</Button>
+          <Button href="https://www.google.com" emphasis="secondary">
+            Use Cases
+          </Button>
+        </ButtonWrapper>
+      </ContentWrapper>
+    </ProductStep>
+  </Section>
+
+  <!-- Coverage -->
+  <Section variant="home-matrix" aria-labelledby="coverage-title">
+    <ContentWrapper variant="section-heading">
+      <ContentWrapper>
+        <Eyebrow variant="label" class="text-color-coverage">
+          How it works
+        </Eyebrow>
+        <Heading tag="h2" variant="h1" maxWidth={25} id="coverage-title">
+          Every agent. Every action.
+          <br />
+          Nothing slips through.
+        </Heading>
+      </ContentWrapper>
+      <Paragraph
+        slot="column2"
+        variant="large"
+        maxWidth={38}
+        class="text-color-coverage"
+      >
+        OpenLatch runs inside every agent, so every kind of action meets a
+        decision before it runs. One engine, and every team reads it their own
+        way.
+      </Paragraph>
+    </ContentWrapper>
+    <CoverageMatrix />
+  </Section>
+
+  <!-- Integrations -->
+  <Section variant="home" aria-labelledby="agents-title">
+    <ContentWrapper centered>
+      <Heading tag="h2" variant="h3" id="agents-title">
+        Works with the agents you already run
+      </Heading>
+      <Paragraph variant="small" maxWidth={75} class="text-color-medium">
+        OpenLatch lives in the harness, so it isn’t tied to any one provider’s
+        stack. Use the agents and providers you choose. Switch them up when you
+        want.
+      </Paragraph>
+    </ContentWrapper>
+    <AgentLogos />
+  </Section>
+
+  <!-- Comparison -->
+  <Section variant="home" aria-labelledby="comparison-title">
+    <ContentWrapper variant="section-heading">
+      <ContentWrapper>
+        <Eyebrow variant="label" class="text-color-medium">
+          Why OpenLatch
+        </Eyebrow>
+        <Heading tag="h2" variant="h2" id="comparison-title">
+          Most agent controls fall short.
+        </Heading>
+      </ContentWrapper>
+      <Paragraph
+        slot="column2"
+        variant="large"
+        maxWidth={36}
+        class="text-color-medium"
+      >
+        Each approach solves something real. Each leaves a gap at the moment of
+        the action.
+      </Paragraph>
+    </ContentWrapper>
+    <ControlComparison />
+  </Section>
+
+  <!-- Team -->
+  <Section variant="home-team" aria-labelledby="team-title">
+    <ContentWrapper variant="section-heading">
+      <ContentWrapper>
+        <Eyebrow variant="label" class="text-color-medium">
+          The OpenLatch team
+        </Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h2"
+          maxWidth={31}
+          class="text-wrap-default"
+          id="team-title"
+        >
+          Founders who’ve built enterprise AI and cybersecurity products
+          together for more than a decade.
+        </Heading>
+      </ContentWrapper>
+      <Paragraph
+        slot="column2"
+        variant="large"
+        maxWidth={31}
+        class="text-color-medium"
+      >
+        We’re building OpenLatch so businesses can adopt useful agents with
+        confidence, and create value faster.
+      </Paragraph>
+    </ContentWrapper>
+    <Grid medium={2} class="gap-4">
+      <FounderCard
+        name="Luc Delsalle"
+        jobTitle="Co-founder and CEO"
+        bio="Started at Apple on WebKit, joined the founding team of France’s national cybersecurity agency ANSSI, then co-founded Alsid as CTO. After Tenable acquired Alsid he became its VP of Engineering, then shipped some of the first production agentic systems at Ailevate."
+      />
+      <FounderCard
+        name="Johann Demangeot"
+        jobTitle="Co-founder and COO"
+        bio="Fifteen years in enterprise sales alongside CISOs, CTOs and CIOs, including global roles at Symantec and Forcepoint. Led go-to-market at Alsid, then Tenable’s Southern Europe business and its global Identity organization."
+      />
+    </Grid>
+    <TeamBackers />
+  </Section>
+
+  <!-- FAQ -->
+  <Section
+    variant="home"
+    aria-labelledby="faq-title"
+    containerClass="max-width-small"
+  >
+    <ContentWrapper variant="columns" column1Class="align-self-start">
+      <Eyebrow variant="label">FAQ</Eyebrow>
+      <Heading tag="h2" variant="h3" id="faq-title">
+        The hard questions, answered
+      </Heading>
+      <ContentWrapper slot="column2">
+        <FaqRow
+          open
+          question="When should a company use OpenLatch?"
+          answer="When AI agent adoption is outpacing your controls, or you want to scale it without losing control. From your first power users to deployment across teams, OpenLatch makes agent activity and exposure visible and enforces your rules before actions run, so agents can do more while staying aligned with your company’s priorities."
+        />
+        <FaqRow
+          question="What makes OpenLatch different?"
+          answer="OpenLatch checks each covered action against your rules before it runs. For example, an agent can read a file on its own, but need approval before it sends that file to an external service. Each decision leaves a record your team can review."
+        />
+        <FaqRow
+          question="How does OpenLatch help at different levels of maturity?"
+          answer="If you’re just getting started, you can see which agents are in use and what they can access. As more teams adopt them, you can set rules for shared workflows and review how those rules apply across agents."
+        />
+        <FaqRow
+          question="How is OpenLatch different from a model or MCP gateway?"
+          answer="A gateway sees requests that pass through it. An agent can also edit a local file or run a shell command without going through that gateway. OpenLatch runs inside the agent’s harness, where it can check those actions too."
+        />
+        <FaqRow
+          question="Will OpenLatch slow down our agents or our teams?"
+          answer="You decide which actions need a person’s approval. Routine actions within your rules can proceed automatically. If a step needs review, the agent pauses there so your team can decide whether to continue."
+        />
+        <FaqRow
+          question="How does OpenLatch fit our existing stack?"
+          answer="OpenLatch works with the agents and model providers you already use. You can start with one workflow, define which tools and files the agent may access, and apply the same rules to other agents as you expand."
+        />
+      </ContentWrapper>
+    </ContentWrapper>
+  </Section>
+
+  <!-- Demo CTA -->
+  <Section variant="home-cta" aria-labelledby="demo-title">
+    <HomeCtaBackground slot="background" />
+    <ContentWrapper>
+      <Heading tag="h2" variant="h3" id="demo-title">
+        Ready to say yes to your agents?
+      </Heading>
+      <Paragraph variant="small" maxWidth={85}>
+        Talk to the people who built OpenLatch. We’ll walk you through the
+        Autonomy Zone live.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/meet-us/" class="button-border-hover-fill">Book A Demo</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+</Layout>

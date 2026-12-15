@@ -18,12 +18,15 @@ type Props = SeoProps & {
   navOverlap?: boolean;
   /** Enable Lenis smooth scrolling on this page. */
   smoothScroll?: boolean;
+  /** Page presentation. */
+  variant?: "default" | "home";
 };
 
 const {
   theme = "inherit",
   navOverlap = false,
   smoothScroll = true,
+  variant = "default",
   schemaType = "WebPage",
   ...seo
 } = Astro.props;
@@ -34,6 +37,7 @@ const {
   lang="en"
   class:list={[theme !== "inherit" && `theme-${theme}`]}
   data-smooth-scroll={smoothScroll ? "true" : "false"}
+  data-page={variant !== "default" ? variant : undefined}
 >
   <head>
     <BaseHead {...seo} schemaType={schemaType} />
@@ -45,10 +49,21 @@ const {
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer showDemo={variant === "home"} />
   </body>
 </html>
 
 <script>
   import "@/scripts/site.js";
 </script>
+
+<style is:global>
+  @layer components {
+    html[data-page="home"] {
+      --background: var(--light-200);
+      --site-margin-min: 8;
+      background: var(--light-200);
+      scroll-behavior: auto;
+    }
+  }
+</style>

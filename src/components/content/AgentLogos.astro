@@ -1,0 +1,89 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { homeAsset } from "@/utils/homepage-assets";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const logos = [
+  ["Claude Code", "imgAgentLogoClaudeCode"],
+  ["OpenAI", "imgLogo"],
+  ["Cursor", "imgMark"],
+  ["GitHub Copilot", "imgLogo1"],
+  ["Cline", "imgGroup2"],
+  ["LangChain", "imgLogo2"],
+  ["OpenAI Codex", "imgMark1"],
+  ["Terminal", "imgLogo3"],
+  ["Mistral", "imgMark2"],
+  ["Gemini", "imgGroup3"],
+  ["AI agent", "imgLogo4"],
+  ["AI provider", "imgLogo5"],
+  ["AI framework", "imgGroup15"],
+  ["AI tools", "imgLogo6"],
+  ["Agent runtime", "imgLogo7"],
+  ["OpenClaw", "imgLogo8"],
+];
+---
+
+{render && (
+  <div class:list={["agent-logos_wrap", className]} {...rest}>
+    <div class="agent-logos_list">
+      {logos.map(([name, file]) => (
+        <div class="agent-logos_tile">
+          <img
+            class="agent-logos_logo"
+            src={homeAsset(`1-924-${file}.svg`)}
+            alt={name}
+            width="40"
+            height="40"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .agent-logos_wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-block: var(--space-1);
+    }
+    .agent-logos_list {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-3);
+      max-width: 54rem;
+      margin-inline: auto;
+    }
+    .agent-logos_tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark-900);
+      border-radius: var(--radius-small);
+      aspect-ratio: 1;
+      min-width: 0;
+    }
+    .agent-logos_logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+    .agent-logos_wrap {
+      @media (width < 48rem) {
+        padding-bottom: var(--space-3);
+        .agent-logos_list {
+          width: 43rem;
+          gap: var(--space-2);
+        }
+        .agent-logos_logo {
+          width: 1.75rem;
+          height: 1.75rem;
+        }
+      }
+    }
+  }
+</style>

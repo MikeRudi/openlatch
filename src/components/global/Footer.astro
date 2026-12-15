@@ -1,18 +1,24 @@
 ---
 import Icon from "@/components/media/Icon.astro";
+import Button from "@/components/Button.astro";
 import mark from "@/assets/logo/openlatch-mark.svg";
 import wordmark from "@/assets/logo/openlatch-wordmark.svg";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Show the booking link below the tagline. */
+  showDemo?: boolean;
 }
 
-const { render = true } = Astro.props;
+const { render = true, showDemo = false } = Astro.props;
 ---
 
 {render && (
-  <footer class="footer_wrap theme-dark">
+  <footer
+    class:list={["footer_wrap", "theme-dark", showDemo && "demo"]}
+    data-footer-fit={showDemo ? undefined : ""}
+  >
     <div class="footer_content">
       <div class="footer_inner">
         <nav class="footer_nav" aria-label="Footer">
@@ -56,6 +62,9 @@ const { render = true } = Astro.props;
           <p class="footer_tagline text-style-h3">
             Free your agents. Control the actions.
           </p>
+          <Button render={showDemo} href="/meet-us/">
+            Book a demo
+          </Button>
         </div>
         <div class="footer_bottom">
           <div class="footer_contact">
@@ -122,7 +131,7 @@ const { render = true } = Astro.props;
 
   function initFooterFit() {
     cleanupFooterFit?.();
-    const footer = document.querySelector<HTMLElement>(".footer_wrap");
+    const footer = document.querySelector<HTMLElement>("[data-footer-fit]");
     const inner = footer?.querySelector<HTMLElement>(".footer_inner");
     const wordmark = footer?.querySelector<HTMLElement>(".footer_wordmark");
     const nav = document.querySelector<HTMLElement>(".nav_wrap");
@@ -328,6 +337,28 @@ const { render = true } = Astro.props;
       color: var(--text);
     }
 
+    .footer_wrap.demo {
+      @media (width >= 64rem) {
+        padding-top: 0;
+        .footer_content {
+          min-height: calc(100dvh - var(--nav-height) - 2 * var(--site-margin));
+          display: flex;
+          flex-direction: column;
+        }
+        .footer_inner {
+          flex: 1;
+          padding-top: var(--space-4);
+          gap: var(--space-4);
+          & > * {
+            margin-top: auto;
+          }
+        }
+        .footer_brand {
+          padding-block: 0;
+        }
+      }
+    }
+
     @media (width < 48rem) {
       .footer_inner {
         padding-inline: var(--site-margin);
@@ -344,15 +375,19 @@ const { render = true } = Astro.props;
       .footer_bottom {
         flex-direction: column;
         text-align: center;
+        row-gap: var(--space-4);
       }
 
       .footer_contact {
         justify-content: center;
+        column-gap: var(--space-4);
       }
 
       .footer_legal {
+        width: min(100%, 18rem);
         .footer_links {
-          gap: var(--space-3) var(--space-4);
+          justify-content: space-between;
+          gap: var(--space-3) var(--space-2);
         }
       }
     }

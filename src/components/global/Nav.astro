@@ -33,9 +33,8 @@ const { render = true, navOverlap = false } = Astro.props;
       <nav class="nav_menu" id="nav-menu" aria-label="Main">
         <div class="nav_menu_inner">
           <ul class="nav_links">
-            <NavLink href="https://openlatch.vercel.app/">Product</NavLink>
-            <NavLink href="https://openlatch.vercel.app/">Use cases</NavLink>
-            <NavLink href="https://openlatch.vercel.app/">About us</NavLink>
+            <NavLink href="/">Home</NavLink>
+            <NavLink href="/meet-us/">Meet us</NavLink>
             <NavLink href="https://openlatch.vercel.app/">Docs</NavLink>
           </ul>
         </div>
@@ -91,14 +90,17 @@ const { render = true, navOverlap = false } = Astro.props;
       }
     });
 
-    document.addEventListener("click", (event) => {
+    const closeOutside = (event: Event) => {
       const target = event.target;
       if (!nav.classList.contains("open") || !(target instanceof Node)) return;
       if (!nav.contains(target)) setOpen(false);
-    });
+    };
+
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
 
     window
-      .matchMedia("(width >= 48rem)")
+      .matchMedia("(width >= 64rem)")
       .addEventListener("change", (event) => {
         if (event.matches) setOpen(false);
       });
@@ -108,18 +110,22 @@ const { render = true, navOverlap = false } = Astro.props;
 <style is:global>
   @layer components {
     .nav_wrap {
+      --_nav-inset: var(--space-4);
+      --_nav-edge: color-mix(in srgb, var(--light-100) 60%, transparent);
       position: sticky;
-      top: 0;
+      top: var(--site-margin);
       z-index: 100;
       display: flex;
       justify-content: center;
       width: var(--site-width);
       max-width: calc(var(--max-width-large) - var(--site-margin) * 2);
       margin-inline: auto;
-      padding-inline: var(--site-margin);
+      margin-bottom: var(--site-margin);
+      padding-inline: var(--_nav-inset);
       background-color: var(--background);
       color: var(--text);
-      border-bottom: var(--border-width) solid var(--border);
+      border: var(--border-width) solid var(--_nav-edge);
+      border-radius: var(--radius-main);
 
       &.nav-overlap {
         position: fixed;
@@ -139,24 +145,29 @@ const { render = true, navOverlap = false } = Astro.props;
     /* Bar height */
     .nav_logo,
     .nav_toggle {
-      min-height: var(--nav-height);
+      min-height: calc(var(--nav-height) - 2 * var(--border-width));
     }
 
     .nav_logo {
       display: flex;
       align-items: center;
-      width: 12rem;
-      transition: opacity var(--hover-duration) var(--hover-ease);
+      width: min(12rem, calc(var(--nav-height) * 3.1));
+      & path {
+        transition: fill var(--hover-duration) var(--hover-ease);
+      }
+      &:focus-visible path {
+        fill: var(--brand-500);
+      }
       @media (hover: hover) {
-        &:hover {
-          opacity: 0.6;
+        &:hover path {
+          fill: var(--brand-500);
         }
       }
     }
 
     .nav_toggle {
-      --_icon-width: 1.5rem;
-      --_bar-gap: 0.5rem;
+      --_icon-width: 1.25rem;
+      --_bar-gap: 0.375rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -164,6 +175,7 @@ const { render = true, navOverlap = false } = Astro.props;
       margin-right: calc((2.75rem - var(--_icon-width)) / -2);
       color: inherit;
       border-radius: var(--radius-small);
+      outline-offset: var(--focus-offset-inner);
       transition: opacity var(--hover-duration) var(--hover-ease);
       @media (hover: hover) {
         &:hover {
@@ -176,46 +188,52 @@ const { render = true, navOverlap = false } = Astro.props;
       position: relative;
       display: block;
       width: var(--_icon-width);
-      height: calc(var(--_bar-gap) + var(--border-width));
+      height: calc(var(--border-width) * 2);
+      background-color: currentcolor;
+      transition: background-color var(--open-duration) var(--open-ease);
       &::before,
       &::after {
         content: "";
         position: absolute;
         inset-inline: 0;
-        height: var(--border-width);
+        height: 100%;
         background-color: currentcolor;
         transition: transform var(--open-duration) var(--open-ease);
       }
       &::before {
-        top: 0;
+        transform: translateY(calc(-1 * var(--_bar-gap)));
       }
       &::after {
-        top: var(--_bar-gap);
+        transform: translateY(var(--_bar-gap));
       }
     }
 
     .nav_wrap.open .nav_toggle_icon {
+      background-color: transparent;
       &::before {
-        transform: translateY(calc(var(--_bar-gap) / 2)) rotate(45deg);
+        transform: rotate(45deg);
       }
       &::after {
-        transform: translateY(calc(var(--_bar-gap) / -2)) rotate(-45deg);
+        transform: rotate(-45deg);
       }
     }
 
     .nav_menu {
       position: absolute;
-      top: 100%;
-      inset-inline: 0;
+      top: calc(100% + var(--space-1));
+      inset-inline: calc(-1 * var(--border-width));
       display: grid;
       grid-template-rows: 0fr;
       visibility: hidden;
-      max-height: calc(100svh - var(--nav-height));
+      max-height: calc(
+        100dvh - var(--nav-height) - 2 * var(--site-margin) - var(--space-1)
+      );
       overflow-x: clip;
       overflow-y: auto;
       overscroll-behavior: contain;
       background-color: var(--background);
-      border-bottom: var(--border-width) solid var(--border);
+      border: var(--border-width) solid var(--_nav-edge);
+      border-radius: var(--radius-main);
       transition:
         grid-template-rows var(--open-duration) var(--open-ease),
         visibility var(--open-duration) var(--open-ease);
@@ -240,7 +258,7 @@ const { render = true, navOverlap = false } = Astro.props;
     .nav_links {
       display: flex;
       flex-direction: column;
-      padding: var(--space-2) var(--site-margin) var(--space-4);
+      padding: var(--space-1) var(--_nav-inset);
       font-size: var(--text-main);
       font-weight: var(--primary-medium);
       & > li + li {
@@ -251,59 +269,29 @@ const { render = true, navOverlap = false } = Astro.props;
     .nav_link {
       display: block;
       padding-block: var(--space-3);
-      color: color-mix(in lab, currentcolor 60%, transparent);
+      color: var(--text);
       text-decoration: none;
       text-underline-offset: 0.4em;
       text-decoration-thickness: var(--border-width);
       transition: color var(--hover-duration) var(--hover-ease);
       &[aria-current="page"] {
-        color: var(--text);
+        color: var(--brand-500);
       }
       @media (hover: hover) {
         &:hover {
-          color: var(--text);
+          color: var(--brand-500);
         }
       }
     }
 
-    @media (width >= 48rem) {
-      .nav_toggle {
-        display: none;
-      }
+    .nav-btn-wrap {
+      display: none;
+    }
 
+    @media (width >= 64rem) {
+      .nav_toggle,
       .nav_menu {
-        position: static;
-        display: block;
-        visibility: visible;
-        background-color: transparent;
-        border-bottom: 0;
-      }
-
-      .nav_menu_inner {
-        overflow: visible;
-        opacity: 1;
-      }
-
-      .nav_links {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        padding: 0;
-        gap: var(--space-4);
-        font-size: var(--text-small);
-        pointer-events: none;
-        opacity: 0;
-        & > li + li {
-          border-top: 0;
-        }
-      }
-
-      .nav_link {
-        padding-block: 0;
-        letter-spacing: var(--letter-spacing-normal);
-        &[aria-current="page"] {
-          text-decoration: underline;
-        }
+        display: none;
       }
 
       .nav-btn-wrap {
@@ -313,11 +301,7 @@ const { render = true, navOverlap = false } = Astro.props;
         align-items: center;
       }
       .nav_wrap {
-        padding-inline: var(--space-6);
-        margin-inline: auto;
-        border-radius: var(--radius-main);
-        top: var(--site-margin);
-        margin-bottom: var(--site-margin);
+        --_nav-inset: var(--space-6);
       }
     }
   }

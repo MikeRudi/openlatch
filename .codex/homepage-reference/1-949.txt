@@ -1,0 +1,137 @@
+type TableRowProps = {
+  className?: string;
+  approach?: string;
+  breakpoint?: "Desktop";
+  gap?: string;
+  openLatch?: string;
+  strength?: string;
+  type?: "Header" | "Row";
+};
+
+function TableRow({ className, approach = "Gateways and proxies", breakpoint = "Desktop", gap = "Can’t see local actions: shell, files, tools", openLatch = "Enforces on the action itself, wherever the agent runs", strength = "Route and log model traffic", type = "Header" }: TableRowProps) {
+  const isHeaderAndDesktop = type === "Header" && breakpoint === "Desktop";
+  const isRowAndDesktop = type === "Row" && breakpoint === "Desktop";
+  return (
+    <div className={className || `content-stretch flex items-start relative w-[1168px] ${isRowAndDesktop ? "border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)]" : ""}`} id={isRowAndDesktop ? "node-1_447" : "node-1_437"}>
+      <div className={`absolute bg-[var(--color-highlight-lime,#d6fda4)] bottom-0 right-0 w-[388px] ${isRowAndDesktop ? "top-[-1px]" : "top-0"}`} id={isRowAndDesktop ? "node-1_448" : "node-1_438"} data-name="Highlight" />
+      <div className={`content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-[250px] ${isRowAndDesktop ? "py-[var(--layout-component-padding-lg,24px)]" : "pb-[var(--layout-component-padding-sm,12px)] pt-[var(--layout-component-padding-lg,24px)]"}`} id={isRowAndDesktop ? "node-1_449" : "node-1_439"} data-name="Cell — Approach">
+        {isHeaderAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-full" data-node-id="1:440">
+            {approach}
+          </p>
+        )}
+        {isRowAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-label-m-size,15px)] tracking-[-0.0375px] w-full" data-node-id="1:450">
+            {approach}
+          </p>
+        )}
+      </div>
+      <div className={`content-stretch flex flex-col items-start overflow-clip px-[var(--layout-component-padding-md,16px)] relative shrink-0 w-[230px] ${isRowAndDesktop ? "py-[var(--layout-component-padding-lg,24px)]" : "pb-[var(--layout-component-padding-sm,12px)] pt-[var(--layout-component-padding-lg,24px)]"}`} id={isRowAndDesktop ? "node-1_451" : "node-1_441"} data-name="Cell — Strength">
+        {isHeaderAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-full" data-node-id="1:442">
+            {strength}
+          </p>
+        )}
+        {isRowAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] not-italic relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-m-size,16px)] tracking-[-0.04px] w-full" data-node-id="1:452">
+            {strength}
+          </p>
+        )}
+      </div>
+      <div className={`content-stretch flex flex-col items-start overflow-clip px-[var(--layout-component-padding-md,16px)] relative shrink-0 w-[300px] ${isRowAndDesktop ? "py-[var(--layout-component-padding-lg,24px)]" : "pb-[var(--layout-component-padding-sm,12px)] pt-[var(--layout-component-padding-lg,24px)]"}`} id={isRowAndDesktop ? "node-1_453" : "node-1_443"} data-name="Cell — Gap">
+        {isHeaderAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-full" data-node-id="1:444">
+            {gap}
+          </p>
+        )}
+        {isRowAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] not-italic relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-m-size,16px)] tracking-[-0.04px] w-full" data-node-id="1:454">
+            {gap}
+          </p>
+        )}
+      </div>
+      <div className={`content-stretch flex flex-col items-start overflow-clip px-[var(--layout-component-padding-md,16px)] relative shrink-0 w-[388px] ${isRowAndDesktop ? "py-[var(--layout-component-padding-lg,24px)]" : "pb-[var(--layout-component-padding-sm,12px)] pt-[var(--layout-component-padding-lg,24px)]"}`} id={isRowAndDesktop ? "node-1_455" : "node-1_445"} data-name="Cell — OpenLatch">
+        {isHeaderAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-full" data-node-id="1:446">
+            {openLatch}
+          </p>
+        )}
+        {isRowAndDesktop && (
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-body-m-size,16px)] tracking-[-0.04px] w-full" data-node-id="1:456">
+            {openLatch}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Artboard() {
+  return (
+    <div
+      className="bg-[var(--color-surface-surface-1,#f5f2ef)] content-stretch flex flex-col gap-[var(--layout-stack-gap-3xl,88px)] items-start overflow-clip px-[128px] py-[var(--layout-section-padding-y,120px)] relative rounded-[var(--radius-xl,32px)] size-full"
+      data-node-id="1:949"
+      data-development-annotations="****Comparison table****
+
+Rows = other approaches. Last column = what OpenLatch does, highlighted as one continuous lime block.
+
+  
+
+*   Real <table>, 4 columns. Content comes from the Table Row component.
+*   No interaction.
+
+  
+
+Mobile: each row becomes a block, with the OpenLatch answer in a lime card (Table Row · Breakpoint=Mobile)."
+      data-name="Artboard"
+    >
+      <div className="[word-break:break-word] content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="1:950" data-name="Frame">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start overflow-clip relative shrink-0" data-node-id="1:951" data-name="Frame">
+          <p className="font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:952">
+            Why OpenLatch
+          </p>
+          <p className="font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.1] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-m-size,40px)] tracking-[-0.8px] w-[640px]" data-node-id="1:953">
+            Most agent controls fall short.
+          </p>
+        </div>
+        <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] not-italic relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-l-size,18px)] tracking-[-0.09px] w-[400px]" data-node-id="1:954">
+          Each approach solves something real. Each leaves a gap at the moment of the action.
+        </p>
+      </div>
+      <div className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-full" data-node-id="1:955" data-name="Table">
+        <TableRow approach="Approach" className="content-stretch flex items-start relative shrink-0 w-full" gap="Where it falls short" openLatch="OpenLatch" strength="What it does well" />
+        <TableRow className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" type="Row" />
+        <TableRow approach="Input screening" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Judges what goes in, not what the agent does" openLatch="Rules on every covered action before it runs" strength="Catches malicious prompts" type="Row" />
+        <TableRow approach="Prompts and skills" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Suggestions a model can ignore" openLatch="Hardwired rules a model can’t talk its way past" strength="Steer behavior cheaply" type="Row" />
+        <TableRow approach="Hand-written guardrails" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Brittle, per agent, hard to maintain" openLatch="Plain-language policies, one zone for many agents" strength="Precise for one workflow" type="Row" />
+        <TableRow approach="Observability and alerts" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Only after the fact" openLatch="Decides before it happens, then logs it" strength="Show what happened" type="Row" />
+        <TableRow approach="Point tools" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Fragmented coverage" openLatch="Safety, compliance, cost and security in one layer" strength="Solve one risk well" type="Row" />
+        <TableRow approach="Vendor-bound controls" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Locked to one provider" openLatch="Works across providers and frameworks" strength="Native to one platform" type="Row" />
+        <TableRow approach="Model-as-judge" className="border-[var(--color-border-subtle,#1f18141f)] border-solid border-t-[length:var(--stroke-default,1px)] content-stretch flex items-start relative shrink-0 w-full" gap="Probabilistic; can be wrong or tricked" openLatch="Deterministic: same action, same verdict" strength="Flexible and context-aware" type="Row" />
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Mono/Label: Font(family: "var(--font-family-mono)", style: Medium, size: var(--type-mono-label-size), weight: 500, lineHeight: 1.2000000476837158, letterSpacing: 4), Headline/M: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-m-size), weight: 400, lineHeight: 1.100000023841858, letterSpacing: -2), Body/L: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-l-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: -0.5), Label/M: Font(family: "var(--font-family-body)", style: Medium, size: var(--type-label-m-size), weight: 500, lineHeight: 1.2999999523162842, letterSpacing: -0.25), Body/M: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-m-size), weight: 400, lineHeight: 1.5, letterSpacing: -0.25).
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Table Row
+**Node ID:** 1:436
+
+Comparison table. Header row uses mono labels; the last column is the OpenLatch highlight.
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.
+
+Some elements have annotation data attributes. They provide extra information about how the element should be implemented.IMPORTANT: Do not ignore these annotation attributes. They should not appear in your final code.

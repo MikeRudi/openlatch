@@ -1,0 +1,143 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/000177e8-0025-4edb-82de-3e7d65181c87";
+const imgArtworkAbsArtwork = `${assetPathPrefix}/43e303648ad631db.svg`;
+const imgArtworkAbsArtwork1 = `${assetPathPrefix}/4ed4be4c418df92b.svg`;
+const imgArtworkAbsArtwork2 = `${assetPathPrefix}/5bcc4e14b6705b9d.svg`;
+const imgLock3Back = `${assetPathPrefix}/7ca10fa2bcb1afd0.svg`;
+const imgLock2Middle = `${assetPathPrefix}/1579c1be11fa9ebb.svg`;
+const imgLock1Front = `${assetPathPrefix}/8ab461072a3c6410.svg`;
+const imgArtworkAbsArtwork3 = `${assetPathPrefix}/d63b5ce3d838fe98.svg`;
+
+export default function Artboard() {
+  return (
+    <div className="bg-[var(--color-surface-raised,white)] content-stretch flex flex-col gap-[var(--layout-stack-gap-3xl,88px)] items-start overflow-clip px-[128px] py-[var(--layout-section-padding-y,120px)] relative rounded-[var(--radius-xl,32px)] size-full" data-node-id="1:705" data-name="Artboard">
+      <div className="content-stretch flex items-end justify-between overflow-clip relative shrink-0 w-full" data-node-id="1:706" data-name="Frame">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start overflow-clip relative shrink-0" data-node-id="1:707" data-name="Frame">
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.15] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-s-size,32px)] text-pretty tracking-[-0.48px] w-[760px]" data-node-id="1:708">
+            The potential consequences are very real
+          </p>
+        </div>
+      </div>
+      <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-md,16px)] items-start overflow-clip relative shrink-0 w-full" data-node-id="1:709" data-name="Bento">
+        <div className="content-stretch flex gap-[var(--layout-stack-gap-md,16px)] items-start overflow-clip relative shrink-0 w-full" data-node-id="1:710" data-name="Frame">
+          <div className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-lg,24px)] h-[304px] items-start min-w-px overflow-clip p-[var(--layout-component-padding-xl,32px)] relative rounded-[var(--radius-l,20px)]" data-node-id="1:711" data-name="Bento Card — Safety">
+            <div className="absolute content-stretch flex h-[203px] items-start justify-end left-[28px] right-[27.67px] top-[18px]" data-node-id="I1:711;435:626" data-name="Illustration slot">
+              <div className="absolute h-[203px] right-[-28px] top-[18px] w-[205px]" data-node-id="I1:711;432:141" data-name="Illustration/Safety">
+                <div className="absolute h-[203px] left-0 top-0 w-[205px]" data-node-id="I1:711;432:141;432:19" data-name="Artwork [abs: artwork]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgArtworkAbsArtwork} />
+                </div>
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-[min-content]" data-node-id="I1:711;432:138">
+              Safety
+            </p>
+            <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="I1:711;432:139" data-name="Spacer" />
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] min-w-full relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[min-content]" data-node-id="I1:711;432:140">
+              File deletion / Destructive commands / Production changes / Sandbox evasion
+            </p>
+          </div>
+          <div className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-lg,24px)] h-[304px] items-start min-w-px overflow-clip p-[var(--layout-component-padding-xl,32px)] relative rounded-[var(--radius-l,20px)]" data-node-id="1:712" data-name="Bento Card — Compliance">
+            <div className="absolute content-stretch flex h-[203px] items-start justify-end left-[28px] right-[27.67px] top-[18px]" data-node-id="I1:712;435:626" data-name="Illustration slot">
+              <div className="absolute h-[203px] right-[-28px] top-[18px] w-[205px]" data-node-id="I1:712;432:141" data-name="Illustration">
+                <div className="absolute h-[153px] left-0 top-0 w-[205px]" data-node-id="I1:712;432:141;432:51" data-name="Artwork [abs: artwork]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgArtworkAbsArtwork1} />
+                </div>
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-[min-content]" data-node-id="I1:712;432:138">
+              Compliance
+            </p>
+            <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="I1:712;432:139" data-name="Spacer" />
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] min-w-full relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[min-content]" data-node-id="I1:712;432:140">
+              Exposed data / SOC 2 violations / PII access / Audit gaps
+            </p>
+          </div>
+          <div className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-lg,24px)] h-[304px] items-start min-w-px overflow-clip p-[var(--layout-component-padding-xl,32px)] relative rounded-[var(--radius-l,20px)]" data-node-id="1:713" data-name="Bento Card — Economics">
+            <div className="absolute content-stretch flex h-[203px] items-start justify-end left-[28px] right-[27.67px] top-[18px]" data-node-id="I1:713;435:626" data-name="Illustration slot">
+              <div className="absolute h-[203px] right-[-28px] top-[18px] w-[205px]" data-node-id="I1:713;432:141" data-name="Illustration">
+                <div className="absolute h-[183px] left-0 top-0 w-[205px]" data-node-id="I1:713;432:141;432:70" data-name="Artwork [abs: artwork]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgArtworkAbsArtwork2} />
+                </div>
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-[min-content]" data-node-id="I1:713;432:138">
+              Economics
+            </p>
+            <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="I1:713;432:139" data-name="Spacer" />
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] min-w-full relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[min-content]" data-node-id="I1:713;432:140">
+              Token overspend / Runaway loops / Unauthorized spend / Budget burn
+            </p>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[var(--layout-stack-gap-md,16px)] items-start overflow-clip relative shrink-0 w-full" data-node-id="1:714" data-name="Frame">
+          <div className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-lg,24px)] h-[304px] items-start min-w-px overflow-clip p-[var(--layout-component-padding-xl,32px)] relative rounded-[var(--radius-l,20px)]" data-node-id="1:715" data-name="Bento Card — Security">
+            <div className="absolute content-stretch flex h-[203px] items-start justify-end left-[28px] right-[28px] top-[18px]" data-node-id="I1:715;435:626" data-name="Illustration slot">
+              <div className="absolute h-[203px] right-[-28px] top-[18px] w-[205px]" data-node-id="I1:715;432:141" data-name="Illustration">
+                <div className="absolute h-[204px] left-0 overflow-clip top-0 w-[213px]" data-node-id="I1:715;432:141;432:104" data-name="Artwork [abs: artwork]">
+                  <div className="absolute h-[125.36px] left-[127.5px] top-[3.74px] w-[82.1px]" data-node-id="I1:715;432:141;432:105" data-name="Lock 3 — back">
+                    <div className="absolute inset-[-0.6%_-0.91%]">
+                      <img alt="" className="block max-w-none size-full" src={imgLock3Back} />
+                    </div>
+                  </div>
+                  <div className="absolute h-[125.36px] left-[65.3px] top-[39.74px] w-[82.1px]" data-node-id="I1:715;432:141;432:109" data-name="Lock 2 — middle">
+                    <div className="absolute inset-[-0.6%_-0.91%]">
+                      <img alt="" className="block max-w-none size-full" src={imgLock2Middle} />
+                    </div>
+                  </div>
+                  <div className="absolute h-[125.36px] left-[3px] top-[75.64px] w-[82.1px]" data-node-id="I1:715;432:141;432:113" data-name="Lock 1 — front">
+                    <div className="absolute inset-[-0.6%_-0.91%]">
+                      <img alt="" className="block max-w-none size-full" src={imgLock1Front} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-[min-content]" data-node-id="I1:715;432:138">
+              Security
+            </p>
+            <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="I1:715;432:139" data-name="Spacer" />
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] min-w-full relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[min-content]" data-node-id="I1:715;432:140">
+              Prompt injection / Agent hijacking / RAG poisoning / Memory poisoning / +4
+            </p>
+          </div>
+          <div className="bg-[var(--color-surface-surface-2,#e9e4e0)] content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-lg,24px)] h-[304px] items-start min-w-px overflow-clip p-[var(--layout-component-padding-xl,32px)] relative rounded-[var(--radius-l,20px)]" data-node-id="1:716" data-name="Bento Card — Quality">
+            <div className="absolute content-stretch flex h-[203px] items-start justify-end left-[28px] right-[28px] top-[18px]" data-node-id="I1:716;435:626" data-name="Illustration slot">
+              <div className="absolute h-[203px] right-[-28px] top-[18px] w-[205px]" data-node-id="I1:716;432:141" data-name="Illustration">
+                <div className="absolute h-[203px] left-0 top-0 w-[297.733px]" data-node-id="I1:716;432:141;432:118" data-name="Artwork [abs: artwork]">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgArtworkAbsArtwork3} />
+                </div>
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] min-w-full not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-[min-content]" data-node-id="I1:716;432:138">
+              Quality
+            </p>
+            <div className="flex-[1_0_0] min-h-px relative w-full" data-node-id="I1:716;432:139" data-name="Spacer" />
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] min-w-full relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase w-[min-content]" data-node-id="I1:716;432:140">
+              Skipped review / Skipped tests / Bypassed process / Hallucinated commands
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Headline/S: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-s-size), weight: 400, lineHeight: 1.149999976158142, letterSpacing: -1.5), Headline/XS: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-xs-size), weight: 400, lineHeight: 1.2000000476837158, letterSpacing: -1), Mono/Label: Font(family: "var(--font-family-mono)", style: Medium, size: var(--type-mono-label-size), weight: 500, lineHeight: 1.2000000476837158, letterSpacing: 4).
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Bento Card
+**Node ID:** 1:198
+
+Risk card for the bento grid. Set to Fill width; swap the Illustration.
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

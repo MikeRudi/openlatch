@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { slotContent } from "@/utils/slots";
+import { homeAsset } from "@/utils/homepage-assets";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Illustration asset. */
+  artwork: string;
+}
+const { render = true, artwork, class: className, ...rest } = Astro.props;
+const content = await slotContent(Astro.slots);
+---
+
+{render && artwork && content && (
+  <div class:list={["product-step_wrap", className]} {...rest}>
+    <img
+      class="product-step_artwork"
+      src={homeAsset(artwork)}
+      alt=""
+      width="487"
+      height="532"
+    />
+    <div class="product-step_content" set:html={content} />
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .product-step_wrap {
+      --h3-text-wrap: pretty;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+      align-items: center;
+      width: 100%;
+      max-width: var(--max-width-small);
+      align-self: center;
+      padding-block: var(--space-8);
+    }
+    .product-step_artwork {
+      width: 100%;
+      height: auto;
+    }
+    .product-step_points {
+      list-style: disc;
+      padding-left: var(--space-4);
+      margin-top: var(--space-1);
+      text-box: normal;
+      color: var(--home-text-inverse-medium);
+    }
+    .product-step_content {
+      min-width: 0;
+      max-width: 54ch;
+      width: 100%;
+      justify-self: center;
+    }
+    .product-step_wrap {
+      @media (48rem <= width < 64rem) {
+        --h3-text-wrap: balance;
+        .product-step_content {
+          max-width: none;
+        }
+        .product-step_phrase {
+          white-space: nowrap;
+        }
+      }
+      @media (width < 64rem) {
+        & {
+          grid-template-columns: 1fr;
+          gap: var(--space-8);
+          padding-block: var(--space-5);
+        }
+        .product-step_artwork {
+          max-width: 18rem;
+          margin-inline: auto;
+        }
+        .product-step_content {
+          --content-alignment: center;
+        }
+        .product-step_points {
+          padding-left: 0;
+          list-style-position: inside;
+        }
+      }
+    }
+  }
+</style>

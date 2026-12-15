@@ -1,0 +1,509 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/6906c886-b60d-42cc-984a-b77c400c798d";
+const imgAgentLogoClaudeCode = `${assetPathPrefix}/64dcd229d45f0161.svg`;
+const imgLogo = `${assetPathPrefix}/aff7275ff1a1b6f0.svg`;
+const imgLogo1 = `${assetPathPrefix}/55087b4d6e938d95.svg`;
+const imgLogo2 = `${assetPathPrefix}/58cf01bc1c920549.svg`;
+const imgLogo3 = `${assetPathPrefix}/99d9d762cdd4aa2b.svg`;
+const imgLogo4 = `${assetPathPrefix}/3e43c90e987351ac.svg`;
+const imgGroup = `${assetPathPrefix}/84a9063c121797ae.svg`;
+const imgGroup1 = `${assetPathPrefix}/e35c264879a17f99.svg`;
+const imgLatch = `${assetPathPrefix}/7323b0ba6da3f77b.svg`;
+const imgLatch1 = `${assetPathPrefix}/3e954adb2f1a08f0.svg`;
+const imgLogo5 = `${assetPathPrefix}/896cd40890128f1c.svg`;
+const imgAgentLogoClaudeCode1 = `${assetPathPrefix}/325a0e9c7ac4e962.svg`;
+const imgLogo6 = `${assetPathPrefix}/033b7441ccb594bd.svg`;
+
+type TagProps = {
+  className?: string;
+  label?: string;
+  style?: "Lime" | "Sand";
+};
+
+function Tag({ className, label = "Sanctioned", style = "Lime" }: TagProps) {
+  const isSand = style === "Sand";
+  return (
+    <div className={className || `content-stretch flex items-start px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] relative rounded-[var(--radius-s,4px)] ${isSand ? "bg-[var(--color-highlight-sand,#e4dbd1)]" : "bg-[var(--color-highlight-lime,#d6fda4)]"}`} id={isSand ? "node-1_302" : "node-1_300"}>
+      <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:301">
+        {label}
+      </p>
+    </div>
+  );
+}
+
+export default function G1Live() {
+  return (
+    <div
+      className="bg-white overflow-clip relative rounded-[32px] size-full"
+      data-node-id="1:768"
+      data-development-annotations="****Coverage grid****
+
+Rows = agents. Columns = the 8 kinds of action. Every cell is covered, so '0 gaps'.
+
+  
+
+****Animation**** (loops while on screen)
+
+*   Random cells flash mint = allowed actions.
+*   Every ~2 s one cell shows a chip for ~3 s: ASK (sand), BLOCK (ink) or OPTIMIZE (lime).
+*   Each decision slides into the Decision record (newest on top, 3 rows). The counter keeps going up.
+
+  
+
+****Interactions****
+
+*   Team pills: show only that team's decisions (frame G2).
+*   Hover a cell: ring + that cell's history in the record (G3).
+*   'Compare: what a gateway sees': only 2 of 8 columns stay visible (G4).
+
+  
+
+All data is illustrative. A working HTML prototype exists.
+
+Mobile: the grid scrolls sideways, the filters become a dropdown."
+      data-name="G1 Live"
+    >
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] left-[72px] text-[#736a66] text-[length:var(--type-mono-label-size,12px)] top-[96px] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:769">
+        HOW IT WORKS
+      </p>
+      <div className="[word-break:break-word] absolute font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[0] left-[72px] not-italic text-[#1f1814] text-[length:var(--type-headline-l-size,48px)] top-[124px] tracking-[-0.96px] w-[760px]" data-node-id="1:770">
+        <p className="leading-[1.1] mb-0">Every agent. Every action.</p>
+        <p className="leading-[1.1]">Nothing slips through.</p>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[935px] not-italic text-[#736a66] text-[length:var(--type-body-l-size,18px)] top-[152px] tracking-[-0.09px] w-[420px]" data-node-id="1:771">
+        OpenLatch runs inside every agent, so every kind of action meets a decision before it runs. One engine, and every team reads it their own way.
+      </p>
+      <div className="absolute bg-[#1f1814] content-stretch flex items-start left-[72px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:772" data-name="Team · All">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[length:var(--type-label-s-size,14px)] text-white whitespace-nowrap" data-node-id="1:773">
+          All
+        </p>
+      </div>
+      <div className="absolute border border-[#1f18142e] border-solid content-stretch flex items-start left-[128px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:774" data-name="Team · Safety">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[#1f1814] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:775">
+          Safety
+        </p>
+      </div>
+      <div className="absolute border border-[#1f18142e] border-solid content-stretch flex items-start left-[210px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:776" data-name="Team · Security">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[#1f1814] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:777">
+          Security
+        </p>
+      </div>
+      <div className="absolute border border-[#1f18142e] border-solid content-stretch flex items-start left-[303px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:778" data-name="Team · Finance">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[#1f1814] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:779">
+          Finance
+        </p>
+      </div>
+      <div className="absolute border border-[#1f18142e] border-solid content-stretch flex items-start left-[394px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:780" data-name="Team · Compliance">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[#1f1814] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:781">
+          Compliance
+        </p>
+      </div>
+      <div className="absolute border border-[#1f18142e] border-solid content-stretch flex items-start left-[510px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:782" data-name="Team · Engineering">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[#1f1814] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:783">
+          Engineering
+        </p>
+      </div>
+      <div className="absolute border border-[#1f1814] border-solid content-stretch flex items-start left-[1131px] overflow-clip px-[16px] py-[9px] rounded-[999px] top-[286px]" data-node-id="1:784" data-name="Compare gateway">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Medium')] leading-[1.3] not-italic relative shrink-0 text-[#1f1814] text-[length:var(--type-label-s-size,14px)] whitespace-nowrap" data-node-id="1:785">
+          Compare: what a gateway sees
+        </p>
+      </div>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[403.44px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:786">{`Models & prompts`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[530.31px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:787">{`Tools & MCP`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[657.19px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:788">{`Shell & commands`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[784.06px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:789">
+        Local files
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[910.94px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:790">{`Web & APIs`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[1037.81px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:791">{`Subagents & tasks`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[1164.69px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:792">{`Config & context`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[1291.56px] not-italic text-[#1f1814] text-[length:var(--type-body-s-size,14px)] text-center top-[366px] w-[114.875px]" data-node-id="1:793">{`Sessions & approvals`}</p>
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[418px] w-[1283px]" data-node-id="1:794" data-name="row line" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[478px] w-[1283px]" data-node-id="1:795" data-name="row line" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[538px] w-[1283px]" data-node-id="1:796" data-name="row line" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[598px] w-[1283px]" data-node-id="1:797" data-name="row line" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[658px] w-[1283px]" data-node-id="1:798" data-name="row line" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[718px] w-[1283px]" data-node-id="1:799" data-name="row line" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[778px] w-[1283px]" data-node-id="1:800" data-name="row line" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[432px]" data-node-id="1:801" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:801;429:286" data-name="Agent Logo/Claude Code">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgAgentLogoClaudeCode} />
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[437px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:802">
+        Claude Code
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-lime,#d6fda4)] content-stretch flex items-start left-[231px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[437px]" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[492px]" data-node-id="1:804" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:804;429:286" data-name="Logo">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo} />
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[497px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:805">
+        ChatGPT Work
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-lime,#d6fda4)] content-stretch flex items-start left-[231px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[497px]" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[552px]" data-node-id="1:807" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:807;429:286" data-name="Logo">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo1} />
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[557px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:808">
+        Codex
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-sand,#e4dbd1)] content-stretch flex items-start left-[262px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[557px]" label="Shadow" style="Sand" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[612px]" data-node-id="1:810" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:810;429:286" data-name="Logo">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo2} />
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[617px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:811">
+        AWS Bedrock
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-lime,#d6fda4)] content-stretch flex items-start left-[231px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[617px]" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[672px]" data-node-id="1:813" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:813;429:286" data-name="Logo">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo3} />
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[677px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:814">
+        Copilot
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-lime,#d6fda4)] content-stretch flex items-start left-[231px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[677px]" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[732px]" data-node-id="1:816" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:816;429:286" data-name="Logo">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo4} />
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[737px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:817">
+        OpenClaw
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-sand,#e4dbd1)] content-stretch flex items-start left-[262px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[737px]" label="Shadow" style="Sand" />
+      <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[72px] rounded-[var(--radius-m,8px)] size-[var(--size-logo-tile-sm,32px)] top-[792px]" data-node-id="1:819" data-name="Logo Tile">
+        <div className="relative shrink-0 size-[16px]" data-node-id="I1:819;429:286" data-name="Logo">
+          <div className="absolute contents inset-0" data-node-id="I1:819;429:286;429:267" data-name="Mark">
+            <div className="absolute inset-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[16px_16px]" data-node-id="I1:819;429:286;429:270" style={{ maskImage: `url("${imgGroup}")` }} data-name="Group">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup1} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[116px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[797px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:820">
+        LangChain
+      </p>
+      <Tag className="absolute bg-[var(--color-highlight-sand,#e4dbd1)] content-stretch flex items-start left-[262px] px-[var(--layout-component-padding-xs,8px)] py-[var(--layout-component-padding-2xs,4px)] rounded-[var(--radius-s,4px)] top-[797px]" label="Shadow" style="Sand" />
+      <div className="absolute bg-[#e9e4e0] h-px left-[72px] top-[838px] w-[1283px]" data-node-id="1:822" data-name="Rectangle" />
+      <div className="absolute h-[14.958px] left-[392.44px] top-[441px] w-[21.997px]" data-node-id="1:823" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#c9f5dc8c] h-[50px] left-[470.88px] rounded-[8px] top-[423px] w-[118.875px]" data-node-id="1:824" data-name="Allow flash" />
+      <div className="absolute h-[14.958px] left-[519.31px] top-[441px] w-[21.997px]" data-node-id="1:825" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch1} />
+      </div>
+      <div className="absolute h-[14.958px] left-[646.19px] top-[441px] w-[21.997px]" data-node-id="1:826" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[773.06px] top-[441px] w-[21.997px]" data-node-id="1:827" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#c9f5dc8c] h-[50px] left-[851.5px] rounded-[8px] top-[423px] w-[118.875px]" data-node-id="1:828" data-name="Allow flash" />
+      <div className="absolute h-[14.958px] left-[899.94px] top-[441px] w-[21.997px]" data-node-id="1:829" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch1} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1026.81px] top-[441px] w-[21.997px]" data-node-id="1:830" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[441px] w-[21.997px]" data-node-id="1:831" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#e9e4e0] content-stretch flex h-[50px] items-center justify-center left-[1232.13px] overflow-clip rounded-[8px] top-[423px] w-[118.875px]" data-node-id="1:832" data-name="Decision · Ask">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[#1f1814] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:833">
+          ASK
+        </p>
+      </div>
+      <div className="absolute h-[14.958px] left-[392.44px] top-[501px] w-[21.997px]" data-node-id="1:834" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[519.31px] top-[501px] w-[21.997px]" data-node-id="1:835" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[646.19px] top-[501px] w-[21.997px]" data-node-id="1:836" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[773.06px] top-[501px] w-[21.997px]" data-node-id="1:837" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[899.94px] top-[501px] w-[21.997px]" data-node-id="1:838" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#c9f5dc8c] h-[50px] left-[978.38px] rounded-[8px] top-[483px] w-[118.875px]" data-node-id="1:839" data-name="Allow flash" />
+      <div className="absolute h-[14.958px] left-[1026.81px] top-[501px] w-[21.997px]" data-node-id="1:840" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch1} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[501px] w-[21.997px]" data-node-id="1:841" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1280.56px] top-[501px] w-[21.997px]" data-node-id="1:842" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[392.44px] top-[561px] w-[21.997px]" data-node-id="1:843" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[519.31px] top-[561px] w-[21.997px]" data-node-id="1:844" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#c9f5dc8c] h-[50px] left-[597.75px] rounded-[8px] top-[543px] w-[118.875px]" data-node-id="1:845" data-name="Allow flash" />
+      <div className="absolute h-[14.958px] left-[646.19px] top-[561px] w-[21.997px]" data-node-id="1:846" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch1} />
+      </div>
+      <div className="absolute h-[14.958px] left-[773.06px] top-[561px] w-[21.997px]" data-node-id="1:847" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[899.94px] top-[561px] w-[21.997px]" data-node-id="1:848" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#d6fda4] content-stretch flex h-[50px] items-center justify-center left-[978.38px] overflow-clip rounded-[8px] top-[543px] w-[118.875px]" data-node-id="1:849" data-name="Decision · Optimize">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[#1f1814] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:850">
+          OPTIMIZE
+        </p>
+      </div>
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[561px] w-[21.997px]" data-node-id="1:851" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1280.56px] top-[561px] w-[21.997px]" data-node-id="1:852" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[392.44px] top-[621px] w-[21.997px]" data-node-id="1:853" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[519.31px] top-[621px] w-[21.997px]" data-node-id="1:854" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#e9e4e0] content-stretch flex h-[50px] items-center justify-center left-[597.75px] overflow-clip rounded-[8px] top-[603px] w-[118.875px]" data-node-id="1:855" data-name="Decision · Ask">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[#1f1814] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:856">
+          ASK
+        </p>
+      </div>
+      <div className="absolute h-[14.958px] left-[773.06px] top-[621px] w-[21.997px]" data-node-id="1:857" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[899.94px] top-[621px] w-[21.997px]" data-node-id="1:858" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1026.81px] top-[621px] w-[21.997px]" data-node-id="1:859" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#c9f5dc8c] h-[50px] left-[1105.25px] rounded-[8px] top-[603px] w-[118.875px]" data-node-id="1:860" data-name="Allow flash" />
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[621px] w-[21.997px]" data-node-id="1:861" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch1} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1280.56px] top-[621px] w-[21.997px]" data-node-id="1:862" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#1f1814] content-stretch flex h-[50px] items-center justify-center left-[344px] overflow-clip rounded-[8px] top-[663px] w-[118.875px]" data-node-id="1:863" data-name="Decision · Block">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[length:var(--type-mono-label-size,12px)] text-white tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:864">
+          BLOCK
+        </p>
+      </div>
+      <div className="absolute h-[14.958px] left-[519.31px] top-[681px] w-[21.997px]" data-node-id="1:865" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[646.19px] top-[681px] w-[21.997px]" data-node-id="1:866" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[773.06px] top-[681px] w-[21.997px]" data-node-id="1:867" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[899.94px] top-[681px] w-[21.997px]" data-node-id="1:868" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1026.81px] top-[681px] w-[21.997px]" data-node-id="1:869" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[681px] w-[21.997px]" data-node-id="1:870" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1280.56px] top-[681px] w-[21.997px]" data-node-id="1:871" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[392.44px] top-[741px] w-[21.997px]" data-node-id="1:872" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[519.31px] top-[741px] w-[21.997px]" data-node-id="1:873" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[646.19px] top-[741px] w-[21.997px]" data-node-id="1:874" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#1f1814] content-stretch flex h-[50px] items-center justify-center left-[724.63px] overflow-clip rounded-[8px] top-[723px] w-[118.875px]" data-node-id="1:875" data-name="Decision · Block">
+        <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[length:var(--type-mono-label-size,12px)] text-white tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:876">
+          BLOCK
+        </p>
+      </div>
+      <div className="absolute h-[14.958px] left-[899.94px] top-[741px] w-[21.997px]" data-node-id="1:877" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1026.81px] top-[741px] w-[21.997px]" data-node-id="1:878" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[741px] w-[21.997px]" data-node-id="1:879" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1280.56px] top-[741px] w-[21.997px]" data-node-id="1:880" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[392.44px] top-[801px] w-[21.997px]" data-node-id="1:881" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[519.31px] top-[801px] w-[21.997px]" data-node-id="1:882" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[646.19px] top-[801px] w-[21.997px]" data-node-id="1:883" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[773.06px] top-[801px] w-[21.997px]" data-node-id="1:884" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#c9f5dc8c] h-[50px] left-[851.5px] rounded-[8px] top-[783px] w-[118.875px]" data-node-id="1:885" data-name="Allow flash" />
+      <div className="absolute h-[14.958px] left-[899.94px] top-[801px] w-[21.997px]" data-node-id="1:886" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch1} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1026.81px] top-[801px] w-[21.997px]" data-node-id="1:887" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1153.69px] top-[801px] w-[21.997px]" data-node-id="1:888" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute h-[14.958px] left-[1280.56px] top-[801px] w-[21.997px]" data-node-id="1:889" data-name="Latch">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLatch} />
+      </div>
+      <div className="absolute bg-[#f5f2ef] h-[212px] left-[72px] overflow-clip rounded-[20px] top-[878px] w-[947px]" data-node-id="1:890" data-name="Decision record">
+        <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] left-[12px] text-[#1f1814] text-[length:var(--type-mono-label-size,12px)] top-[22px] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:891">
+          DECISION RECORD
+        </p>
+        <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[603px] not-italic text-[#736a66] text-[length:var(--type-body-s-size,14px)] top-[20px] whitespace-nowrap" data-node-id="1:892">
+          Same policy, same context, same decision. Every time.
+        </p>
+        <div className="absolute bg-white h-[44px] left-[12px] overflow-clip rounded-[12px] top-[60px] w-[923px]" data-node-id="1:893" data-name="Latest">
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[16px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:894">
+            14:02:31.208
+          </p>
+          <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[150px] rounded-[var(--radius-m,6px)] size-[24px] top-[10px]" data-node-id="1:895" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[12px]" data-node-id="I1:895;429:286" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo5} />
+            </div>
+          </div>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[182px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[11px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:896">
+            OpenClaw
+          </p>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[320px] text-[#1f1814] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:897">
+            read customers.csv
+          </p>
+          <div className="absolute bg-[#1f1814] content-stretch flex items-start left-[548px] overflow-clip px-[8px] py-[4px] rounded-[4px] top-[11px]" data-node-id="1:898" data-name="Frame">
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[length:var(--type-mono-label-size,12px)] text-white tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:899">
+              BLOCK
+            </p>
+          </div>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[660px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:900">
+            pii-eu · v1
+          </p>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[823px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:901">
+            Compliance
+          </p>
+        </div>
+        <div className="absolute h-[44px] left-[12px] opacity-60 overflow-clip rounded-[12px] top-[108px] w-[923px]" data-node-id="1:902" data-name="Earlier">
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[16px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:903">
+            14:02:29.640
+          </p>
+          <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[150px] rounded-[var(--radius-m,6px)] size-[24px] top-[10px]" data-node-id="1:904" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[12px]" data-node-id="I1:904;429:286" data-name="Agent Logo/Claude Code">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgAgentLogoClaudeCode1} />
+            </div>
+          </div>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[182px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[11px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:905">
+            Claude Code
+          </p>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[320px] text-[#1f1814] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:906">
+            approve deploy → prod
+          </p>
+          <div className="absolute bg-[#e9e4e0] content-stretch flex items-start left-[548px] overflow-clip px-[8px] py-[4px] rounded-[4px] top-[11px]" data-node-id="1:907" data-name="Frame">
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[#1f1814] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:908">
+              ASK
+            </p>
+          </div>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[660px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:909">
+            prod-changes · v4
+          </p>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[856px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:910">
+            Safety
+          </p>
+        </div>
+        <div className="absolute h-[44px] left-[12px] opacity-38 overflow-clip rounded-[12px] top-[156px] w-[923px]" data-node-id="1:911" data-name="Earlier">
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[16px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:912">
+            14:02:27.115
+          </p>
+          <div className="absolute bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex items-center justify-center left-[150px] rounded-[var(--radius-m,6px)] size-[24px] top-[10px]" data-node-id="1:913" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[12px]" data-node-id="I1:913;429:286" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo6} />
+            </div>
+          </div>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.5] left-[182px] not-italic text-[#1f1814] text-[length:var(--type-body-m-size,16px)] top-[11px] tracking-[-0.04px] whitespace-nowrap" data-node-id="1:914">
+            Codex
+          </p>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[320px] text-[#1f1814] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:915">
+            spawn 12 subagents → 3
+          </p>
+          <div className="absolute bg-[#d6fda4] content-stretch flex items-start left-[548px] overflow-clip px-[8px] py-[4px] rounded-[4px] top-[11px]" data-node-id="1:916" data-name="Frame">
+            <p className="[word-break:break-word] font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[#1f1814] text-[length:var(--type-mono-label-size,12px)] tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:917">
+              OPTIMIZE
+            </p>
+          </div>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[660px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:918">
+            spend-cap · v1
+          </p>
+          <p className="[word-break:break-word] absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Regular')] font-normal leading-[1.5] left-[848px] text-[#736a66] text-[length:var(--type-mono-m-size,14px)] top-[13px] whitespace-nowrap" data-node-id="1:919">
+            Finance
+          </p>
+        </div>
+      </div>
+      <div className="[word-break:break-word] absolute bg-[#1f1814] h-[212px] left-[1035px] overflow-clip rounded-[20px] top-[878px] w-[320px] whitespace-nowrap" data-node-id="1:920" data-name="Coverage stat">
+        <p className="absolute font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] left-[24px] text-[#ffffffa6] text-[length:var(--type-mono-label-size,12px)] top-[22px] tracking-[0.48px] uppercase" data-node-id="1:921">
+          GAPS IN COVERAGE
+        </p>
+        <p className="absolute font-['PP_Neue_Montreal:Regular'] leading-[116.8px] left-[22px] not-italic text-[#d6fda4] text-[108px] top-[calc(50%-58px)]" data-node-id="1:922">
+          0
+        </p>
+        <p className="absolute font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] left-[24px] not-italic text-[#ffffffbf] text-[length:var(--type-body-s-size,14px)] top-[168px]" data-node-id="1:923">
+          6,808 decisions recorded this session
+        </p>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Mono/Label: Font(family: "var(--font-family-mono)", style: Medium, size: var(--type-mono-label-size), weight: 500, lineHeight: 1.2000000476837158, letterSpacing: 4), Headline/L: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-l-size), weight: 400, lineHeight: 1.100000023841858, letterSpacing: -2), Body/L: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-l-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: -0.5), Label/S: Font(family: "var(--font-family-body)", style: Medium, size: var(--type-label-s-size), weight: 500, lineHeight: 1.2999999523162842, letterSpacing: 0), Body/S: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-s-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: 0), Body/M: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-m-size), weight: 400, lineHeight: 1.5, letterSpacing: -0.25), Mono/M: Font(family: "var(--font-family-mono)", style: Regular, size: var(--type-mono-m-size), weight: 400, lineHeight: 1.5, letterSpacing: 0).
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Logo Tile
+**Node ID:** 1:330
+
+Agent logo on an ink tile. S (32) in lists, L (96) in the logo grid. Swap the logo with the Logo property.
+
+## Tag
+**Node ID:** 1:299
+
+Short mono labels: agent status (Sanctioned = Lime, Shadow = Sand) and decisions (Allow = Mint, Ask = Sand, Block = Ink, Optimize = Lime).
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.
+
+Some elements have annotation data attributes. They provide extra information about how the element should be implemented.IMPORTANT: Do not ignore these annotation attributes. They should not appear in your final code.

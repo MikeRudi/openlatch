@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { slotContent } from "@/utils/slots";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const content = await slotContent(Astro.slots);
+---
+
+{render && content && (
+  <div
+    class:list={["risk-bento_wrap", className]}
+    {...rest}
+    set:html={content}
+  />
+)}
+<style is:global>
+  @layer components {
+    .risk-bento_wrap {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-3);
+      width: 100%;
+      & > * {
+        grid-column: span 2;
+      }
+      & > :nth-child(n + 4) {
+        grid-column: span 3;
+      }
+      @media (width < 48rem) {
+        grid-template-columns: 1fr;
+        & > *,
+        & > :nth-child(n + 4) {
+          grid-column: auto;
+        }
+      }
+    }
+  }
+</style>

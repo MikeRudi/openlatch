@@ -1,0 +1,187 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const rows = [
+  [
+    "Gateways and proxies",
+    "Route and log model traffic",
+    "Can’t see local actions: shell, files, tools",
+    "Enforces on the action itself, wherever the agent runs",
+  ],
+  [
+    "Input screening",
+    "Catches malicious prompts",
+    "Judges what goes in, not what the agent does",
+    "Rules on every covered action before it runs",
+  ],
+  [
+    "Prompts and skills",
+    "Steer behavior cheaply",
+    "Suggestions a model can ignore",
+    "Hardwired rules a model can’t talk its way past",
+  ],
+  [
+    "Hand-written guardrails",
+    "Precise for one workflow",
+    "Brittle, per agent, hard to maintain",
+    "Plain-language policies, one zone for many agents",
+  ],
+  [
+    "Observability and alerts",
+    "Show what happened",
+    "Only after the fact",
+    "Decides before it happens, then logs it",
+  ],
+  [
+    "Point tools",
+    "Solve one risk well",
+    "Fragmented coverage",
+    "Safety, compliance, cost and security in one layer",
+  ],
+  [
+    "Vendor-bound controls",
+    "Native to one platform",
+    "Locked to one provider",
+    "Works across providers and frameworks",
+  ],
+  [
+    "Model-as-judge",
+    "Flexible and context-aware",
+    "Probabilistic; can be wrong or tricked",
+    "Deterministic: same action, same verdict",
+  ],
+];
+const headings = [
+  "Approach",
+  "What it does well",
+  "Where it falls short",
+  "OpenLatch",
+];
+---
+
+{render && (
+  <div class:list={["control-comparison_wrap", className]} {...rest}>
+    <table class="control-comparison_table">
+      <caption class="sr-only">
+        Agent control approaches compared with OpenLatch
+      </caption>
+      <thead>
+        <tr>
+          {headings.map((title) => (
+            <th scope="col">{title}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            {row.map((value, index) =>
+              index === 0 ? (
+                <th scope="row">{value}</th>
+              ) : (
+                <td data-label={headings[index]}>{value}</td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .control-comparison_wrap {
+      width: 100%;
+    }
+    .control-comparison_table {
+      border-collapse: collapse;
+      table-layout: fixed;
+      width: 100%;
+      text-align: left;
+      font-size: var(--text-main);
+      line-height: var(--text-main-line-height);
+      th,
+      td {
+        padding: var(--space-4) var(--space-3);
+        vertical-align: top;
+        font-weight: var(--primary-regular);
+        border-bottom: var(--border-width) solid
+          color-mix(in srgb, currentcolor 12%, transparent);
+      }
+      thead th {
+        font: var(--primary-medium) var(--mono-size)/1.2 var(--mono-family);
+        letter-spacing: var(--mono-tracking);
+        text-transform: uppercase;
+        color: var(--home-text-medium);
+      }
+      tbody th {
+        font-size: var(--label-main);
+        line-height: var(--line-height-large);
+        font-weight: var(--primary-medium);
+      }
+      td {
+        color: var(--home-text-medium);
+      }
+      th:first-child {
+        padding-left: 0;
+        width: 22%;
+      }
+      :is(th, td):last-child {
+        background: var(--brand-500);
+        color: var(--dark-900);
+        border-bottom-color: transparent;
+        width: 33%;
+        padding-inline: var(--space-3);
+      }
+      tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+      @media (width < 48rem) {
+        display: block;
+        thead {
+          display: none;
+        }
+        tbody {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-4);
+        }
+        tr {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-2);
+          & + tr {
+            border-top: var(--border-width) solid
+              color-mix(in srgb, var(--text) 12%, transparent);
+            padding-top: var(--space-4);
+          }
+        }
+        th,
+        td,
+        th:first-child,
+        :is(th, td):last-child {
+          display: block;
+          width: 100%;
+          padding: 0;
+          border: 0;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          font: var(--mono-size)/1.2 var(--mono-family);
+          letter-spacing: var(--mono-tracking);
+          text-transform: uppercase;
+          margin-bottom: var(--space-1);
+        }
+        :is(th, td):last-child {
+          padding: var(--space-3);
+          margin-top: var(--space-1);
+        }
+      }
+    }
+  }
+</style>

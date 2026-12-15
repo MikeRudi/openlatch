@@ -22,6 +22,16 @@ type ContainerGap =
 interface Props extends HTMLAttributes<"section"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Section surface and layout. */
+  variant?:
+    | "default"
+    | "home"
+    | "home-panel"
+    | "home-hero"
+    | "home-dark"
+    | "home-cta"
+    | "home-team"
+    | "home-matrix";
   /** Color theme of element and its children. */
   theme?: "inherit" | "light" | "dark" | "brand";
   /** Top padding. */
@@ -42,6 +52,7 @@ interface Props extends HTMLAttributes<"section"> {
 
 const {
   render = true,
+  variant = "default",
   theme = "inherit",
   paddingTop = "medium",
   paddingBottom = "medium",
@@ -74,6 +85,7 @@ const background = await slotContent(Astro.slots, "background");
   <section
     class:list={[
       "section",
+      variant !== "default" && variant,
       padClass("top", paddingTop),
       padClass("bottom", paddingBottom),
       fullHeight && "min-height-screen",
@@ -99,3 +111,81 @@ const background = await slotContent(Astro.slots, "background");
     )}
   </section>
 )}
+
+<style is:global>
+  @layer components {
+    .section:is(
+      .home,
+      .home-panel,
+      .home-hero,
+      .home-dark,
+      .home-cta,
+      .home-team,
+      .home-matrix
+    ) {
+      --_home-inset: calc(var(--space-8) * 2);
+      --_home-padding: calc(var(--space-8) * 2);
+      width: var(--site-width);
+      max-width: calc(var(--max-width-large) - var(--site-margin) * 2);
+      margin-inline: auto;
+      margin-bottom: var(--space-3);
+      padding: var(--_home-padding) var(--_home-inset);
+      background: transparent;
+      border-radius: var(--radius-section);
+      & > .container {
+        width: 100%;
+        max-width: none;
+        gap: var(--space-8);
+      }
+      &.home-panel {
+        background: var(--light-100);
+      }
+      &.home-matrix {
+        background: var(--light-100);
+        --_home-inset: var(--space-8);
+      }
+      &.home-hero {
+        background: var(--brand-500);
+        margin-top: var(--space-3);
+        & > .container {
+          align-items: center;
+          gap: var(--space-8);
+        }
+      }
+      &.home-dark {
+        background: var(--dark-900);
+        --_home-inset: calc(var(--space-8) * 2.5);
+      }
+      &.home-cta {
+        overflow: clip;
+        margin-bottom: var(--site-margin);
+      }
+      &.home-team {
+        background: var(--light-100);
+        & > .container {
+          container: team / inline-size;
+          --_card-width: calc(
+            var(--team-photo-width) + var(--team-bio-width) + 3 * var(--space-4)
+          );
+          max-width: calc(2 * var(--_card-width) + var(--space-4));
+        }
+      }
+      @media (width < 64rem) {
+        --_home-inset: var(--space-4);
+        --_home-padding: calc(var(--space-5) * 2);
+        &.home-hero {
+          margin-top: var(--site-margin);
+        }
+        &.home-dark {
+          --_home-inset: var(--space-4);
+        }
+        &.home-matrix {
+          --_home-inset: var(--space-4);
+        }
+        &.home-cta {
+          padding-bottom: calc(var(--space-8) * 4);
+        }
+      }
+    }
+  }
+</style>

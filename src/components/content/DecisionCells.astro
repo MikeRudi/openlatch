@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"dl"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const decisions = [
+  ["Allow", "Within the zone, so it proceeds"],
+  ["Ask", "Question or challenge the agent"],
+  ["Block", "Stopped before it runs, with a record of why"],
+  ["Optimize", "Redirected to a safer or less expensive path"],
+];
+---
+
+{render && (
+  <dl class:list={["decision-cells_wrap", className]} {...rest}>
+    {decisions.map(([title, text]) => (
+      <div class="decision-cells_item">
+        <dt class="decision-cells_title text-style-small">{title}</dt>
+        <dd class="decision-cells_text text-style-small">{text}</dd>
+      </div>
+    ))}
+  </dl>
+)}
+<style is:global>
+  @layer components {
+    .decision-cells_wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      width: 100%;
+    }
+    .decision-cells_item {
+      background: color-mix(in srgb, currentcolor 5%, transparent);
+      border-radius: 0.25rem;
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .decision-cells_title,
+    .decision-cells_text {
+      text-box: normal;
+    }
+    .decision-cells_title {
+      line-height: var(--line-height-large);
+      font-weight: var(--primary-medium);
+    }
+    .decision-cells_text {
+      color: var(--home-text-inverse-medium);
+      text-wrap: wrap;
+    }
+    .decision-cells_wrap {
+      @media (width < 30rem) {
+        & {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+</style>

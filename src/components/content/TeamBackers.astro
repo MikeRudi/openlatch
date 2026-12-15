@@ -1,0 +1,166 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { homeAsset } from "@/utils/homepage-assets";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const people = [
+  ["Renaud Deraison", "Co-founder and former CTO, Tenable"],
+  ["Mehdi Ghissassi", "CPTO, AI71"],
+  ["Pierre Burgy", "Co-founder and CEO, Strapi"],
+  ["Arthur Mensch", "Co-founder and CEO, Mistral AI"],
+];
+---
+
+{render && (
+  <div class:list={["team-backers_wrap", className]} {...rest}>
+    <div class="team-backers_row">
+      <p class="team-backers_label">Backed by</p>
+      <div class="team-backers_logos">
+        <img
+          class="team-backers_logo"
+          src={homeAsset("1-965-imgGruppe2.svg")}
+          alt="Picus Capital"
+        />
+        <img
+          class="team-backers_logo"
+          src={homeAsset("1-965-imgGroup.svg")}
+          alt="booom"
+        />
+        <pre
+          class="team-backers_ascii"
+          aria-label="xcommit"
+        >{`                                  _ _
+ __  ___ ___  _ __ ___  _ __ ___ (_) |_
+ \ \\/ __/ _ \\| '_ \` _ \\| '_ \` _ \\| |  _|
+ / / (_| (_) | | | | | | | | | | | | |_
+/_/ \\___\\___/|_| |_| |_|_| |_| |_|_|\\__|`}</pre>
+        <img
+          class="team-backers_logo"
+          src={homeAsset("1-965-imgGroup1321314968.svg")}
+          alt="Radical Ventures"
+        />
+        <img
+          class="team-backers_logo"
+          src={homeAsset("cathay.svg")}
+          alt="Cathay Innovation"
+        />
+        <img
+          class="team-backers_logo"
+          src={homeAsset("1-965-imgGroup16.svg")}
+          alt="Puzzle Ventures"
+        />
+      </div>
+    </div>
+    <div class="team-backers_row">
+      <p class="team-backers_label">Angels and advisors</p>
+      <div class="team-backers_people">
+        {people.map(([name, role]) => (
+          <div class="team-backers_person">
+            <p class="team-backers_name text-style-label">{name}</p>
+            <p class="team-backers_role text-style-main">{role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .team-backers_wrap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .team-backers_row {
+      display: grid;
+      grid-template-columns: var(--team-photo-width) minmax(0, 1fr);
+      gap: var(--space-7);
+      border-top: var(--border-width) solid
+        color-mix(in srgb, currentcolor 12%, transparent);
+      padding-block: var(--space-5);
+      &:first-child {
+        align-items: center;
+      }
+      &:last-child {
+        padding-bottom: 0;
+      }
+    }
+    .team-backers_label {
+      font: var(--primary-medium) var(--mono-size)/1.2 var(--mono-family);
+      text-box: normal;
+      text-transform: uppercase;
+      color: var(--home-text-medium);
+      letter-spacing: var(--mono-tracking);
+    }
+    .team-backers_logos {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-width: 0;
+    }
+    .team-backers_logo {
+      width: auto;
+      height: auto;
+      max-height: 1.375rem;
+      max-width: 19%;
+      min-width: 0;
+    }
+    .team-backers_ascii {
+      font: 0.233rem/1.2 var(--mono-family);
+    }
+    .team-backers_people {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-7);
+    }
+    .team-backers_person {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .team-backers_role {
+      max-width: 20.5ch;
+      text-box: normal;
+      text-wrap: wrap;
+      color: var(--home-text-medium);
+    }
+    .team-backers_wrap {
+      @container team (width < 58rem) {
+        .team-backers_row {
+          grid-template-columns: 1fr;
+          gap: var(--space-5);
+        }
+        .team-backers_people {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 20.5ch), 1fr)
+          );
+          gap: var(--space-5);
+        }
+        .team-backers_role {
+          max-width: none;
+        }
+      }
+      @media (width < 48rem) {
+        .team-backers_row:first-child {
+          display: flex;
+          justify-content: space-between;
+          gap: var(--space-3);
+        }
+        .team-backers_logos > :not(:first-child) {
+          display: none;
+        }
+        .team-backers_logo {
+          max-width: 100%;
+        }
+        .team-backers_label {
+          flex: none;
+        }
+      }
+    }
+  }
+</style>

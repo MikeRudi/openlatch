@@ -18,6 +18,19 @@
   --secondary-family: var(--font-diatype-expanded, system-ui, sans-serif);
   --secondary-medium: 500;
 
+  /* Homepage */
+  --home-surface: #E9E4E0;
+  --home-text-medium: #625852;
+  --home-text-inverse-medium: color-mix(in srgb, var(--light-100) 70%, transparent);
+  --home-text-coverage: #736A66;
+  --label-main: 0.9375rem;
+  --team-photo-width: 10rem;
+  --team-bio-width: 34.2ch;
+  --home-text-subtle: #8F857E;
+  --mono-family: var(--font-geist-mono, ui-monospace, Consolas, monospace);
+  --mono-size: 0.75rem;
+  --mono-tracking: 0.04em;
+
   /* Footer */
   --footer-mark-width: clamp(8rem, 16.3vw, 15rem);
   --footer-tagline-size: clamp(1.75rem, 2.75vw, 2.5rem);
@@ -69,6 +82,9 @@
   /* Hover motion */
   --hover-duration: 200ms;
   --hover-ease: ease;
+  --sweep-duration: 300ms;
+  --sweep-ease: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --arrow-shift: 0.3em;
 
   /* Opening motion */
   --open-duration: var(--hover-duration);
@@ -77,6 +93,7 @@
   /* Radius */
   --radius-small: 0.5rem;
   --radius-main: 1.25rem;
+  --radius-section: 2rem;
   --radius-round: 100vw;
 
   /* Fluid scale range */
@@ -90,9 +107,11 @@
   --max-width-full: 100%;
 
   /* Nav */
-  --nav-height: 4.125rem;
+  --nav-height: clamp(3rem, 2.3125rem + 2.83vw, 4.125rem);
 
   /* Typography styles */
+  --type-viewport-min: 390;
+  --type-viewport-max: 1475;
   --display: clamp(var(--display-min) / 16 * 1rem, ((var(--display-min) - ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--display-max) / 16 * 1rem);
   --display-min: 64;
   --display-max: 112;
@@ -105,83 +124,83 @@
   --display-font-weight: var(--primary-medium);
   --display-text-wrap: balance;
 
-  --h1: clamp(var(--h1-min) / 16 * 1rem, ((var(--h1-min) - ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h1-max) / 16 * 1rem);
-  --h1-min: 48;
-  --h1-max: 80;
-  --h1-line-height: var(--line-height-small);
-  --h1-letter-spacing: var(--letter-spacing-tight);
+  --h1: clamp(var(--h1-min) / 16 * 1rem, ((var(--h1-min) - ((var(--h1-max) - var(--h1-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--h1-max) - var(--h1-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--h1-max) / 16 * 1rem);
+  --h1-min: 32;
+  --h1-max: 48;
+  --h1-line-height: 1.1;
+  --h1-letter-spacing: -0.02em;
   --h1-text-transform: none;
   --h1-margin-top: var(--space-7);
   --h1-margin-bottom: var(--space-6);
   --h1-font-family: var(--primary-family);
-  --h1-font-weight: var(--primary-medium);
+  --h1-font-weight: var(--primary-regular);
   --h1-text-wrap: balance;
 
-  --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
-  --h2-min: 40;
-  --h2-max: 64;
-  --h2-line-height: var(--line-height-small);
-  --h2-letter-spacing: var(--letter-spacing-tight);
+  --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
+  --h2-min: 28;
+  --h2-max: 40;
+  --h2-line-height: 1.1;
+  --h2-letter-spacing: -0.02em;
   --h2-text-transform: none;
   --h2-margin-top: var(--space-7);
   --h2-margin-bottom: var(--space-5);
   --h2-font-family: var(--primary-family);
-  --h2-font-weight: var(--primary-medium);
+  --h2-font-weight: var(--primary-regular);
   --h2-text-wrap: balance;
 
-  --h3: clamp(var(--h3-min) / 16 * 1rem, ((var(--h3-min) - ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h3-max) / 16 * 1rem);
-  --h3-min: 36;
-  --h3-max: 48;
-  --h3-line-height: var(--line-height-medium);
-  --h3-letter-spacing: var(--letter-spacing-tight);
+  --h3: clamp(var(--h3-min) / 16 * 1rem, ((var(--h3-min) - ((var(--h3-max) - var(--h3-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--h3-max) - var(--h3-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--h3-max) / 16 * 1rem);
+  --h3-min: 24;
+  --h3-max: 32;
+  --h3-line-height: 1.15;
+  --h3-letter-spacing: -0.015em;
   --h3-text-transform: none;
   --h3-margin-top: var(--space-6);
   --h3-margin-bottom: var(--space-5);
   --h3-font-family: var(--primary-family);
-  --h3-font-weight: var(--primary-medium);
+  --h3-font-weight: var(--primary-regular);
   --h3-text-wrap: balance;
 
-  --h4: clamp(var(--h4-min) / 16 * 1rem, ((var(--h4-min) - ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h4-max) / 16 * 1rem);
-  --h4-min: 28;
-  --h4-max: 32;
-  --h4-line-height: var(--line-height-medium);
-  --h4-letter-spacing: var(--letter-spacing-tight);
+  --h4: clamp(var(--h4-min) / 16 * 1rem, ((var(--h4-min) - ((var(--h4-max) - var(--h4-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--h4-max) - var(--h4-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--h4-max) / 16 * 1rem);
+  --h4-min: 20;
+  --h4-max: 24;
+  --h4-line-height: 1.2;
+  --h4-letter-spacing: -0.01em;
   --h4-text-transform: none;
   --h4-margin-top: var(--space-6);
   --h4-margin-bottom: var(--space-4);
   --h4-font-family: var(--primary-family);
-  --h4-font-weight: var(--primary-medium);
+  --h4-font-weight: var(--primary-regular);
   --h4-text-wrap: balance;
 
-  --h5: clamp(var(--h5-min) / 16 * 1rem, ((var(--h5-min) - ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h5-max) / 16 * 1rem);
-  --h5-min: 22;
-  --h5-max: 24;
-  --h5-line-height: var(--line-height-medium);
-  --h5-letter-spacing: var(--letter-spacing-tight);
+  --h5: clamp(var(--h5-min) / 16 * 1rem, ((var(--h5-min) - ((var(--h5-max) - var(--h5-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--h5-max) - var(--h5-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--h5-max) / 16 * 1rem);
+  --h5-min: 18;
+  --h5-max: 20;
+  --h5-line-height: 1.2;
+  --h5-letter-spacing: -0.01em;
   --h5-text-transform: none;
   --h5-margin-top: var(--space-5);
   --h5-margin-bottom: var(--space-4);
   --h5-font-family: var(--primary-family);
-  --h5-font-weight: var(--primary-medium);
+  --h5-font-weight: var(--primary-regular);
   --h5-text-wrap: balance;
 
-  --h6: clamp(var(--h6-min) / 16 * 1rem, ((var(--h6-min) - ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h6-max) / 16 * 1rem);
+  --h6: clamp(var(--h6-min) / 16 * 1rem, ((var(--h6-min) - ((var(--h6-max) - var(--h6-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--h6-max) - var(--h6-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--h6-max) / 16 * 1rem);
   --h6-min: 16;
   --h6-max: 18;
-  --h6-line-height: var(--line-height-medium);
-  --h6-letter-spacing: var(--letter-spacing-tight);
+  --h6-line-height: 1.3;
+  --h6-letter-spacing: -0.005em;
   --h6-text-transform: none;
   --h6-margin-top: var(--space-5);
   --h6-margin-bottom: var(--space-3);
   --h6-font-family: var(--primary-family);
-  --h6-font-weight: var(--primary-medium);
+  --h6-font-weight: var(--primary-regular);
   --h6-text-wrap: balance;
 
-  --text-large: clamp(var(--text-large-min) / 16 * 1rem, ((var(--text-large-min) - ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-large-max) / 16 * 1rem);
-  --text-large-min: 18;
-  --text-large-max: 20;
-  --text-large-line-height: var(--line-height-large);
-  --text-large-letter-spacing: var(--letter-spacing-normal);
+  --text-large: clamp(var(--text-large-min) / 16 * 1rem, ((var(--text-large-min) - ((var(--text-large-max) - var(--text-large-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--text-large-max) - var(--text-large-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--text-large-max) / 16 * 1rem);
+  --text-large-min: 16;
+  --text-large-max: 18;
+  --text-large-line-height: 1.45;
+  --text-large-letter-spacing: -0.005em;
   --text-large-text-transform: none;
   --text-large-margin-top: var(--space-4);
   --text-large-margin-bottom: var(--space-4);
@@ -189,11 +208,11 @@
   --text-large-font-weight: var(--primary-regular);
   --text-large-text-wrap: pretty;
 
-  --text-main: clamp(var(--text-main-min) / 16 * 1rem, ((var(--text-main-min) - ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-main-max) / 16 * 1rem);
+  --text-main: clamp(var(--text-main-min) / 16 * 1rem, ((var(--text-main-min) - ((var(--text-main-max) - var(--text-main-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--text-main-max) - var(--text-main-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--text-main-max) / 16 * 1rem);
   --text-main-min: 16;
-  --text-main-max: 18;
-  --text-main-line-height: var(--line-height-huge);
-  --text-main-letter-spacing: var(--letter-spacing-normal);
+  --text-main-max: 16;
+  --text-main-line-height: 1.5;
+  --text-main-letter-spacing: -0.0025em;
   --text-main-text-transform: none;
   --text-main-margin-top: var(--space-4);
   --text-main-margin-bottom: var(--space-4);
@@ -201,11 +220,11 @@
   --text-main-font-weight: var(--primary-regular);
   --text-main-text-wrap: pretty;
 
-  --text-small: clamp(var(--text-small-min) / 16 * 1rem, ((var(--text-small-min) - ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-small-max) / 16 * 1rem);
+  --text-small: clamp(var(--text-small-min) / 16 * 1rem, ((var(--text-small-min) - ((var(--text-small-max) - var(--text-small-min)) / (var(--type-viewport-max) - var(--type-viewport-min)) * var(--type-viewport-min))) / 16 * 1rem + ((var(--text-small-max) - var(--text-small-min)) / (var(--type-viewport-max) - var(--type-viewport-min))) * 100vw), var(--text-small-max) / 16 * 1rem);
   --text-small-min: 14;
-  --text-small-max: 16;
-  --text-small-line-height: var(--line-height-huge);
-  --text-small-letter-spacing: var(--letter-spacing-normal);
+  --text-small-max: 14;
+  --text-small-line-height: 1.45;
+  --text-small-letter-spacing: 0em;
   --text-small-text-transform: none;
   --text-small-margin-top: var(--space-4);
   --text-small-margin-bottom: var(--space-4);
@@ -285,15 +304,15 @@
   --button-background: var(--brand-500);
   --button-border: var(--button-background);
   --button-text: var(--brand-text);
-  --button-background-hover: var(--text);
-  --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--background);
+  --button-background-hover: var(--brand-text);
+  --button-border-hover: var(--button-text-hover);
+  --button-text-hover: var(--brand-500);
 
   --button-2-background: transparent;
-  --button-2-border: var(--border);
+  --button-2-border: var(--button-2-text);
   --button-2-text: var(--text);
   --button-2-background-hover: var(--text);
-  --button-2-border-hover: var(--button-2-background-hover);
+  --button-2-border-hover: var(--button-2-text-hover);
   --button-2-text-hover: var(--background);
 
   --link-text: var(--text);
@@ -319,15 +338,15 @@
   --button-background: var(--brand-500);
   --button-border: var(--button-background);
   --button-text: var(--brand-text);
-  --button-background-hover: var(--text);
-  --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--background);
+  --button-background-hover: var(--brand-text);
+  --button-border-hover: var(--button-text-hover);
+  --button-text-hover: var(--brand-500);
 
   --button-2-background: transparent;
-  --button-2-border: var(--border);
+  --button-2-border: var(--button-2-text);
   --button-2-text: var(--text);
   --button-2-background-hover: var(--text);
-  --button-2-border-hover: var(--button-2-background-hover);
+  --button-2-border-hover: var(--button-2-text-hover);
   --button-2-text-hover: var(--background);
 
   --link-text: var(--text);
@@ -356,15 +375,15 @@
   --button-background: var(--brand-500);
   --button-border: var(--button-background);
   --button-text: var(--brand-text);
-  --button-background-hover: var(--text);
-  --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--background);
+  --button-background-hover: var(--brand-text);
+  --button-border-hover: var(--button-text-hover);
+  --button-text-hover: var(--brand-500);
 
   --button-2-background: transparent;
-  --button-2-border: var(--border);
+  --button-2-border: var(--button-2-text);
   --button-2-text: var(--text);
   --button-2-background-hover: var(--text);
-  --button-2-border-hover: var(--button-2-background-hover);
+  --button-2-border-hover: var(--button-2-text-hover);
   --button-2-text-hover: var(--background);
 
   --link-text: var(--text);
@@ -389,17 +408,17 @@
   --selection-text: var(--background);
 
   --button-background: var(--brand-text);
-  --button-border: var(--button-background);
+  --button-border: var(--button-text);
   --button-text: var(--background);
-  --button-background-hover: var(--light-100);
-  --button-border-hover: var(--button-background-hover);
-  --button-text-hover: var(--dark-900);
+  --button-background-hover: var(--brand-500);
+  --button-border-hover: var(--button-text-hover);
+  --button-text-hover: var(--brand-text);
 
   --button-2-background: transparent;
-  --button-2-border: var(--border);
+  --button-2-border: var(--button-2-text);
   --button-2-text: var(--text);
   --button-2-background-hover: var(--light-100);
-  --button-2-border-hover: var(--button-2-background-hover);
+  --button-2-border-hover: var(--button-2-text-hover);
   --button-2-text-hover: var(--dark-900);
 
   --link-text: var(--text);

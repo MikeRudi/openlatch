@@ -1,0 +1,83 @@
+function Divider({ className }: { className?: string }) {
+  return <div className={className || "bg-[var(--color-border-subtle,#1f18141f)] h-px relative w-[320px]"} data-node-id="1:493" data-name="Divider" />;
+}
+
+type FaqItemProps = {
+  className?: string;
+  answer?: string;
+  question?: string;
+  state?: "Closed" | "Open";
+};
+
+function FaqItem({ className, answer = "When AI agent adoption is outpacing your controls, or you want to scale it without losing control.", question = "When should a company use OpenLatch?", state = "Closed" }: FaqItemProps) {
+  const isState = state === "Open";
+  return (
+    <div className={className || "content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative w-[480px]"} id={isState ? "node-1_503" : "node-1_495"}>
+      <p className="[word-break:break-word] font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.2] not-italic relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-xs-size,24px)] tracking-[-0.24px] w-full" data-node-id="1:496">
+        {question}
+      </p>
+      {state === "Closed" && <Divider className="bg-[var(--color-border-subtle,#1f18141f)] h-px relative shrink-0 w-full" />}
+      {isState && (
+        <>
+          <p className="[word-break:break-word] font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] not-italic relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-s-size,14px)] w-full" data-node-id="1:505">
+            {answer}
+          </p>
+          <Divider className="bg-[var(--color-border-subtle,#1f18141f)] h-px relative shrink-0 w-full" />
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function Desktop26() {
+  return (
+    <div className="content-stretch flex gap-[var(--layout-stack-gap-3xl,88px)] items-center justify-center overflow-clip px-[72px] py-[var(--layout-section-padding-y,120px)] relative rounded-[var(--radius-xl,32px)] size-full" data-node-id="1:1103" data-name="Desktop - 26">
+      <div className="content-stretch flex gap-[var(--layout-stack-gap-3xl,88px)] items-start relative shrink-0 w-[1102px]" data-node-id="1:1104">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-[535px]" data-node-id="1:1105">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] w-full" data-node-id="1:1106">
+            <p className="font-[family-name:var(--font-family-mono,'Geist_Mono:Medium')] font-medium leading-[1.2] relative shrink-0 text-[length:var(--type-mono-label-size,12px)] text-center tracking-[0.48px] uppercase whitespace-nowrap" data-node-id="1:1107">
+              FAQ
+            </p>
+            <p className="font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.15] min-w-full not-italic relative shrink-0 text-[length:var(--type-headline-s-size,32px)] text-pretty tracking-[-0.48px] w-[min-content]" data-node-id="1:1108">
+              The hard questions, answered
+            </p>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start justify-center min-w-px relative" data-node-id="1:1109">
+          <FaqItem answer="When AI agent adoption is outpacing your controls, or you want to scale it without losing control. From your first power users to deployment across teams, OpenLatch makes agent activity and exposure visible and enforces your rules before actions run, so agents can do more while staying aligned with your company’s priorities." className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-full" state="Open" />
+          <FaqItem className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-full" question="What makes OpenLatch different?" />
+          <FaqItem className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-full" question="How does OpenLatch help at different levels of maturity?" />
+          <FaqItem className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-full" question="How is OpenLatch different from a model or MCP gateway?" />
+          <FaqItem className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-full" question="Will OpenLatch slow down our agents or our teams?" />
+          <FaqItem className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-full" question="How does OpenLatch fit our existing stack?" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Mono/Label: Font(family: "var(--font-family-mono)", style: Medium, size: var(--type-mono-label-size), weight: 500, lineHeight: 1.2000000476837158, letterSpacing: 4), Headline/S: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-s-size), weight: 400, lineHeight: 1.149999976158142, letterSpacing: -1.5), Headline/XS: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-xs-size), weight: 400, lineHeight: 1.2000000476837158, letterSpacing: -1), Body/S: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-s-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: 0).
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## FAQ Item
+**Node ID:** 1:494
+
+Accordion row. Open shows the answer.
+
+## Divider
+**Node ID:** 1:493
+
+Hairline rule between rows. Set to Fill width.
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

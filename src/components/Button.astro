@@ -129,6 +129,7 @@ const named = {
       "button_wrap",
       emphasis !== "primary" && emphasis,
       variant !== "main" && variant,
+      variant === "link" && "line-sweep",
       variant === "arrow" && direction === "back" && "back",
       className,
     ]}
@@ -141,6 +142,9 @@ const named = {
       <span class="button_text text-style-trim">
         <Fragment set:html={content} />
       </span>
+    )}
+    {variant === "link" && (
+      <Icon class="button_arrow" src={arrow} variant="small" />
     )}
     {variant === "play" && (
       <Fragment>
@@ -161,6 +165,7 @@ const named = {
   @layer components {
     .button_wrap {
       display: inline-flex;
+      flex: none;
       justify-content: center;
       align-items: center;
       gap: var(--space-1);
@@ -175,12 +180,18 @@ const named = {
       line-height: var(--line-height-medium);
       text-decoration: none;
       text-align: center;
+      white-space: nowrap;
       transition:
         background-color var(--hover-duration) var(--hover-ease),
         color var(--hover-duration) var(--hover-ease),
         border-color var(--hover-duration) var(--hover-ease);
       font-size: var(--text-small);
-      font-weight: 500;
+      font-weight: var(--primary-medium);
+      &:focus-visible:not(:disabled) {
+        background-color: var(--button-background-hover);
+        color: var(--button-text-hover);
+        border-color: var(--button-border-hover);
+      }
       @media (hover: hover) {
         &:hover:not(:disabled) {
           background-color: var(--button-background-hover);
@@ -199,31 +210,20 @@ const named = {
       &.link {
         --button-background: transparent;
         --button-text: var(--link-text);
-        --button-border: var(--link-border);
         --button-background-hover: transparent;
         --button-text-hover: var(--link-text-hover);
-        --button-border-hover: var(--link-border);
-
         padding: var(--space-1) 0;
         border: 0;
-        border-bottom: var(--border-width) solid var(--button-border);
         border-radius: 0;
-        background-image: linear-gradient(
-          var(--link-border-hover),
-          var(--link-border-hover)
-        );
-        background-repeat: no-repeat;
-        background-origin: border-box;
-        background-position: 100% 100%;
-        background-size: 0 var(--border-width);
-        transition:
-          background-size calc(var(--hover-duration) * 2) var(--hover-ease),
-          color var(--hover-duration) var(--hover-ease),
-          border-color var(--hover-duration) var(--hover-ease);
+        & .button_arrow {
+          transition: translate var(--sweep-duration) var(--sweep-ease);
+        }
+        &:focus-visible:not(:disabled) .button_arrow {
+          translate: var(--arrow-shift) 0;
+        }
         @media (hover: hover) {
-          &:hover:not(:disabled) {
-            background-position: 0 100%;
-            background-size: 100% var(--border-width);
+          &:hover:not(:disabled) .button_arrow {
+            translate: var(--arrow-shift) 0;
           }
         }
       }

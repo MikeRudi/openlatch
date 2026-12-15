@@ -1,0 +1,236 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/5d79a9bd-10c9-4a6c-bc16-c0eb01262510";
+const imgAgentLogoClaudeCode = `${assetPathPrefix}/62a9296000deffa2.svg`;
+const imgLogo = `${assetPathPrefix}/3d9dcc08921bb550.svg`;
+const imgMark = `${assetPathPrefix}/6a3b38f83e296d55.svg`;
+const imgLogo1 = `${assetPathPrefix}/1cb443faea74376d.svg`;
+const imgGroup = `${assetPathPrefix}/2fa66573d91ace00.svg`;
+const imgGroup1 = `${assetPathPrefix}/b28797f8e4b47ae7.svg`;
+const imgGroup2 = `${assetPathPrefix}/803ab7e7ff3b1cd1.svg`;
+const imgLogo2 = `${assetPathPrefix}/282087bef01459d9.svg`;
+const imgMark1 = `${assetPathPrefix}/e0c0d86136a50594.svg`;
+const imgLogo3 = `${assetPathPrefix}/03357a9780b0aae3.svg`;
+const imgMark2 = `${assetPathPrefix}/2b69f8c2cd8819b1.svg`;
+const imgGroup3 = `${assetPathPrefix}/4f8cc865d8c16c80.svg`;
+const imgGroup4 = `${assetPathPrefix}/2e86e1e657c1a812.svg`;
+const imgGroup5 = `${assetPathPrefix}/65c4a74374389b39.svg`;
+const imgGroup6 = `${assetPathPrefix}/2778b479d054e540.svg`;
+const imgGroup7 = `${assetPathPrefix}/f5215d6b77b7e812.svg`;
+const imgGroup8 = `${assetPathPrefix}/a01768c1ccda50f4.svg`;
+const imgGroup9 = `${assetPathPrefix}/5b91a9bf944e3e2a.svg`;
+const imgGroup10 = `${assetPathPrefix}/d4752b19c565a560.svg`;
+const imgGroup11 = `${assetPathPrefix}/d9156388043b6fde.svg`;
+const imgGroup12 = `${assetPathPrefix}/c3b5573b8afb00fb.svg`;
+const imgGroup13 = `${assetPathPrefix}/8cd2dc4dd952bd96.svg`;
+const imgLogo4 = `${assetPathPrefix}/6912dd4157e3edbe.svg`;
+const imgLogo5 = `${assetPathPrefix}/6e3d7fe6414c1680.svg`;
+const imgGroup14 = `${assetPathPrefix}/7a29e99415dda604.svg`;
+const imgGroup15 = `${assetPathPrefix}/f73ff719afc760be.svg`;
+const imgLogo6 = `${assetPathPrefix}/94528c2366982184.svg`;
+const imgLogo7 = `${assetPathPrefix}/e2b33e9f87dd38d3.svg`;
+const imgLogo8 = `${assetPathPrefix}/4dbe73c7151485ab.svg`;
+
+export default function Desktop22() {
+  return (
+    <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-3xl,88px)] items-center justify-center overflow-clip px-[72px] py-[var(--layout-section-padding-y,120px)] relative rounded-[var(--radius-xl,32px)] size-full" data-node-id="1:924" data-name="Desktop - 22">
+      <div className="content-stretch flex gap-[var(--layout-stack-gap-3xl,88px)] items-start justify-center relative shrink-0 w-[1102px]" data-node-id="1:925">
+        <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start relative shrink-0 w-[535px]" data-node-id="1:926">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-start not-italic relative shrink-0 text-center w-full" data-node-id="1:927">
+            <p className="font-[family-name:var(--font-family-display,'PP_Neue_Montreal:Regular')] leading-[1.15] relative shrink-0 text-[color:var(--color-text-strong,#1f1814)] text-[length:var(--type-headline-s-size,32px)] text-pretty tracking-[-0.48px] w-full" data-node-id="1:928">
+              Works with the agents you already run
+            </p>
+            <p className="font-[family-name:var(--font-family-body,'PP_Neue_Montreal:Regular')] leading-[1.45] relative shrink-0 text-[color:var(--color-text-medium,#625852)] text-[length:var(--type-body-s-size,14px)] w-full" data-node-id="1:929">
+              OpenLatch lives in the harness, so it isn’t tied to any one provider’s stack. Use the agents and providers you choose. Switch them up when you want.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="content-stretch flex flex-col gap-[var(--layout-stack-gap-lg,24px)] items-center relative shrink-0" data-node-id="1:930">
+        <div className="content-stretch flex gap-[var(--layout-stack-gap-md,16px)] items-start justify-center relative shrink-0 w-[868.5px]" data-node-id="1:931">
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:932" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:932;429:290" data-name="Agent Logo/Claude Code">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgAgentLogoClaudeCode} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:933" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:933;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:934" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:934;429:290" data-name="Logo">
+              <div className="absolute inset-[0_6.14%]" data-node-id="I1:934;429:290;429:200" data-name="Mark">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMark} />
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:935" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:935;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo1} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:936" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:936;429:290" data-name="Logo">
+              <div className="absolute inset-[0_10%] overflow-clip" data-node-id="I1:936;429:290;429:209" data-name="Mark">
+                <div className="absolute contents inset-0" data-node-id="I1:936;429:290;429:210" data-name="Clip path group">
+                  <div className="absolute contents inset-0" data-node-id="I1:936;429:290;429:213" data-name="Group">
+                    <div className="absolute contents inset-0" data-node-id="I1:936;429:290;429:214" data-name="Mask group">
+                      <div className="absolute inset-0 mask-position-[0px_0px,_0px_0px] mask-size-[32px_40px,_32px_40px]" data-node-id="I1:936;429:290;429:217" style={{ maskImage: `url("${imgGroup}"), url("${imgGroup1}")` }} data-name="Group">
+                        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup2} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:937" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:937;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo2} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:938" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:938;429:290" data-name="Logo">
+              <div className="absolute inset-[10.42%_0]" data-node-id="I1:938;429:290;429:223" data-name="Mark">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMark1} />
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:939" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:939;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo3} />
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[var(--layout-stack-gap-md,16px)] items-start justify-center relative shrink-0 w-[868.5px]" data-node-id="1:940">
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:941" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:941;429:290" data-name="Logo">
+              <div className="absolute inset-[0_1.02%]" data-node-id="I1:941;429:290;429:230" data-name="Mark">
+                <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMark2} />
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:942" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:942;429:290" data-name="Logo">
+              <div className="absolute contents inset-0" data-node-id="I1:942;429:290;429:235" data-name="Mark">
+                <div className="absolute contents inset-[-43.78%_-32.12%_-29.61%_-46.16%]" data-node-id="I1:942;429:290;429:239" data-name="Group">
+                  <div className="absolute inset-[21.52%_70.63%_14.39%_-29.95%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[11.98px_-8.609px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:240" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-1.96%_-1.01%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup4} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[-25.39%_28.99%_66.64%_13.53%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-5.413px_10.155px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:242" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-62.38%_-63.75%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup5} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[48.1%_38.89%_-28.76%_-2.7%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[1.08px_-19.238px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:244" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-36.84%_-45.94%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup6} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[48.1%_38.89%_-28.76%_-2.7%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[1.08px_-19.238px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:246" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-36.84%_-45.94%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup6} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[43.63%_27.15%_-29.61%_-11.15%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[4.46px_-17.45px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:248" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-23.03%_-23.13%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup7} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[11.8%_-32.12%_33.75%_75.58%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-30.23px_-4.721px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:250" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-54.37%_-52.36%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup8} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[-11.61%_52.34%_17.11%_-46.16%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[18.465px_4.646px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:252" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-14.21%_-14.17%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup9} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[0.49%_-24.07%_-0.61%_22.46%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-8.985px_-0.194px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:254" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-9.67%_-9.81%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup10} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[-7.05%_13.79%_70.09%_42.38%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[-16.951px_2.819px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:256" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-58.02%_-48.92%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup11} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[-43.78%_19.51%_45.87%_-19.15%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[7.661px_17.514px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:258" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-4.54%_-4.79%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup12} />
+                    </div>
+                  </div>
+                  <div className="absolute inset-[47.67%_52.47%_3.59%_-5.67%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[2.267px_-19.07px] mask-size-[40px_40px]" data-node-id="I1:942;429:290;429:260" style={{ maskImage: `url("${imgGroup3}")` }} data-name="Group">
+                    <div className="absolute inset-[-31.54%_-30.38%]">
+                      <img alt="" className="block max-w-none size-full" src={imgGroup13} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:943" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:943;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo4} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:944" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:944;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo5} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:945" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:945;429:290" data-name="Logo">
+              <div className="absolute contents inset-0" data-node-id="I1:945;429:290;429:267" data-name="Mark">
+                <div className="absolute inset-0 mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-size-[40px_40px]" data-node-id="I1:945;429:290;429:270" style={{ maskImage: `url("${imgGroup14}")` }} data-name="Group">
+                  <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgGroup15} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:946" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:946;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo6} />
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:947" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:947;429:290" data-name="Logo">
+              <div className="absolute inset-[-1.14%]">
+                <img alt="" className="block max-w-none size-full" src={imgLogo7} />
+              </div>
+            </div>
+          </div>
+          <div className="bg-[var(--color-surface-inverse,#1f1814)] content-stretch flex flex-[1_0_0] h-[96px] items-center justify-center min-w-px relative rounded-[var(--radius-m,8px)]" data-node-id="1:948" data-name="Logo Tile">
+            <div className="relative shrink-0 size-[40px]" data-node-id="I1:948;429:290" data-name="Logo">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgLogo8} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+These styles are contained in the design: Headline/S: Font(family: "var(--font-family-display)", style: Regular, size: var(--type-headline-s-size), weight: 400, lineHeight: 1.149999976158142, letterSpacing: -1.5), Body/S: Font(family: "var(--font-family-body)", style: Regular, size: var(--type-body-s-size), weight: 400, lineHeight: 1.4500000476837158, letterSpacing: 0).
+
+Component descriptions: The following components have usage descriptions or documentation links defined in Figma. These descriptions provide important context about the intended usage, best practices, and any constraints for each component. Follow these guidelines when implementing or using these components.
+
+## Logo Tile
+**Node ID:** 1:330
+
+Agent logo on an ink tile. S (32) in lists, L (96) in the logo grid. Swap the logo with the Logo property.
+
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.
