@@ -19,17 +19,8 @@ export function initMotionPreview(root) {
   const main = root.querySelector("main"),
     nav = root.querySelector("nav"),
     options = root.querySelector("#options");
-  const settings = { hero: "logos", faq: "once", footer: "white" };
-  const hints = {
-    hero: "Hover over a moving agent to inspect its action and decision.",
-    grid: "Filter by team, hover over a cell or switch to the gateway view. The data is illustrative.",
-    faq: "Open a question to replay the illustration.",
-    footer: "The logo repeats every 1.2 seconds.",
-    terminal: "The terminal repeats every 12.9 seconds.",
-    cards: "Each decision plays on its own loop of 4 to 6.5 seconds.",
-  };
+  const settings = { faq: "once", footer: "white" };
   const modes = {
-    hero: { logos: "Logos", dots: "Dots" },
     faq: { once: "On open", loop: "Loop" },
     footer: { white: "Dark background", black: "Light background" },
   };
@@ -86,7 +77,7 @@ export function initMotionPreview(root) {
   function frame() {
     const hero = current === "hero",
       width = hero ? 1440 : 1475;
-    let height = hero ? 900 : 1230;
+    let height = hero ? 852 : 1230;
     const viewport = document.createElement("div"),
       inner = document.createElement("iframe");
     viewport.id = "viewport";
@@ -94,12 +85,7 @@ export function initMotionPreview(root) {
     inner.height = height;
     inner.title = hero ? "OpenLatch hero" : "OpenLatch coverage grid";
     const fonts = root.querySelector("#motion-fonts").textContent;
-    const source = hero
-      ? data.hero.replace(
-          'data-markers="logos"',
-          'data-markers="' + settings.hero + '"',
-        )
-      : data.grid;
+    const source = hero ? data.hero : data.grid;
     inner.srcdoc = source.replace(
       "</head>",
       () => "<style>" + fonts + "</style></head>",
@@ -145,7 +131,7 @@ export function initMotionPreview(root) {
       };
       options.append(button);
     }
-    if (current === "grid" || current === "hero") {
+    if (current === "grid") {
       const zoom = document.createElement("button");
       zoom.className = "zoom";
       zoom.textContent = large ? "Fit to screen" : "Actual size";
@@ -159,8 +145,8 @@ export function initMotionPreview(root) {
     }
   }
   function show() {
-    const hash = location.hash.slice(1);
-    const page = Object.hasOwn(hints, hash) ? hash : "hero";
+    const tab = [...nav.children].find((link) => link.hash === location.hash);
+    const page = tab ? tab.hash.slice(1) : "hero";
     if (current !== page) large = false;
     current = page;
     for (const link of nav.children) {
@@ -176,10 +162,6 @@ export function initMotionPreview(root) {
     main.replaceChildren();
     main.classList.toggle("large", large);
     sizeFrame = () => {};
-    root.querySelector("#tip").textContent =
-      current === "faq" && settings.faq === "loop"
-        ? "The illustration repeats every 5 seconds."
-        : hints[page];
     buildControls();
     if (page === "hero" || page === "grid") frame();
     if (page === "terminal") showIllustration("terminal");
