@@ -9,7 +9,7 @@ The [Figma homepage](https://www.figma.com/design/N1lGwmEL01nNjGa3WajfPO/Untitle
 - FAQ rows use native disclosures with a shared name. Opening one closes the previous answer. The first answer came from Figma. The other five are draft copy based on the homepage and need client review.
 - Home uses Lenis in the browser. Meet Us and the Stacki designer use native scrolling.
 - The five risk illustrations render as inline SVGs. Each has a `data-risk-artwork` name and independent `data-risk-part` groups. The folders, documents, coin stacks, locks, cubes and curved path are still.
-- The CTA keeps the exported gradients with the grain opacity reduced from 20% to 5%. The SaferSkills strip was removed.
+- The CTA keeps the exported gradients with the grain opacity reduced from 20% to 5%. The SaferSkills strip sits between that section and the homepage footer. Toggle Render on the `home-band` section in Stacki to hide or restore it. The Scan your agent link opens https://saferskills.ai in a new tab.
 
 ## Typography
 

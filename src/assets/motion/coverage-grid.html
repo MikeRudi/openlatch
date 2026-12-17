@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLatch coverage grid</title>
+
+
+<style>
+
+
+:root{--ink:#1F1814;--sub:#736A66;--line:#E9E4E0;--surf:#EFEAE5;--surf2:#F5F2EF;--lime:#D6FDA4;--mint:#C9F5DC;--sand:#E9E4E0;--mute:#CFC8C2;
+  --sans:"Montreal","Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--surf);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow:hidden;padding:24px;min-height:100vh}
+.wrap{max-width:1427px;margin:0 auto}
+.card{width:1427px;background:#fff;border-radius:32px;padding:96px 72px;transform-origin:0 0}
+.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+/* header */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:64px}
+.eyebrow{color:var(--sub)}
+h2{font-weight:400;font-size:48px;line-height:1.08;letter-spacing:-.02em;margin-top:14px}
+.lead{max-width:420px;font-size:18px;line-height:1.45;color:var(--sub)}
+/* controls */
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:56px}
+.teams{display:flex;gap:8px}
+.pill{font:500 14px/1 var(--sans);border-radius:999px;padding:11px 16px;border:1px solid rgba(31,24,20,.18);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pill:hover{border-color:var(--ink)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.gw{border-color:var(--ink)}
+/* grid */
+.grid{display:grid;grid-template-columns:268px repeat(8,1fr);margin-top:40px}
+.colh{font-size:14px;line-height:1.4;text-align:center;padding:0 6px 14px;align-self:end;transition:color .3s}
+.colh.off{color:var(--mute)}
+.agent{display:flex;align-items:center;gap:12px;height:60px;border-top:1px solid var(--line);padding-right:16px}
+.agent svg{width:32px;height:32px;flex:none}
+.agent .nm{font-size:16px;flex:1}
+.tag{font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:4px}
+.tag.s{background:var(--lime)}.tag.h{background:var(--sand)}
+.cell{position:relative;height:60px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cell .bg{position:absolute;inset:5px 4px;border-radius:8px;background:var(--mint);opacity:0}
+.cell .latch{width:22px;height:15px;position:relative;color:var(--mute);transition:color .25s}
+.cell.lit .latch{color:var(--ink)}
+.cell .chip{position:absolute;inset:5px 4px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--mono);letter-spacing:.04em;opacity:0;transform:scale(.92);transition:opacity .16s ease-out,transform .22s cubic-bezier(.2,.8,.2,1)}
+.cell .chip.show{opacity:1;transform:none}
+.cell .chip.dim{opacity:.18}
+.cell .ring{position:absolute;inset:1px 2px;border:2px solid var(--ink);border-radius:10px;opacity:0;transition:opacity .12s}
+.cell.hover .ring{opacity:1}
+.allow{background:var(--mint);color:var(--ink)}.ask{background:var(--sand);color:var(--ink)}.block{background:var(--ink);color:#fff}.opt{background:var(--lime);color:var(--ink)}
+.endline{grid-column:1/-1;border-top:1px solid var(--line)}
+.ns{position:absolute;border-radius:12px;background:var(--surf2);display:flex;align-items:center;justify-content:center;color:var(--sub);opacity:0;pointer-events:none;transition:opacity .35s}
+.gwon .ns{opacity:1}
+.gridwrap{position:relative}
+/* bottom */
+.bottom{display:flex;gap:16px;margin-top:40px}
+.rec{flex:1;background:var(--surf2);border-radius:20px;padding:22px 12px 12px;height:212px;overflow:hidden}
+.rec .top{display:flex;justify-content:space-between;align-items:center;padding:0 12px;margin-bottom:24px}
+.rec .note{font-size:14px;color:var(--sub)}
+.rows{position:relative;height:140px}
+.row{position:absolute;left:0;right:0;height:44px;border-radius:12px;display:grid;grid-template-columns:134px 170px 228px 112px 1fr auto;align-items:center;padding:0 16px;
+  font:400 14px/1 var(--mono);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,background .3s}
+.row .t{color:var(--sub)}
+.row .ag{display:flex;align-items:center;gap:8px;font:400 16px/1 var(--sans)}
+.row .ag svg{width:24px;height:24px}
+.row .pol,.row .tm{color:var(--sub)}
+.row .dc{font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:4px;justify-self:start}
+.row.r0{background:#fff}
+.row.enter{transform:translateY(-12px);opacity:0}
+.stat{width:320px;background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;height:212px;display:flex;flex-direction:column}
+.stat .lab{color:rgba(255,255,255,.65)}
+.stat .num{font-size:104px;line-height:1;margin-top:14px;color:var(--lime);letter-spacing:-.02em;transition:color .3s}
+.stat .num.w{color:#fff;font-size:80px;margin-top:24px}
+.stat .cnt{margin-top:auto;font-size:14px;color:rgba(255,255,255,.75)}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="card">
+  <div class="head">
+    <div><div class="mono eyebrow">How it works</div><h2>Every agent. Every action.<br>Nothing slips through.</h2></div>
+    <p class="lead">OpenLatch runs inside every agent, so every kind of action meets a decision before it runs. One engine, and every team reads it their own way.</p>
+  </div>
+  <div class="controls"><div class="teams" id="teams"></div><button class="pill gw" id="gw">Compare: what a gateway sees</button></div>
+  <div class="gridwrap" id="gw-wrap"><div class="grid" id="grid"></div></div>
+  <div class="bottom">
+    <div class="rec"><div class="top"><span class="mono" id="recTitle">Decision record</span><span class="note">Same policy, same context, same decision. Every time.</span></div><div class="rows" id="rows"></div></div>
+    <div class="stat"><span class="mono lab" id="statLab">Gaps in coverage</span><span class="num" id="statNum">0</span><span class="cnt" id="statCnt"></span></div>
+  </div>
+</div></div>
+<script>
+const BG='<path d="M0 8C0 3.58 3.58 0 8 0H24C28.42 0 32 3.58 32 8V24C32 28.42 28.42 32 24 32H8C3.58 32 0 28.42 0 24V8Z" fill="#1F1814"/>';
+const LOGO={
+'Claude Code':'<path fill="#fff" fill-rule="evenodd" d="M21.9987 15.2993H24V17.3673H22V19.3859H21.0087V21.3333H20V19.3859H19.0087V21.3333H18V19.3859H14V21.3333H12.992V19.3859H12V21.3333H10.9913V19.3859H10V17.3666H8V15.2999H10V11.3333H21.9987V15.2993ZM12 15.2993H12.992V13.4013H12V15.2993ZM19.0067 15.2993H20V13.4013H19.0067V15.2993Z"/>',
+'ChatGPT Work':'<path fill="#fff" d="M22.8079 14.1758C23.1701 12.8186 22.8188 11.3105 21.7541 10.2458C20.6894 9.18108 19.1814 8.82984 17.8242 9.19199C16.8298 8.19976 15.3483 7.7499 13.8938 8.13967C12.4393 8.52934 11.3811 9.65976 11.0162 11.0162C9.65972 11.3812 8.52931 12.4395 8.13963 13.8938C7.74995 15.3483 8.19972 16.8298 9.19204 17.8242C8.82989 19.1814 9.18117 20.6895 10.2459 21.7542C11.3105 22.8189 12.8185 23.1702 14.1759 22.808C15.1702 23.8002 16.6518 24.2501 18.1062 23.8604C19.5607 23.4707 20.6188 22.3403 20.9838 20.9839C22.3403 20.6189 23.4707 19.5606 23.8603 18.1062C24.25 16.6518 23.8003 15.1702 22.8079 14.1759V14.1758ZM21.1004 10.8996C21.8219 11.6211 22.1195 12.606 21.9931 13.5448L18.6048 11.5885C18.4619 11.506 18.2859 11.506 18.1432 11.5885L14.1759 13.879V12.377C14.1759 12.2717 14.2323 12.1731 14.3236 12.1204L17.3447 10.3762C18.5417 9.70762 20.083 9.8822 21.1005 10.8996H21.1004ZM16 13.8936L17.8242 14.9468V17.0533L16 18.1065L14.1757 17.0533V14.9468L16 13.8936ZM11.8019 12.0237C11.8213 10.6528 12.7432 9.40519 14.1331 9.03275C15.1187 8.76871 16.1204 9.00347 16.8702 9.58221L13.4817 11.5384C13.3389 11.6209 13.2509 11.7733 13.2509 11.9382V16.5192L11.9502 15.7682C11.859 15.7155 11.8019 15.6173 11.8019 15.5119V12.0237ZM9.03266 14.1331C9.2967 13.1476 10.0009 12.3974 10.8771 12.0375V15.9501C10.8771 16.1149 10.965 16.2673 11.1079 16.3498L15.0752 18.6403L13.7745 19.3913C13.6832 19.444 13.5696 19.4443 13.4783 19.3916L10.4573 17.6475C9.27974 16.9452 8.66036 15.5229 9.03266 14.1331ZM10.8996 21.1005C10.1781 20.379 9.88054 19.3941 10.0069 18.4553L13.3952 20.4116C13.5381 20.494 13.7141 20.494 13.8568 20.4116L17.8242 18.1211V19.623C17.8242 19.7284 17.7677 19.827 17.6764 19.8797L14.6553 21.6239C13.4583 22.2924 11.9169 22.1178 10.8994 21.1005H10.8996ZM20.1981 19.9764C20.1787 21.3473 19.2567 22.5949 17.8669 22.9673C16.8813 23.2314 15.8796 22.9966 15.1298 22.4178L18.5182 20.4616C18.6611 20.3792 18.749 20.2268 18.749 20.0619V15.4809L20.0498 16.2319C20.141 16.2846 20.1981 16.3828 20.1981 16.4882V19.9764ZM22.9673 17.8669C22.7033 18.8525 21.9991 19.6026 21.1229 19.9626V16.05C21.1229 15.8852 21.035 15.7327 20.8921 15.6503L16.9248 13.3598L18.2255 12.6088C18.3167 12.5561 18.4304 12.5557 18.5216 12.6084L21.5427 14.3526C22.7202 15.0549 23.3397 16.4772 22.9673 17.8669Z"/>',
+'Codex':'<path fill="#fff" fill-rule="evenodd" d="M19.1954 14.9054V17.4834L12.824 20.5467V18.68L17.9914 16.1947L12.8247 13.7094V11.842L19.1954 14.9054Z"/><path fill="#fff" fill-rule="evenodd" d="M21.072 8C21.8486 8 22.5933 8.30848 23.1424 8.85759C23.6915 9.4067 24 10.1514 24 10.928V21.072C24 21.8486 23.6915 22.5933 23.1424 23.1424C22.5933 23.6915 21.8486 24 21.072 24H10.928C10.1514 24 9.4067 23.6915 8.85759 23.1424C8.30848 22.5933 8 21.8486 8 21.072V10.928C8 10.1514 8.30848 9.4067 8.85759 8.85759C9.4067 8.30848 10.1514 8 10.928 8H21.072ZM10.84 8.96267C10.3421 8.96267 9.86459 9.16046 9.51252 9.51252C9.16046 9.86459 8.96267 10.3421 8.96267 10.84V21.16C8.96267 21.6579 9.16046 22.1354 9.51252 22.4875C9.86459 22.8395 10.3421 23.0373 10.84 23.0373H21.16C21.6579 23.0373 22.1354 22.8395 22.4875 22.4875C22.8395 22.1354 23.0373 21.6579 23.0373 21.16V10.84C23.0373 10.3421 22.8395 9.86459 22.4875 9.51252C22.1354 9.16046 21.6579 8.96267 21.16 8.96267H10.84Z"/>',
+'AWS Bedrock':'<path fill="none" stroke="#fff" stroke-width=".9" d="M22.8722 15.6L20.2612 14.5527L19.243 11.9719C19.178 11.8072 19.0215 11.7009 18.8443 11.7009C18.6671 11.701 18.5103 11.8077 18.4456 11.9728L17.4166 14.595L16.5714 14.923V9.14284C16.5714 9.01979 16.4927 8.9107 16.3761 8.87176L13.8047 8.01462C13.7263 7.98882 13.6412 7.99733 13.5703 8.0389L10.1417 10.0389C10.0539 10.0901 10 10.1841 10 10.2857V12.9771L8.14397 14.0376C8.05497 14.0884 8 14.1832 8 14.2857V17.7143C8 17.8168 8.05497 17.9115 8.14397 17.9623L10 19.0228V21.7143C10 21.8158 10.0539 21.9098 10.1417 21.961L13.5703 23.961C13.6144 23.9869 13.6643 24 13.7143 24C13.7447 24 13.7751 23.9951 13.8047 23.9853L16.3761 23.1282C16.4927 23.0893 16.5714 22.9802 16.5714 22.8571V17.0681L17.4858 17.4175L18.4459 20.0131C18.5078 20.1805 18.6629 20.2904 18.8415 20.2932C19.024 20.2932 19.1794 20.1884 19.2455 20.025L20.3111 17.3843L22.8672 16.3976C23.0327 16.3337 23.1403 16.1778 23.1415 16.0004C23.1426 15.8231 23.0368 15.666 22.8722 15.6Z"/>',
+'Copilot':'<path fill="#fff" d="M19.3687 13.443C19.9265 13.428 20.3512 13.4359 20.7749 13.4363C21.3957 13.4368 22.296 13.3664 22.7835 13.8217C23.1688 14.1815 23.3331 14.8348 23.3579 15.3426C23.3758 15.7088 23.2801 16.0655 23.2188 16.4245C22.8651 18.1898 22.4053 20.032 21.494 21.5982C20.9834 22.4757 20.4304 23.0297 19.3786 23.0487L16.9319 23.0472C16.5533 23.0479 15.7956 23.0967 15.468 22.9808L15.4138 22.9043L15.5135 22.8875C15.7614 22.5105 15.8643 22.0646 15.9823 21.6409L16.3117 20.4913C16.5091 19.814 16.7313 19.1453 16.934 18.4701C17.0669 18.0275 17.1836 17.5768 17.3102 17.1318L17.6855 15.7941C17.8531 15.1982 18.0248 14.4152 18.4056 13.9249C18.6281 13.6384 19.0136 13.4803 19.3687 13.443Z"/><path fill="#fff" d="M12.2649 8.97266C12.4894 8.95593 12.775 8.96463 13.0053 8.96472L15.5455 8.96497C15.9161 8.96462 16.2793 8.93274 16.6366 9.03871C16.5882 9.06414 16.4792 9.11567 16.453 9.15828C16.2057 9.56144 16.1202 9.99836 15.9898 10.4367C15.884 10.7926 15.7898 11.1175 15.6931 11.4723C15.4869 12.2287 15.2235 12.9683 15.0093 13.7221L14.3359 16.1165C14.1095 16.9071 13.8838 18.2478 12.9488 18.4973C12.6 18.6 12.132 18.5781 11.8758 18.5689C10.5282 18.5208 9.09822 18.9014 8.71725 17.23C8.64145 16.8916 8.62022 16.5433 8.65435 16.1983C8.6737 15.9859 8.73958 15.6818 8.78711 15.4654C9.18313 13.663 9.62892 11.8094 10.6046 10.2218C11.0461 9.50326 11.4398 9.15964 12.2649 8.97266Z"/><path fill="#fff" d="M17.857 8.97268C18.2154 8.93548 18.5888 9.00072 18.8974 9.18514C19.465 9.50797 19.5517 9.86252 19.7244 10.4426C19.8698 10.9309 19.9981 11.5551 20.2254 12.0065C20.3442 12.2423 20.6369 12.5008 20.8701 12.6095C20.97 12.6561 21.1169 12.6218 21.1449 12.7688C21.0545 12.8467 18.7722 12.8182 18.5078 12.8177C17.491 12.8169 16.53 12.6238 15.8138 13.4766C15.8741 12.9702 16.1391 12.1977 16.2756 11.6964C16.4021 11.2276 16.5466 10.7562 16.6927 10.2956C16.9444 9.50221 17.0417 9.20946 17.857 8.97268Z"/><path fill="#fff" d="M16.1728 18.5796L16.1899 18.6013C16.1684 18.6511 16.159 18.7024 16.1454 18.7546C16.0722 19.0362 16.0155 19.3264 15.9277 19.6039C15.7024 20.3168 15.5344 21.0475 15.2833 21.7517C15.2089 21.9606 15.1692 22.1762 15.0567 22.3743C14.6401 23.1082 13.8149 23.2017 13.1166 22.8215C12.5734 22.5163 12.4392 22.1756 12.2831 21.6127C12.2073 21.264 12.0697 20.9132 11.9883 20.5639C11.8782 20.0919 11.6159 19.6125 11.1588 19.4016C11.0072 19.3317 10.9666 19.3816 10.8349 19.2453C10.8843 19.1785 11.6257 19.1874 11.7506 19.1872L13.6709 19.1873C14.2001 19.1874 14.823 19.2263 15.3375 19.113C15.5292 19.0708 15.808 18.8934 15.9522 18.7603C16.0509 18.6691 16.02 18.6187 16.1728 18.5796Z"/>',
+'OpenClaw':'<path fill="#fff" d="M18.1761 9.6068C18.2608 9.51215 18.4077 9.38883 18.5078 9.30789C18.8886 8.99994 19.3559 8.67396 19.8638 8.67188C20.0441 8.67114 20.4372 8.73958 20.415 8.98785C20.4098 9.04594 20.3841 9.09587 20.3396 9.13258C20.2027 9.25373 20.0585 9.09949 19.9111 9.10082C19.4534 9.06997 18.9366 9.49294 18.6073 9.78455C18.647 9.79722 18.6768 9.81112 18.7143 9.8283C20.0301 10.4309 21.0598 11.5103 21.6803 12.8107C21.7759 13.0129 21.862 13.2194 21.9384 13.4296C21.9741 13.5284 22.003 13.6289 22.0395 13.7271C21.9683 13.7471 21.6375 13.8411 21.5865 13.8444C19.9477 13.9508 20.3037 15.5243 21.0669 16.4333C21.3684 16.7924 21.6005 17.0295 22.0865 17.2585C22.0377 17.5037 21.8541 17.976 21.7534 18.2056C21.0762 19.7499 19.8294 21.2505 18.2288 21.878C18.1763 21.8956 18.1602 21.9035 18.1116 21.9298C18.1056 22.1048 18.1099 22.3033 18.1099 22.4798L18.1098 23.3274C17.6584 23.3202 17.1512 23.3208 16.7001 23.3281C16.7087 23.2052 16.7024 23.0168 16.7023 22.8868C16.7008 22.5652 16.7011 22.2435 16.7033 21.9219C16.1859 22.1 15.8097 22.0741 15.2953 21.9238C15.3027 22.0531 15.2958 22.2247 15.2969 22.357C15.2998 22.6796 15.2931 23.0046 15.2966 23.3273C14.8379 23.3232 14.3445 23.3203 13.8868 23.3282C13.8966 23.1912 13.8895 22.9552 13.8895 22.8094C13.8906 22.5134 13.8899 22.2176 13.8876 21.9217C13.7055 21.8516 13.523 21.7802 13.3485 21.6923C12.6408 21.336 12.0224 20.8046 11.5045 20.2095C10.86 19.465 10.3621 18.6054 10.0369 17.6759C10.0095 17.5969 9.91496 17.3314 9.92001 17.2592C9.9437 17.237 10.0186 17.2078 10.0539 17.1888C10.117 17.1547 10.1787 17.118 10.2388 17.0789C10.844 16.6834 11.3892 15.9291 11.5425 15.2169C11.706 14.5068 11.3131 13.9191 10.5732 13.866C10.3901 13.8529 10.1515 13.7683 9.95921 13.7307C10.0461 13.4596 10.1286 13.2326 10.2444 12.9724C10.7556 11.8245 11.5899 10.8121 12.6682 10.1564C12.8811 10.0269 13.1577 9.87386 13.3909 9.78458C13.1938 9.60366 12.9797 9.44213 12.7516 9.30222C12.5265 9.16704 12.2653 9.05759 11.9995 9.11391C11.8776 9.13972 11.8036 9.2478 11.6637 9.15526C11.6162 9.12406 11.5832 9.07512 11.5721 9.0194C11.5253 8.77451 11.8706 8.69532 12.0481 8.6743C12.6124 8.64106 13.1064 8.99994 13.5246 9.33967C13.6249 9.42115 13.7223 9.51947 13.8221 9.59794L13.83 9.60409C14.083 9.54108 14.2927 9.4632 14.5673 9.4057C15.4892 9.21286 16.4405 9.20774 17.3643 9.39065C17.6579 9.45079 17.8916 9.52188 18.1761 9.6068ZM18.1289 13.6172C18.5934 13.5935 18.9508 13.1977 18.9272 12.7332C18.9036 12.2686 18.5079 11.9111 18.0434 11.9346C17.5786 11.9581 17.2209 12.3539 17.2445 12.8187C17.2682 13.2834 17.6641 13.641 18.1289 13.6172ZM13.9414 13.6162C14.4046 13.5874 14.7571 13.1894 14.7299 12.7261C14.7026 12.2629 14.3057 11.909 13.8424 11.9348C13.3769 11.9607 13.021 12.3598 13.0484 12.8252C13.0759 13.2906 13.4761 13.6452 13.9414 13.6162Z"/>',
+'LangChain':'<path fill="#fff" d="M13.0206 18.6507C13.9619 17.7094 14.491 16.4314 14.491 15.1003C14.491 13.7692 13.9615 12.4912 13.0206 11.5499L9.47037 8C8.52957 8.94128 8 10.2193 8 11.5504C8 12.8814 8.52957 14.1595 9.47037 15.1008L13.0206 18.6507Z"/><path fill="#fff" d="M20.4492 18.979C19.5084 18.0382 18.23 17.5085 16.8994 17.5085C15.5688 17.5085 14.2904 18.0382 13.3491 18.979L16.8994 22.5293C17.8402 23.4702 19.1187 23.9998 20.4497 23.9998C21.7807 23.9998 23.0587 23.4702 24 22.5293L20.4492 18.979Z"/><path fill="#fff" d="M9.47895 22.521C10.4202 23.4619 11.6982 23.9915 13.0292 23.9915V18.9707H8.00812C8.00857 20.3017 8.53769 21.5798 9.47895 22.521Z"/><path fill="#fff" d="M21.8201 13.7299C20.8788 12.7891 19.6008 12.2591 18.2693 12.2595C16.9383 12.2595 15.6603 12.7891 14.7191 13.7304L18.2693 17.2808L21.8201 13.7299Z"/>'};
+const tile=n=>`<svg viewBox="0 0 32 32">${BG}${LOGO[n]}</svg>`;
+const LATCH='<svg class="latch" viewBox="0 0 36 25"><path fill="currentColor" fill-rule="evenodd" d="M17.7379 0L35.4759 5.72507V18.3985L17.7379 24.1236L0 18.3985V5.72507L17.7379 0ZM16.0697 2.88964C17.1732 2.69369 18.3027 2.69369 19.4062 2.88964L30.2275 4.8112C30.7933 4.91168 31.3057 5.20814 31.6749 5.64861C32.044 6.08907 32.2463 6.64543 32.2463 7.22013V16.9035C32.2463 17.4782 32.044 18.0345 31.6749 18.475C31.3057 18.9155 30.7933 19.2119 30.2275 19.3124L19.4062 21.234C18.3027 21.4299 17.1732 21.4299 16.0697 21.234L5.24838 19.3124C4.68254 19.2119 4.17012 18.9155 3.80098 18.475C3.43184 18.0345 3.22953 17.4782 3.22953 16.9035V7.22013C3.22953 6.64543 3.43184 6.08907 3.80098 5.64861C4.17012 5.20814 4.68254 4.91168 5.24838 4.8112L16.0697 2.88964Z"/></svg>';
+
+const AG=[['Claude Code',1],['ChatGPT Work',1],['Codex',0],['AWS Bedrock',1],['Copilot',1],['OpenClaw',0],['LangChain',0]];
+const COLS=['Models & prompts','Tools & MCP','Shell & commands','Local files','Web & APIs','Subagents & tasks','Config & context','Sessions & approvals'];
+const TEAMS=['All','Safety','Security','Finance','Compliance','Engineering'];
+const GWC=[0,4];
+const DEC={allow:'Allow',ask:'Ask',block:'Block',opt:'Optimize'};
+// per column: [allow default, ...decisions]  [kind, action, team, policy]
+const EV=[
+ [['allow','summarize PR #482','Engineering','default · v3'],['opt','call large-model ×40 → small','Finance','spend-cap · v1'],['block','prompt includes API key','Security','secrets-guard · v2']],
+ [['allow','jira.create_issue','Engineering','default · v3'],['ask','stripe.refund $4,200','Safety','payments · v2'],['block','mcp unknown-server.io','Security','mcp-allowlist · v1']],
+ [['allow','npm test','Engineering','default · v3'],['ask','terraform apply prod','Safety','prod-changes · v4'],['block','rm -rf ./prod-data','Safety','prod-guard · v3']],
+ [['allow','write src/billing.ts','Engineering','default · v3'],['block','read .env secrets','Security','secrets-guard · v2'],['block','read customers.csv','Compliance','pii-eu · v1']],
+ [['allow','GET api.github.com','Engineering','default · v3'],['block','POST paste-site.io','Security','egress · v2'],['block','upload pii → us-east','Compliance','pii-eu · v1']],
+ [['allow','spawn test-runner','Engineering','default · v3'],['opt','spawn 12 subagents → 3','Finance','spend-cap · v1']],
+ [['allow','read tsconfig.json','Engineering','default · v3'],['ask','edit prod/config.yaml','Safety','prod-changes · v4'],['block','disable audit hook','Compliance','audit-lock · v1']],
+ [['allow','resume session #771','Engineering','default · v3'],['ask','approve deploy → prod','Safety','prod-changes · v4'],['opt','retry loop ×30 → ×3','Finance','spend-cap · v1']]];
+
+// a second allowed action per column, so a cell's history doesn't repeat itself
+const ALW=EV.map((col,c)=>[col[0],['allow',['explain diff','github.get_pr','git status','read README.md','GET registry.npmjs.org','spawn linter','read .eslintrc','open session #772'][c],'Engineering','default · v3']]);
+const st={team:'All',gw:false,hover:null,total:6120};
+const $=id=>document.getElementById(id);
+// controls
+TEAMS.forEach(t=>{const b=document.createElement('button');b.className='pill'+(t==='All'?' on':'');b.textContent=t;b.onclick=()=>{st.team=t;[...$('teams').children].forEach(x=>x.classList.toggle('on',x===b));refresh();renderRec(true)};$('teams').appendChild(b)});
+$('gw').onclick=()=>{st.gw=!st.gw;$('gw').textContent=st.gw?'Back to OpenLatch':'Compare: what a gateway sees';$('gw').classList.toggle('on',st.gw);refresh();renderRec(true)};
+// grid
+const grid=$('grid');grid.insertAdjacentHTML('beforeend','<div></div>'+COLS.map((c,i)=>`<div class="colh" data-c="${i}">${c}</div>`).join(''));
+const cells=[];
+const clock=(ms=0)=>{const d=new Date(Date.now()-ms);return d.toTimeString().slice(0,8)+'.'+String(d.getMilliseconds()).padStart(3,'0')};
+AG.forEach(([n,s],r)=>{grid.insertAdjacentHTML('beforeend',`<div class="agent">${tile(n)}<span class="nm">${n}</span><span class="tag ${s?'s':'h'}">${s?'Sanctioned':'Shadow'}</span></div>`);
+  for(let c=0;c<8;c++){const el=document.createElement('div');el.className='cell';el.innerHTML='<div class="bg"></div>'+LATCH+'<div class="chip"></div><div class="ring"></div>';grid.appendChild(el);
+    const cell={r,c,el,bg:el.querySelector('.bg'),chip:el.querySelector('.chip'),flick:-9,ev:null,evT:-9,hist:[]};
+    // seed history with an allow so every cell has something to show on hover
+    {const opts=EV[c].slice(1);const mid=opts[(r+c)%opts.length];cell.hist.push(mk(cell,ALW[c][1],123000+(r*8+c)*700));cell.hist.push(mk(cell,mid,82000+(r*8+c)*700));cell.hist.push(mk(cell,ALW[c][0],41000+(r*8+c)*700));}
+    el.onmouseenter=()=>{st.hover=cell;el.classList.add('hover');renderRec(true)};el.onmouseleave=()=>{el.classList.remove('hover');st.hover=null;renderRec(true)};
+    cells.push(cell);}});
+grid.insertAdjacentHTML('beforeend','<div class="endline"></div>');
+function mk(cell,e,ago=0){return {time:clock(ago),agent:AG[cell.r][0],cmd:e[1],d:e[0],team:e[2],pol:e[3],c:cell.c}}
+// "not seen by a gateway" blocks
+const gwrap=$('gw-wrap');
+function placeNS(){gwrap.querySelectorAll('.ns').forEach(n=>n.remove());const a=cells[0*8+1].el,b=cells[6*8+3].el,c2=cells[0*8+5].el,d=cells[6*8+7].el;
+  for(const [p,q] of [[a,b],[c2,d]]){const n=document.createElement('div');n.className='ns mono';n.textContent='Not seen by a gateway';n.style.left=(p.offsetLeft+2)+'px';n.style.top=(p.offsetTop+3)+'px';n.style.width=(q.offsetLeft+q.offsetWidth-p.offsetLeft-4)+'px';n.style.height=(q.offsetTop+q.offsetHeight-p.offsetTop-4)+'px';gwrap.appendChild(n)}}
+const visible=c=>!st.gw||GWC.includes(c);
+const match=team=>st.team==='All'||st.team===team;
+function refresh(){gwrap.classList.toggle('gwon',st.gw);document.querySelectorAll('.colh').forEach(h=>h.classList.toggle('off',!visible(+h.dataset.c)));
+  $('statLab').textContent=st.gw?'Seen by a gateway':'Gaps in coverage';$('statNum').textContent=st.gw?'2 of 8':'0';$('statNum').classList.toggle('w',st.gw);
+  for(const cell of cells){cell.el.style.visibility=visible(cell.c)?'visible':'hidden';if(cell.ev&&!match(cell.ev[2])){cell.chip.classList.remove('show');cell.ev=null;setTimeout(()=>{if(!cell.ev)cell.chip.className='chip'},250)}}}
+// decision record (log of 3)
+let log=[];
+function rowHTML(e){return `<span class="t">${e.time}</span><span class="ag">${tile(e.agent)}${e.agent}</span><span>${e.cmd}</span><span class="dc ${e.d}">${DEC[e.d].toUpperCase()}</span><span class="pol">${e.pol}</span><span class="tm">${e.team}</span>`}
+function renderRec(instant,fresh){
+  let list,title;
+  if(st.hover&&visible(st.hover.c)){list=st.hover.hist.slice(-3).reverse();title=`Decision record · ${st.hover.agent||AG[st.hover.r][0]} · ${COLS[st.hover.c]}`}
+  else{list=log.filter(e=>match(e.team)&&visible(e.c)).slice(0,3);title='Decision record'+(st.team!=='All'?' · '+st.team:'')}
+  $('recTitle').textContent=title;
+  const rows=$('rows');const old=[...rows.children];
+  if(instant||!fresh){rows.innerHTML='';list.forEach((e,i)=>{const d=document.createElement('div');d.className='row r'+i;d.style.transform=`translateY(${i*48}px)`;d.style.opacity=[1,.6,.38][i];d.innerHTML=rowHTML(e);rows.appendChild(d)});return}
+  // animated push: new row enters on top, others slide down
+  const d=document.createElement('div');d.className='row r0 enter';d.innerHTML=rowHTML(list[0]);rows.prepend(d);
+  old.forEach((o,i)=>{o.classList.remove('r0');const k=i+1;o.style.transform=`translateY(${k*48}px)`;o.style.opacity=k<3?[1,.6,.38][k]:0;if(k>=3)setTimeout(()=>o.remove(),460)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.remove('enter');d.style.transform='translateY(0)';d.style.opacity=1}));
+}
+// seed log
+// seed ~18 past decisions so every filter and the gateway view start with a full log
+{const seeds=[];for(let r=0;r<7;r++)for(let c=0;c<8;c++)EV[c].slice(1).forEach(e=>seeds.push([r,c,e]));seeds.sort(()=>Math.random()-.5);
+ const pickT=t=>seeds.filter(x=>x[2][2]===t).slice(0,3);let chosen=[...new Set([...['Safety','Security','Finance','Compliance'].flatMap(pickT),...seeds.filter(x=>GWC.includes(x[1])).slice(0,4)])];
+ chosen.sort(()=>Math.random()-.5).forEach(([r,c,e],i)=>{const cell=cells[r*8+c];const rec=mk(cell,e,(i+1)*2300);log.push(rec)});}
+// main loop
+let T=0,last=0,acc=0,nextN=1.2,lastUI=0;
+function loop(ts){const now=ts/1000,dt=Math.min(.05,last?now-last:0);last=now;T+=dt;
+  acc+=dt*3.5;while(acc>1){acc-=1;const cell=cells[Math.floor(Math.random()*cells.length)];if(!cell.ev){cell.flick=T;const e=mk(cell,ALW[cell.c][Math.random()<.5?0:1]);cell.hist.push(e);if(cell.hist.length>6)cell.hist.shift();if(st.hover===cell)renderRec(true)}}
+  st.total+=dt*104;
+  if(T>nextN){nextN=T+1.5+Math.random()*.8;let cand=cells.filter(c=>!c.ev&&st.hover!==c&&visible(c.c));
+    let pool=[];for(const cl of cand)for(const e of EV[cl.c].slice(1))pool.push([cl,e]);
+    if(st.team!=='All')pool=pool.filter(x=>x[1][2]===st.team);
+    if(!pool.length){nextN=T+.5;requestAnimationFrame(loop);return;}
+    const [cell,e]=pool[Math.floor(Math.random()*pool.length)];
+    cell.ev=e;cell.evT=T;cell.chip.className='chip '+e[0];cell.chip.textContent=DEC[e[0]].toUpperCase();requestAnimationFrame(()=>cell.chip.classList.add('show'));
+    const rec=mk(cell,e);cell.hist.push(rec);if(cell.hist.length>6)cell.hist.shift();log.unshift(rec);log=log.slice(0,30);
+    if(!st.hover&&visible(cell.c)&&match(e[2]))renderRec(false,true)}
+  for(const cell of cells){const fa=Math.max(0,1-(T-cell.flick)/1.8);const allowA=fa*(st.team==='All'||st.team==='Engineering'?1:0);cell.bg.style.opacity=(allowA*.55).toFixed(3);cell.el.classList.toggle('lit',allowA>.3);
+    if(cell.ev&&T-cell.evT>3.2){cell.chip.classList.remove('show');if(T-cell.evT>3.6){cell.ev=null;cell.chip.className='chip'}}}
+  if(T-lastUI>.25){lastUI=T;$('statCnt').textContent=st.gw?'6 of 8 kinds of action run unchecked':Math.round(st.total).toLocaleString('en-US')+' decisions recorded this session'}
+  requestAnimationFrame(loop)}
+// scale to viewport
+function fit(){const s=Math.min(1,(innerWidth-48)/1427);const card=$('card');card.style.transform=`scale(${s})`;document.querySelector('.wrap').style.height=(card.offsetHeight*s)+'px';placeNS()}
+addEventListener('resize',fit);
+refresh();renderRec(true);fit();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

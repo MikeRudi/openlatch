@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "Montreal";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/pp-neue-montreal-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montreal";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/pp-neue-montreal-medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/GeistMono-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/GeistMono-Regular.woff2") format("woff2");
+}

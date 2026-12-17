@@ -6,6 +6,7 @@
 .text-color-inverse-medium { color: var(--home-text-inverse-medium); }
 .text-color-coverage { color: var(--home-text-coverage); }
 .text-color-subtle { color: var(--home-text-subtle); }
+.text-box-normal { text-box: normal; }
 .align-self-start { align-self: start; }
 .button-border-hover-fill { --button-border-hover: var(--button-background-hover); }
 

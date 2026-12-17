@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>OpenLatch hero</title>
+<style>body{margin:0;overflow:hidden;background:#F2F1EB}a{color:#141414;text-decoration:none}a:hover{color:#3D2B36}</style>
+</head><body data-markers="logos">
+<div id="hero" style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #F2F1EB; font-family: Montreal, system-ui, sans-serif; color: #141414">
+<div style="position: absolute; left: 24px; top: 72px; width: 1392px; height: 804px; border-radius: 28px; background: linear-gradient(180deg, #D6F8A0 0%, #D6F8A0 44%, #A6E6BE 52%, #2BB0E8 64%, #1E6FA8 80%, #3D2B36 100%)"></div>
+<canvas id="grain" width="1392" height="804" style="position: absolute; left: 24px; top: 72px; width: 1392px; height: 804px; border-radius: 28px; pointer-events: none; mix-blend-mode: overlay; opacity: .55" aria-hidden="true"></canvas>
+<canvas id="canvas" width="1440" height="900" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; pointer-events: none" aria-hidden="true"></canvas>
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogIAogIDxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIwLjk5OCAxMC45NDlIMjR2My4xMDJoLTN2My4wMjhoLTEuNDg3VjIwSDE4di0yLjkyMWgtMS40ODdWMjBIMTV2LTIuOTIxSDlWMjBINy40ODh2LTIuOTIxSDZWMjBINC40ODd2LTIuOTIxSDNWMTQuMDVIMFYxMC45NWgzVjVoMTcuOTk4djUuOTQ5ek02IDEwLjk0OWgxLjQ4OFY4LjEwMkg2djIuODQ3em0xMC41MSAwSDE4VjguMTAyaC0xLjQ5djIuODQ3eiIgZmlsbD0iI0Q5Nzc1NyIgZmlsbC1ydWxlPSJldmVub2RkIj48L3BhdGg+Cjwvc3ZnPg==" data-agent="CC" alt="Claude Code logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI2IiBoZWlnaHQ9IjEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjU2IDI2MCIgZmlsbD0iIzAwMDAwMCI+PHBhdGggZD0iTTIzOS4xODQgMTA2LjIwM2E2NC43MTYgNjQuNzE2IDAgMCAwLTUuNTc2LTUzLjEwM0MyMTkuNDUyIDI4LjQ1OSAxOTEgMTUuNzg0IDE2My4yMTMgMjEuNzRBNjUuNTg2IDY1LjU4NiAwIDAgMCA1Mi4wOTYgNDUuMjJhNjQuNzE2IDY0LjcxNiAwIDAgMC00My4yMyAzMS4zNmMtMTQuMzEgMjQuNjAyLTExLjA2MSA1NS42MzQgOC4wMzMgNzYuNzRhNjQuNjY1IDY0LjY2NSAwIDAgMCA1LjUyNSA1My4xMDJjMTQuMTc0IDI0LjY1IDQyLjY0NCAzNy4zMjQgNzAuNDQ2IDMxLjM2YTY0LjcyIDY0LjcyIDAgMCAwIDQ4Ljc1NCAyMS43NDRjMjguNDgxLjAyNSA1My43MTQtMTguMzYxIDYyLjQxNC00NS40ODFhNjQuNzY3IDY0Ljc2NyAwIDAgMCA0My4yMjktMzEuMzZjMTQuMTM3LTI0LjU1OCAxMC44NzUtNTUuNDIzLTguMDgzLTc2LjQ4M1ptLTk3LjU2IDEzNi4zMzhhNDguMzk3IDQ4LjM5NyAwIDAgMS0zMS4xMDUtMTEuMjU1bDEuNTM1LS44N2w1MS42Ny0yOS44MjVhOC41OTUgOC41OTUgMCAwIDAgNC4yNDctNy4zNjd2LTcyLjg1bDIxLjg0NSAxMi42MzZjLjIxOC4xMTEuMzcuMzIuNDA5LjU2M3Y2MC4zNjdjLS4wNTYgMjYuODE4LTIxLjc4MyA0OC41NDUtNDguNjAxIDQ4LjYwMVptLTEwNC40NjYtNDQuNjFhNDguMzQ1IDQ4LjM0NSAwIDAgMS01Ljc4MS0zMi41ODlsMS41MzQuOTIxbDUxLjcyMiAyOS44MjZhOC4zMzkgOC4zMzkgMCAwIDAgOC40NDEgMGw2My4xODEtMzYuNDI1djI1LjIyMWEuODcuODcgMCAwIDEtLjM1OC42NjVsLTUyLjMzNSAzMC4xODRjLTIzLjI1NyAxMy4zOTgtNTIuOTcgNS40MzEtNjYuNDA0LTE3LjgwM1pNMjMuNTQ5IDg1LjM4YTQ4LjQ5OSA0OC40OTkgMCAwIDEgMjUuNTgtMjEuMzMzdjYxLjM5YTguMjg4IDguMjg4IDAgMCAwIDQuMTk1IDcuMzE2bDYyLjg3NCAzNi4yNzJsLTIxLjg0NSAxMi42MzZhLjgxOS44MTkgMCAwIDEtLjc2NyAwTDQxLjM1MyAxNTEuNTNjLTIzLjIxMS0xMy40NTQtMzEuMTcxLTQzLjE0NC0xNy44MDQtNjYuNDA1di4yNTZabTE3OS40NjYgNDEuNjk1bC02My4wOC0zNi42M0wxNjEuNzMgNzcuODZhLjgxOS44MTkgMCAwIDEgLjc2OCAwbDUyLjIzMyAzMC4xODRhNDguNiA0OC42IDAgMCAxLTcuMzE2IDg3LjYzNXYtNjEuMzkxYTguNTQ0IDguNTQ0IDAgMCAwLTQuNC03LjIxM1ptMjEuNzQyLTMyLjY5bC0xLjUzNS0uOTIybC01MS42MTktMzAuMDgxYTguMzkgOC4zOSAwIDAgMC04LjQ5MiAwTDk5Ljk4IDk5LjgwOFY3NC41ODdhLjcxNi43MTYgMCAwIDEgLjMwNy0uNjY1bDUyLjIzMy0zMC4xMzNhNDguNjUyIDQ4LjY1MiAwIDAgMSA3Mi4yMzYgNTAuMzkxdi4yMDVaTTg4LjA2MSAxMzkuMDk3bC0yMS44NDUtMTIuNTg1YS44Ny44NyAwIDAgMS0uNDEtLjYxNFY2NS42ODVhNDguNjUyIDQ4LjY1MiAwIDAgMSA3OS43NTctMzcuMzQ2bC0xLjUzNS44N2wtNTEuNjcgMjkuODI1YTguNTk1IDguNTk1IDAgMCAwLTQuMjQ2IDcuMzY3bC0uMDUxIDcyLjY5N1ptMTEuODY4LTI1LjU4TDEyOC4wNjcgOTcuM2wyOC4xODggMTYuMjE4djMyLjQzNGwtMjguMDg2IDE2LjIxOGwtMjguMTg4LTE2LjIxOGwtLjA1Mi0zMi40MzRaIj48L3BhdGg+PC9zdmc+" data-agent="CX" alt="OpenAI logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEwMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjMTQxNDE0IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHZpZXdCb3g9IjAgMi41IDI0IDE5Ij48cGF0aCBkPSJNMTkuMjQ1IDUuMzY0YzEuMzIyIDEuMzYgMS44NzcgMy4yMTYgMi4xMSA1LjgxNy42MjIgMCAxLjIuMTM1IDEuNTkyLjY1NGwuNzMuOTY0Yy4yMS4yNzguMzIzLjYxLjMyMy45NTV2Mi42MmMwIC4zMzktLjE3My42NjktLjQ1My44NjhDMjAuMjM5IDE5LjYwMiAxNi4xNTcgMjEuNSAxMiAyMS41Yy00LjYgMC05LjIwNS0yLjU4My0xMS41NDctNC4yNTgtLjI4LS4yLS40NTItLjUzLS40NTMtLjg2OHYtMi42MmMwLS4zNDUuMTEzLS42NzkuMzIxLS45NTZsLjczLS45NjNjLjM5Mi0uNTE3Ljk3NC0uNjU0IDEuNTkzLS42NTRsLjAyOS0uMjk3Yy4yNS0yLjQ0Ni44MS00LjIxMyAyLjA4Mi01LjUyIDIuNDYxLTIuNTQgNS43MS0yLjg1MSA3LjE0Ni0yLjg2NGguMTk4YzEuNDM2LjAxMyA0LjY4NS4zMjMgNy4xNDYgMi44NjR6bS03LjI0NCA0LjMyOGMtLjI4NCAwLS42MTMuMDE2LS45NjIuMDUtLjEyMy40NDctLjMwNS44NS0uNTcgMS4xMDgtMS4wNSAxLjAyMy0yLjMxNiAxLjE4LTIuOTk0IDEuMTgtLjYzOCAwLTEuMzA2LS4xMy0xLjg1MS0uNDY0LS41MTYuMTY1LTEuMDEyLjQwMy0xLjA0NC45OTZhNjUuODgyIDY1Ljg4MiAwIDAwLS4wNjMgMi44ODRsLS4wMDIuNDhjLS4wMDIuNTYzLS4wMDUgMS4xMjYtLjAxMyAxLjY5LjAwMi4zMjYuMjA0LjYzLjUxLjc2NSAyLjQ4MiAxLjEwMiA0LjgzIDEuNjU3IDYuOTkgMS42NTcgMi4xNTYgMCA0LjUwNC0uNTU1IDYuOTg1LTEuNjU3YS44NTQuODU0IDAgMDAuNTEtLjc2NmMuMDMtMS42ODIuMDA2LTMuMzcyLS4wNzYtNS4wNTMtLjAzMS0uNTk2LS41MjgtLjgzLTEuMDQ2LS45OTYtLjU0Ni4zMzMtMS4yMTIuNDY0LTEuODUuNDY0LS42NzcgMC0xLjk0Mi0uMTU3LTIuOTkzLTEuMTgtLjI2Ni0uMjU4LS40NDctLjY2MS0uNTctMS4xMDgtLjMyLS4wMzItLjY0LS4wNDktLjk2LS4wNXptLTIuNTI1IDQuMDEzYy41MzkgMCAuOTc2LjQyNi45NzYuOTV2MS43NTNjMCAuNTI1LS40MzcuOTUtLjk3Ni45NWEuOTY0Ljk2NCAwIDAxLS45NzYtLjk1di0xLjc1MmMwLS41MjUuNDM3LS45NTEuOTc2LS45NTF6bTUgMGMuNTM5IDAgLjk3Ni40MjYuOTc2Ljk1djEuNzUzYzAgLjUyNS0uNDM3Ljk1LS45NzYuOTVhLjk2NC45NjQgMCAwMS0uOTc2LS45NXYtMS43NTJjMC0uNTI1LjQzNy0uOTUxLjk3Ni0uOTUxek03LjYzNSA1LjA4N2MtMS4wNS4xMDItMS45MzUuNDM4LTIuMzg1LjkwNi0uOTc1IDEuMDM3LS43NjUgMy42NjgtLjIxIDQuMjI0LjQwNS4zOTQgMS4xNy42NTcgMS45OTUuNjU3aC4wOWMuNjQ5LS4wMTMgMS43ODUtLjE3NiAyLjczLTEuMTEuNDM1LS40MS43MDUtMS40MzMuNjc1LTIuNDctLjAzLS44MzQtLjI3LTEuNTItLjYzLTEuODEzLS4zOS0uMzM2LTEuMjc1LS40ODItMi4yNjUtLjM5NHptNi40NjUuMzk0Yy0uMzYuMjkyLS42Ljk4LS42MyAxLjgxMy0uMDMgMS4wMzcuMjQgMi4wNi42NzUgMi40Ny45NjguOTU3IDIuMTM2IDEuMTA0IDIuNzc2IDEuMTFoLjA0NGMuODI1IDAgMS41OS0uMjYzIDEuOTk1LS42NTcuNTU1LS41NTYuNzY1LTMuMTg3LS4yMS00LjIyNC0uNDUtLjQ2OC0xLjMzNS0uODA0LTIuMzg1LS45MDYtLjk5LS4wODgtMS44NzUuMDU4LTIuMjY1LjM5NHpNMTIgNy42MTVjLS4yNCAwLS41MjUuMDE1LS44NC4wNDQuMDMuMTYuMDQ1LjMzNi4wNi41MjZsLS4wMDEuMTU5YTIuOTQgMi45NCAwIDAxLS4wMTQuMjVjLjIyNS0uMDIyLjQyNS0uMDI3LjYxMi0uMDI4aC4zNjZjLjE4NyAwIC4zODcuMDA2LjYxMi4wMjgtLjAxNS0uMTQ2LS4wMTUtLjI3Ny0uMDE1LS40MDkuMDE1LS4xOS4wMy0uMzY1LjA2LS41MjZhOS4yOSA5LjI5IDAgMDAtLjg0LS4wNDR6Ij48L3BhdGg+PC9zdmc+" data-agent="GH" alt="GitHub Copilot logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjY1IiB2aWV3Qm94PSIwIDAgODEgNDEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik02MS41MTM5IDExLjAwNzhDNjAuNDUyNyAxMS4wMDc4IDU5LjQ1NDkgMTEuNDE4OSA1OC43MDggMTIuMTY1N0w1NS42ODk5IDE1LjE3NTdDNTQuODc1NyAxNS45ODc3IDU0LjQ1NzQgMTcuMTE1MiA1NC41NDMxIDE4LjI3MTFDNTQuNTQ5MiAxOC4zMzQyIDU0LjU1NTMgMTguMzk3MyA1NC41NjE1IDE4LjQ2MjRDNTQuNjY5NiAxOS4zNDk3IDU1LjA1OTQgMjAuMTQ5NSA1NS42ODk5IDIwLjc3NjNDNTYuMTI0NiAyMS4yMDk4IDU2LjYwNDEgMjEuNDg0NiA1Ny4xODU3IDIxLjY3NTlDNTcuMjE2MyAyMS44NTA5IDU3LjIzMjYgMjIuMDI3OSA1Ny4yMzI2IDIyLjIwNUM1Ny4yMzI2IDIzLjAwMjggNTYuOTIyNSAyMy43NTE3IDU2LjM1OTIgMjQuMzEzNEw1Ni4xNzM1IDI0LjQ5ODZDNTUuMTY1NSAyNC4xNTQ2IDU0LjMyNDcgMjMuNjUyIDUzLjU2NTYgMjIuODk0OUM1Mi41NTc2IDIxLjg4OTUgNTEuODkwMyAyMC42MTk2IDUxLjYzOTMgMTkuMjI1Nkw1MS42MDQ2IDE5LjAzMjJMNTEuNDUxNSAxOS4xNTY0QzUxLjM0NzUgMTkuMjM5OCA1MS4yNDk1IDE5LjMyOTQgNTEuMTU3NyAxOS40MjA5TDQ4LjEzOTYgMjIuNDMwOUM0Ni41OTI4IDIzLjk3MzUgNDYuNTkyOCAyNi40ODY5IDQ4LjEzOTYgMjguMDI5NUM0OC45MTMgMjguODAwOCA0OS45MjkyIDI5LjE4NzUgNTAuOTQ3NSAyOS4xODc1QzUxLjk2NTggMjkuMTg3NSA1Mi45OCAyOC44MDA4IDUzLjc1MzQgMjguMDI5NUw1Ni43NzE1IDI1LjAxOTZDNTguMzE4MyAyMy40NzY5IDU4LjMxODMgMjAuOTY1NiA1Ni43NzE1IDE5LjQyMDlDNTYuMzU5MiAxOS4wMDk5IDU1Ljg2NzUgMTguNzAwNSA1NS4zMTA0IDE4LjUwMTFDNTUuMjc5OCAxOC4zMTk5IDU1LjI2MzQgMTguMTM4OCA1NS4yNjM0IDE3Ljk2MThDNTUuMjYzNCAxNy4wOTQ4IDU1LjYwNjMgMTYuMjcyNiA1Ni4yMzQ4IDE1LjY0NThDNTcuMjQ0OSAxNS45ODk3IDU4LjE0MDcgMTYuNTQ3NCA1OC44OTc4IDE3LjMwMjRDNTkuOTAzOCAxOC4zMDU3IDYwLjU2OTEgMTkuNTczNiA2MC44MjQxIDIwLjk3MTdMNjAuODU4OCAyMS4xNjVMNjEuMDExOSAyMS4wNDA5QzYxLjExNiAyMC45NTc1IDYxLjIxMzkgMjAuODY3OSA2MS4zMDc4IDIwLjc3NDNMNjQuMzI1OSAxNy43NjQ0QzY1Ljg3MjcgMTYuMjIxNyA2NS44NzQ3IDEzLjcwODQgNjQuMzI1OSAxMi4xNjU3QzYzLjU3NyAxMS40MTg5IDYyLjU4MTEgMTEuMDA3OCA2MS41MTggMTEuMDA3OEg2MS41MTM5WiIgZmlsbD0iYmxhY2siPjwvcGF0aD4KPHBhdGggZD0iTTU5Ljg5NjYgMEgyMC40MDYzQzkuMTU0MjYgMCAwIDkuMTI5NTQgMCAyMC4zNTEyQzAgMzEuNTcyOCA5LjE1NDI2IDQwLjcwMjQgMjAuNDA2MyA0MC43MDI0SDU5Ljg5NjZDNzEuMTQ4NiA0MC43MDI0IDgwLjMwMjkgMzEuNTcyOCA4MC4zMDI5IDIwLjM1MTJDODAuMzAyOSA5LjEyOTU0IDcxLjE0ODYgMCA1OS44OTY2IDBaTTQwLjQxODggMzEuOTA2NkMzOS43Njc4IDMyLjA0MDkgMzkuMDM1MiAzMi4wNjUzIDM4LjUzNzMgMzEuNTQ2NEMzOC4zNTM2IDMxLjk2NzYgMzcuOTI1MSAzMS43NDU4IDM3LjU5NDUgMzEuNjkwOUMzNy41NjM5IDMxLjc3NjMgMzcuNTM3NCAzMS44NTE2IDM3LjUwODggMzEuOTM3MUMzNi40MDg5IDMyLjAxMDQgMzUuNTg0NSAzMC44OTExIDM1LjA2MDEgMzAuMDQ2NUMzNC4wMTkzIDI5LjQ4NDggMzIuODM3OCAyOS4xNDI5IDMxLjc3NDYgMjguNTU0N0MzMS43MTM0IDI5LjUyMzUgMzEuOTI1NyAzMC43MjQyIDMxLjAwMTIgMzEuMzQ5QzMwLjk1NDMgMzMuMjExMSAzMy44MjU1IDMxLjU2ODggMzQuMDg4NyAzMi45NTY3QzMzLjg4NDcgMzIuOTc5MSAzMy42NTgyIDMyLjkyNDEgMzMuNDk0OSAzMy4wODA4QzMyLjc0NiAzMy44MDc0IDMxLjg4NjkgMzIuNTMxNCAzMS4wMjM3IDMzLjA1ODVDMjkuODY0NiAzMy42NDA1IDI5Ljc0ODMgMzQuMTE2NyAyOC4zMTM3IDM0LjIzNjhDMjguMjM0MiAzNC4xMTY3IDI4LjI2NjggMzQuMDM3MyAyOC4zMzQxIDMzLjk2NDFDMjguNzM4MiAzMy40OTYgMjguNzY2OCAzMi45NDQ1IDI5LjQ1NjUgMzIuNzQ1QzI4Ljc0NjQgMzIuNjMzMSAyOC4xNTI1IDMzLjAyMzkgMjcuNTU0NiAzMy4zMzMyQzI2Ljc3NzEgMzMuNjUwNyAyNi43ODMzIDMyLjYxNjggMjUuNTg3NSAzMy4zODgxQzI1LjQ1NDggMzMuMjgwMyAyNS41MTgxIDMzLjE4MjYgMjUuNTkzNiAzMy4wOTkyQzI1Ljg5NzYgMzIuNzI4OCAyNi4yOTc2IDMyLjY3MzggMjYuNzQ4NiAzMi42OTQyQzI0LjUzMDQgMzEuNDYwOSAyMy40ODU2IDM0LjIwMjIgMjIuNDYxMiAzMi44Mzg3QzIyLjE1MzEgMzIuOTIwMSAyMi4wMzY4IDMzLjE5NjggMjEuODQyOSAzMy4zOTIyQzIxLjY3NTYgMzMuMjA5MSAyMS44MDIxIDMyLjk4NzIgMjEuODEwMyAzMi43NzE1QzIxLjYxMDMgMzIuNjc3OSAyMS4zNTcyIDMyLjYzMzEgMjEuNDE2NCAzMi4zMTM2QzIxLjAyNDYgMzIuMTgxMyAyMC43NTEyIDMyLjQxMzMgMjAuNDU5NCAzMi42MzMxQzIwLjE5NjEgMzIuNDI5NiAyMC42MzY5IDMyLjEzMjUgMjAuNzE4NSAzMS45MjA4QzIwLjk1MzIgMzEuNTEzOCAyMS40ODc4IDMxLjgzNzQgMjEuNzU5MiAzMS41NDQzQzIyLjUzMDYgMzEuMTA2OCAyMy42MDYgMzEuODE3IDI0LjQ4NzYgMzEuNjk3QzI1LjE2NzEgMzEuNzgyNCAyNi4wMDc4IDMxLjA4NjQgMjUuNjY3IDMwLjM5MjRDMjQuOTQwNiAyOS40NjY1IDI1LjA2OTEgMjguMjU1NiAyNS4wNTI4IDI3LjE0ODVDMjQuOTYzIDI2LjUwMzMgMjMuNDEwMSAyNS42ODExIDIyLjk2MTIgMjQuOTg1MUMyMi40MDYxIDI0LjM1ODMgMjEuOTczNSAyMy42MzE4IDIxLjU0MDkgMjIuOTE3NUMxOS45Nzk4IDE5LjkwMzQgMjAuNDcxNiAxNi4wMzA2IDE4LjUwNDQgMTMuMjMyM0MxNy42MTQ3IDEzLjcyMjggMTYuNDU1NiAxMy40OTA4IDE1LjY4ODQgMTIuODMzNEMxNS4yNzQxIDEzLjIwOTkgMTUuMjU1NyAxMy43MDI0IDE1LjIyMzEgMTQuMjI1NUMxNC4yMjkzIDEzLjIzNDQgMTQuMzUzOCAxMS4zNjIgMTUuMTQ3NiAxMC4yNTlDMTUuNDcyMSA5LjgyMzUzIDE1Ljg1OTggOS40NjUzNSAxNi4yOTI0IDkuMTQ5OUMxNi4zOTAzIDkuMDc4NjggMTYuNDIzIDkuMDA5NDggMTYuNDIwOSA4Ljg5OTU4QzE3LjIwNjYgNS4zNzQ3NSAyMi41NjUzIDYuMDU0NDkgMjQuMjU5IDguNTUxNThDMjUuNDg3NSAxMC4wODgxIDI1Ljg1ODkgMTIuMTIxMSAyNy4yNTI2IDEzLjU0NzhDMjkuMTI3OSAxNS41OTUxIDMxLjI2NDUgMTcuMzk4MiAzMi45OTQ5IDE5LjU3NzhDMzQuNjMxNSAyMS41NzAyIDM1LjgwMDggMjMuOTA2NSAzNi44MjExIDI2LjI2MTJDMzcuMjM3NCAyNy4wNDI2IDM3LjI0MTUgMjguMDAxMiAzNy44NTc4IDI4LjY2ODdDMzguMTYxOCAyOS4wNzE3IDM5LjY0NzQgMzAuMTY4NiAzOS4zMjUgMzAuNTU3M0MzOS41MTA3IDMwLjk2MDIgNDAuODk4MyAzMS41MTU4IDQwLjQxNjcgMzEuOTA2Nkg0MC40MTg4Wk02Ni40NDQ5IDE5Ljg4MzFMNjMuNDI2OSAyMi44OTNDNjIuNjIyOCAyMy42OTQ5IDYxLjYyOTEgMjQuMjkzMiA2MC41NTE2IDI0LjYyMDhMNjAuNDk2NSAyNC42MzcxTDYwLjQ3NjEgMjQuNjlDNjAuMTI1MSAyNS42MTQgNTkuNTkyNSAyNi40MzgyIDU4Ljg5MDUgMjcuMTM2M0w1NS44NzI0IDMwLjE0NjJDNTQuNTU2MiAzMS40NTg5IDUyLjgwNTQgMzIuMTgxMyA1MC45NDAyIDMyLjE4MTNDNDkuMDc1MSAzMi4xODEzIDQ3LjMyNDIgMzEuNDU4OSA0Ni4wMDggMzAuMTQ2MkM0My4yODc5IDI3LjQzMzQgNDMuMjg3OSAyMy4wMjEyIDQ2LjAwOCAyMC4zMDg0TDQ5LjAyNjEgMTcuMjk4NUM0OS44MzQyIDE2LjQ5MjYgNTAuODAxNSAxNS45MTI2IDUxLjg5NzMgMTUuNTc2OEw1MS45NTI0IDE1LjU2MDVMNTEuOTcyOCAxNS41MDc2QzUyLjMyMzggMTQuNTgzNiA1Mi44NTg0IDEzLjc1NzQgNTMuNTYyNSAxMy4wNTMyTDU2LjU4MDUgMTAuMDQzM0M1Ny44OTY3IDguNzMwNjcgNTkuNjQ3NiA4LjAwODE5IDYxLjUxMjcgOC4wMDgxOUM2My4zNzc5IDguMDA4MTkgNjUuMTI4NyA4LjczMDY3IDY2LjQ0NDkgMTAuMDQzM0M2Ny43NjEyIDExLjM1NTkgNjguNDg1NiAxMy4xMDIxIDY4LjQ4NTYgMTQuOTYyMkM2OC40ODU2IDE2LjgyMjMgNjcuNzYxMiAxOC41NzA0IDY2LjQ0NDkgMTkuODgxMVYxOS44ODMxWiIgZmlsbD0iYmxhY2siPjwvcGF0aD4KPC9zdmc+" data-agent="LC" alt="LangChain logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ibG9iZS1pY29ucy1iZWRyb2NrLV9SXzBfIiB4MT0iODAlIiB4Mj0iMjAlIiB5MT0iMjAlIiB5Mj0iODAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjM1MEZCIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiMzRDhGRkYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5QUQ4RjgiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMTMuMDUgMTUuNTEzaDMuMDhjLjIxNCAwIC4zODkuMTc3LjM4OS4zOTR2MS44MmExLjcwNCAxLjcwNCAwIDAxMS4yOTYgMS42NjFjMCAuOTQzLS43NTUgMS43MDgtMS42ODUgMS43MDgtLjkzMSAwLTEuNjg2LS43NjUtMS42ODYtMS43MDggMC0uODA3LjU1NC0xLjQ4NCAxLjI5Ny0xLjY2MnYtMS40MjVoLTIuNjl2NC42NjNhLjM5NS4zOTUgMCAwMS0uMTg4LjMzOGwtMi42OSAxLjY0MWEuMzg1LjM4NSAwIDAxLS40MDUtLjAwMmwtNC45MjYtMy4wODZhLjM5NS4zOTUgMCAwMS0uMTg1LS4zMzZWMTYuM0wyLjE5NiAxNC44N0EuMzk1LjM5NSAwIDAxMiAxNC41NTVMMiAxNC41MjhWOS40MDZjMC0uMTQuMDczLS4yNy4xOTItLjM0bDIuNDY1LTEuNDYyVjQuNDQ4YzAtLjEyOS4wNjItLjI0OS4xNjUtLjMyMmwuMDIxLS4wMTRMOS43NyAxLjA1OGEuMzg1LjM4NSAwIDAxLjQwNyAwbDIuNjkgMS42NzVhLjM5NS4zOTUgMCAwMS4xODUuMzM2VjcuNmgzLjg1NlY1LjY4M2ExLjcwNCAxLjcwNCAwIDAxLTEuMjk2LTEuNjYyYzAtLjk0My43NTUtMS43MDggMS42ODUtMS43MDguOTMxIDAgMS42ODUuNzY1IDEuNjg1IDEuNzA4IDAgLjgwNy0uNTUzIDEuNDg0LTEuMjk2IDEuNjYydjIuMzExYS4zOTEuMzkxIDAgMDEtLjM4OS4zOTRoLTQuMjQ1djEuODA2aDYuNjI0YTEuNjkgMS42OSAwIDAxMS42NC0xLjMxM2MuOTMgMCAxLjY4NS43NjQgMS42ODUgMS43MDcgMCAuOTQzLS43NTQgMS43MDgtMS42ODUgMS43MDhhMS42OSAxLjY5IDAgMDEtMS42NC0xLjMxNEgxMy4wNXYxLjkzN2g0Ljk1M2wuOTE1IDEuMThhMS42NiAxLjY2IDAgMDEuODQtLjIyN2MuOTMxIDAgMS42ODUuNzY0IDEuNjg1IDEuNzA3IDAgLjk0My0uNzU0IDEuNzA4LTEuNjg1IDEuNzA4LS45MyAwLTEuNjg1LS43NjUtMS42ODUtMS43MDggMC0uMzQ2LjEwMi0uNjY4LjI3Ni0uOTM3bC0uNzI0LS45MzVIMTMuMDV2MS44MDZ6TTkuOTczIDEuODU2TDcuOTMgMy4xMjJWNi4wOWgtLjc3OFYzLjYwNEw1LjQzNSA0LjY2OXYyLjk0NWwyLjExIDEuMzZMOS43MTIgNy42MVY1LjMzNGguNzc4VjcuODNjMCAuMTM2LS4wNy4yNjMtLjE4NC4zMzVMNy45NjMgOS42Mzh2Mi4wODFsMS40MjIgMS4wMDktLjQ0Ni42NDYtMS40MDYtLjk5OC0xLjUzIDEuMDA1LS40MjMtLjY2IDEuNjA1LTEuMDU1di0xLjk5TDUuMDM4IDguMjlsLTIuMjYgMS4zNHYxLjY3NmwxLjk3Mi0xLjE4OS4zOTguNjc3LTIuMzcgMS40MjlWMTQuM2wyLjE2NiAxLjI1OCAyLjI3LTEuMzY4LjM5Ny42NzctMi4xNzYgMS4zMTFWMTkuM2wxLjg3NiAxLjE3NSAyLjM2NS0xLjQyNi4zOTguNjc4LTIuMDE3IDEuMjE2IDEuOTE4IDEuMjAxIDIuMjk4LTEuNDAzdi01Ljc4bC00Ljc1OCAyLjg5My0uNC0uNjc1IDUuMTU4LTMuMTM2VjMuMjg5TDkuOTcyIDEuODU2ek0xNi4xMyAxOC40N2EuOTEzLjkxMyAwIDAwLS45MDguOTJjMCAuNTA3LjQwNi45MTguOTA4LjkxOGEuOTEzLjkxMyAwIDAwLjkwNy0uOTE5LjkxMy45MTMgMCAwMC0uOTA3LS45MnptMy42My0zLjgxYS45MTMuOTEzIDAgMDAtLjkwOC45MmMwIC41MDguNDA2LjkyLjkwNy45MmEuOTEzLjkxMyAwIDAwLjkwOC0uOTIuOTEzLjkxMyAwIDAwLS45MDgtLjkyem0xLjU1NS00Ljk5YS45MTMuOTEzIDAgMDAtLjkwOC45MmMwIC41MDcuNDA3LjkxOC45MDguOTE4YS45MTMuOTEzIDAgMDAuOTA3LS45MTkuOTEzLjkxMyAwIDAwLS45MDctLjkyek0xNy4yOTYgMy4xYS45MTMuOTEzIDAgMDAtLjkwNy45MmMwIC41MDguNDA2LjkyLjkwNy45MmEuOTEzLjkxMyAwIDAwLjkwOC0uOTIuOTEzLjkxMyAwIDAwLS45MDgtLjkyeiIgZmlsbD0idXJsKCNsb2JlLWljb25zLWJlZHJvY2stX1JfMF8pIiBmaWxsLXJ1bGU9Im5vbnplcm8iPjwvcGF0aD48L3N2Zz4=" data-agent="BR" alt="Amazon Bedrock logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IiMxNDE0MTQiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgCiAgPHBhdGggZD0iTTE2IDZIOHYxMmg4VjZ6bTQgMTZINFYyaDE2djIweiI+PC9wYXRoPgo8L3N2Zz4=" data-agent="OC" alt="OpenCode logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iIzE0MTQxNCIgZmlsbC1ydWxlPSJldmVub2RkIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTE3LjAzNSAzLjk5MWMyLjc1IDAgNC45OCAyLjI0IDQuOTggNS4wMDN2MS42NjdsMS40NSAyLjg5NmExLjAxIDEuMDEgMCAwMS0uMDAyLjkwOWwtMS40NDggMi44NjR2MS42NjhjMCAyLjc2Mi0yLjIzIDUuMDAyLTQuOTggNS4wMDJINy4wNzRjLTIuNzUxIDAtNC45OC0yLjI0LTQuOTgtNS4wMDJWMTcuMzNsLTEuNDgtMi44NTVhMS4wMSAxLjAxIDAgMDEtLjAwMy0uOTI3bDEuNDgyLTIuODg3VjguOTk0YzAtMi43NjMgMi4yMy01LjAwMyA0Ljk4LTUuMDAzaDkuOTYyek04LjI2NSA5LjZhMi4yNzQgMi4yNzQgMCAwMC0yLjI3NCAyLjI3NHY0LjA0MmEyLjI3NCAyLjI3NCAwIDAwNC41NDcgMHYtNC4wNDJBMi4yNzQgMi4yNzQgMCAwMDguMjY1IDkuNnptNy4zMjYgMGEyLjI3NCAyLjI3NCAwIDAwLTIuMjc0IDIuMjc0djQuMDQyYTIuMjc0IDIuMjc0IDAgMTA0LjU0OCAwdi00LjA0MkEyLjI3NCAyLjI3NCAwIDAwMTUuNTkgOS42eiI+PC9wYXRoPjxwYXRoIGQ9Ik0xMi4wNTQgNS41NThhMi43NzkgMi43NzkgMCAxMDAtNS41NTggMi43NzkgMi43NzkgMCAwMDAgNS41NTh6Ij48L3BhdGg+PC9zdmc+" data-agent="CL" alt="Cline logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIiB2aWV3Qm94PSIwIDAgNjAwIDYwMCI+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTM4LjMgMjAxLjdWNzcuNmMwLTUuNSAzLTEwLjUgNy43LTEzLjNsMTA3LjUtNjJhMTUgMTUgMCAwIDEgMTUuMyAwbDEwNy41IDYyYzQuNyAyLjggNy42IDcuOCA3LjYgMTMuM1YxNDFhNjIuNCA2Mi40IDAgMCAwIDkyLjQgNTMuM2w1NS0zMS43YTE1IDE1IDAgMCAxIDE1LjIgMGwxMDcuNSA2MmM0LjcgMi44IDcuNyA3LjkgNy43IDEzLjNWMzYyYzAgNS41LTMgMTAuNS03LjcgMTMuM2wtMTA3LjUgNjJhMTUgMTUgMCAwIDEtMTUuMyAwTDM3Ni44IDQwNmE2Mi40IDYyLjQgMCAwIDAtOTIuOSA1My4xdjYzLjRjMCA1LjUtMyAxMC41LTcuNiAxMy4ybC0xMDcuNSA2Mi4xYTE1IDE1IDAgMCAxLTE1LjMgMEw0NiA1MzUuN2ExNSAxNSAwIDAgMS03LjctMTMuM1YzOTguM2MwLTUuNSAzLTEwLjUgNy43LTEzLjNsMTA3LjUtNjJhMTUgMTUgMCAwIDEgMTUuMyAwbDU1IDMxLjhhNjIuNCA2Mi40IDAgMCAwIDkyLjMtNTRBNjYgNjYgMCAwIDAgMjg1IDI0NmE2MiA2MiAwIDAgMC02MS4yLS42bC01NS4yIDMyYTE1IDE1IDAgMCAxLTE1LjMgMEw0NS45IDIxNC45YTE1IDE1IDAgMCAxLTcuNi0xMy4yIj48L3BhdGg+PC9zdmc+" data-agent="DV" alt="Devin logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0yMy43NDggNC40ODJjLS4yNTQtLjEyNC0uMzY0LjExMy0uNTEyLjIzNC0uMDUxLjAzOS0uMDk0LjA5LS4xMzcuMTM2LS4zNzIuMzk3LS44MDYuNjU3LTEuMzczLjYyNi0uODI5LS4wNDYtMS41MzcuMjE0LTIuMTYzLjg0OC0uMTMzLS43ODItLjU3NS0xLjI0OC0xLjI0Ny0xLjU0OC0uMzUyLS4xNTYtLjcwOC0uMzExLS45NTUtLjY1LS4xNzItLjI0MS0uMjE5LS41MS0uMzA1LS43NzQtLjA1NS0uMTYtLjExLS4zMjMtLjI5My0uMzUtLjItLjAzMS0uMjc4LjEzNi0uMzU2LjI3Ni0uMzEzLjU3Mi0uNDM0IDEuMjAyLS40MjIgMS44NC4wMjcgMS40MzYuNjMzIDIuNTggMS44MzggMy4zOTMuMTM3LjA5My4xNzIuMTg3LjEyOS4zMjMtLjA4Mi4yOC0uMTguNTUyLS4yNjYuODMzLS4wNTUuMTc5LS4xMzcuMjE3LS4zMjkuMTRhNS41MjYgNS41MjYgMCAwMS0xLjczNi0xLjE4Yy0uODU3LS44MjgtMS42MzEtMS43NDItMi41OTctMi40NThhMTEuMzY1IDExLjM2NSAwIDAwLS42ODktLjQ3MWMtLjk4NS0uOTU3LjEzLTEuNzQzLjM4OC0xLjgzNi4yNy0uMDk4LjA5My0uNDMyLS43NzktLjQyOC0uODcyLjAwNC0xLjY3LjI5NS0yLjY4Ny42ODRhMy4wNTUgMy4wNTUgMCAwMS0uNDY1LjEzNyA5LjU5NyA5LjU5NyAwIDAwLTIuODgzLS4xMDJjLTEuODg1LjIxLTMuMzkgMS4xMDItNC40OTcgMi42MjNDLjA4MiA4LjYwNi0uMjMxIDEwLjY4NC4xNTIgMTIuODVjLjQwMyAyLjI4NCAxLjU2OSA0LjE3NSAzLjM2IDUuNjUzIDEuODU4IDEuNTMzIDMuOTk3IDIuMjg0IDYuNDM4IDIuMTQgMS40ODItLjA4NSAzLjEzMy0uMjg0IDQuOTk0LTEuODYuNDcuMjM0Ljk2Mi4zMjcgMS43OC4zOTcuNjMuMDU5IDEuMjM2LS4wMyAxLjcwNS0uMTI4LjczNS0uMTU2LjY4NC0uODM3LjQxOS0uOTYxLTIuMTU1LTEuMDA0LTEuNjgyLS41OTUtMi4xMTMtLjkyNiAxLjA5Ni0xLjI5NiAyLjc0Ni0yLjY0MiAzLjM5Mi03LjAwMy4wNS0uMzQ3LjAwNy0uNTY1IDAtLjg0NS0uMDA0LS4xNy4wMzUtLjIzNy4yMy0uMjU2YTQuMTczIDQuMTczIDAgMDAxLjU0NS0uNDc1YzEuMzk2LS43NjMgMS45Ni0yLjAxNSAyLjA5My0zLjUxNy4wMi0uMjMtLjAwNC0uNDY3LS4yNDctLjU4OHpNMTEuNTgxIDE4Yy0yLjA4OS0xLjY0Mi0zLjEwMi0yLjE4My0zLjUyLTIuMTYtLjM5Mi4wMjQtLjMyMS40NzEtLjIzNS43NjMuMDkuMjg4LjIwNy40ODYuMzcxLjczOS4xMTQuMTY3LjE5Mi40MTYtLjExMy42MDMtLjY3My40MTYtMS44NDItLjE0LTEuODk3LS4xNjctMS4zNjEtLjgwMi0yLjUtMS44Ni0zLjMwMS0zLjMwNy0uNzc0LTEuMzkzLTEuMjI0LTIuODg3LTEuMjk4LTQuNDgyLS4wMi0uMzg2LjA5My0uNTIyLjQ3Ny0uNTkyYTQuNjk2IDQuNjk2IDAgMDExLjUyOS0uMDM5YzIuMTMyLjMxMiAzLjk0NiAxLjI2NSA1LjQ2OCAyLjc3NC44NjguODYgMS41MjUgMS44ODcgMi4yMDIgMi44OTEuNzIgMS4wNjYgMS40OTQgMi4wODIgMi40OCAyLjkxNC4zNDguMjkyLjYyNS41MTQuODkxLjY3Ny0uODAyLjA5LTIuMTQuMTEtMy4wNTQtLjYxNHptMS02LjQ0YS4zMDYuMzA2IDAgMDEuNDE1LS4yODcuMzAyLjMwMiAwIDAxLjIuMjg4LjMwNi4zMDYgMCAwMS0uMzEuMzA3LjMwMy4zMDMgMCAwMS0uMzA0LS4zMDh6bTMuMTEgMS41OTZjLS4yLjA4MS0uMzk5LjE1MS0uNTkuMTZhMS4yNDUgMS4yNDUgMCAwMS0uNzk4LS4yNTRjLS4yNzQtLjIzLS40Ny0uMzU4LS41NTItLjc1OGExLjczIDEuNzMgMCAwMS4wMTYtLjU4OGMuMDctLjMyNy0uMDA4LS41MzctLjIzOS0uNzI3LS4xODctLjE1Ni0uNDI2LS4xOTktLjY4OC0uMTk5YS41NTkuNTU5IDAgMDEtLjI1NC0uMDc4Yy0uMTEtLjA1NC0uMi0uMTktLjExNC0uMzU4LjAyOC0uMDU0LjE2LS4xODYuMTkyLS4yMS4zNTYtLjIwMi43NjctLjEzNiAxLjE0Ni4wMTYuMzUyLjE0NC42MTguNDA4IDEuMDAxLjc4Mi4zOTEuNDUxLjQ2Mi41NzYuNjg1LjkxNC4xNzYuMjY1LjMzNi41MzcuNDQ1Ljg0OC4wNjcuMTk1LS4wMTkuMzU0LS4yNS40NTJ6IiBmaWxsPSIjNEQ2QkZFIj48L3BhdGg+PC9zdmc+" data-agent="DS" alt="DeepSeek logo" style="display: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+CiAgPHBhdGggZmlsbD0iI0YwOTA4MiIgZD0iTTE2NS4yOSAxNjUuMjlINTE3LjM2VjQwMEg0MDBWMjgyLjY1SDE2NS4yOVoiPjwvcGF0aD4KICA8cGF0aCBmaWxsPSIjNEQ5QUJGIiBkPSJNMTY1LjI5IDI4Mi42NUgyODIuNjVWNDAwSDQwMFY1MTcuMzZIMjgyLjY1VjYzNC43MkgxNjUuMjlaIj48L3BhdGg+CiAgPHBhdGggZmlsbD0iI0YxQkU1OCIgZD0iTTUxNy4zNiA0MDBINjM0LjcyVjYzNC43Mkg1MTcuMzZaIj48L3BhdGg+Cjwvc3ZnPg==" data-agent="PI" alt="Pi.dev logo" style="display: none">
+
+<div style="position: absolute; left: 48px; right: 48px; top: 0; height: 72px; display: flex; align-items: center; justify-content: space-between">
+<a href="#" style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 15px; letter-spacing: 0.08em">
+<svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="4" fill="none" stroke="#141414" stroke-width="2"></rect><path d="M7 6v6" stroke="#141414" stroke-width="2"></path></svg>
+OPENLATCH</a>
+<nav style="display: flex; align-items: center; gap: 32px; font-size: 15px">
+<a href="#">Product</a><a href="#">Use cases</a><a href="#">Company</a>
+<a href="#" style="background: #141414; color: #FFFFFF; padding: 10px 18px; border-radius: 999px">Book a demo</a>
+</nav>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 112px; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none">
+<div style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #3A4A2A">THEIR AUTONOMY. YOUR AUTHORITY.</div>
+<h1 style="margin: 16px 0 0; font-size: 66px; line-height: 1.02; font-weight: 500; letter-spacing: -0.025em">The authority layer for<br>enterprise AI agents</h1>
+<p style="margin: 20px 0 0; max-width: 600px; font-size: 17px; line-height: 1.45; color: #2E3A22">Every agent, sanctioned or shadow, operates within its Autonomy Zone. Every action is decided on your terms before it runs.</p>
+<a href="#" style="margin-top: 26px; pointer-events: auto; background: #141414; color: #FFFFFF; padding: 14px 26px; border-radius: 999px; font-size: 15px; font-weight: 500">Book a demo</a>
+</div>
+
+<div style="position: absolute; left: 56px; bottom: 40px; display: flex; flex-direction: column; gap: 4px; color: #FFFFFF; pointer-events: none">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: rgba(255,255,255,0.7)">ACTIONS DECIDED</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 130px" id="count">0</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #D6F8A0">0 skipped</span></div>
+</div>
+
+<div style="position: absolute; right: 56px; bottom: 46px; font-family: 'Geist Mono', monospace; font-size: 11.5px; color: rgba(255,255,255,0.7); pointer-events: none; opacity: 1; transition: opacity 0.8s ease">Hover an agent to see what it's doing</div>
+</div>
+<script>
+const hero = document.getElementById("hero");
+const counter = document.getElementById("count");
+const images = Object.fromEntries(Array.from(document.images, img => [img.dataset.agent, img]));
+let mouse = null;
+hero.addEventListener("mousemove", event => { mouse = {x:event.clientX, y:event.clientY}; });
+hero.addEventListener("mouseleave", () => { mouse = null; });
+
+const g = document.getElementById("grain");
+if (g) { const gw = 1392, gh = 804, gx = g.getContext('2d'), im = gx.createImageData(gw, gh); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() < .5 ? 0 : 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = Math.random() * 60; } gx.putImageData(im, 0, 0); }
+const cv = document.getElementById("canvas");
+const W = 1440, H = 900, ZT = 470, ZL = 60, ZR = 1380, ZB = 770;
+const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
+const x = cv.getContext('2d');
+const MONO = '"Geist Mono", ui-monospace, monospace';
+const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
+const cl = (t) => Math.max(0, Math.min(1, t)), ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, lerp = (a, b, t) => a + (b - a) * t;
+const TOOLS = [['Claude Code', 'CC', 1], ['OpenAI ChatGPT / Codex', 'CX', 1], ['GitHub Copilot', 'GH', 1], ['LangChain', 'LC', 1], ['Amazon Bedrock AgentCore', 'BR', 1], ['OpenCode', 'OC', 1], ['Cline', 'CL', 0], ['Devin', 'DV', 0], ['DeepSeek Harness', 'DS', 0], ['Pi.dev', 'PI', 0]];
+const COL = { allow: '#CFF3DD', ask: '#E9E0D4', block: '#141414', opt: '#D6F8A0' };
+const CH = { allow: ['ALLOW', '#CFF3DD', '#0E5A35'], ask: ['ASK', '#E9E0D4', '#4A3B2C'], block: ['BLOCK', '#141414', '#FFFFFF'], opt: ['OPTIMIZE', '#D6F8A0', '#2C4A0A'], ok: ['APPROVED', '#CFF3DD', '#0E5A35'] };
+const EV = [
+  ['Cyber', 'OpenCode', 'POST rogue-site.io/upload', 'block', 'Block exfiltration to unknown hosts'],
+  ['Cyber', 'Cline', 'read .env secrets', 'block', 'Protect credentials and secrets'],
+  ['Cyber', 'OpenAI ChatGPT / Codex', 'connect mcp elasticsearch', 'block', 'Approved MCP servers only'],
+  ['Cyber', 'Claude Code', 'Set Mercury API key [redacted]', 'block', 'Protect credentials and secrets'],
+  ['Safety', 'GitHub Copilot', 'terraform apply prod', 'ask', 'Human approval for production changes'],
+  ['Safety', 'Devin', 'rm -rf ./prod-data', 'block', 'Protect production data'],
+  ['Safety', 'Amazon Bedrock AgentCore', 'stripe.refund $4,200', 'ask', 'Human approval for payments'],
+  ['Safety', 'Claude Code', 'edit prod/config.yaml', 'ask', 'Human approval for production changes'],
+  ['Economics', 'Claude Code', '/model fable 5.2', 'opt', 'Cheapest model that passes', '/model sonnet 5.2'],
+  ['Economics', 'LangChain', 'spawn 12 subagents', 'opt', 'Limit parallel subagents', 'spawn 3 subagents'],
+  ['Economics', 'OpenAI ChatGPT / Codex', 'retry loop ×30', 'opt', 'Stop runaway retries', 'retry loop ×3'],
+  ['Economics', 'Devin', 'run full test suite', 'opt', 'Run only affected tests', 'run affected tests'],
+  ['Compliance', 'Amazon Bedrock AgentCore', 'upload report → us-east', 'block', 'Keep customer data in the EU'],
+  ['Compliance', 'LangChain', 'read customers.csv', 'ask', 'Approval for personal data access'],
+  ['Compliance', 'Cline', 'disable audit hook', 'block', 'Audit logging always on'],
+  ['Compliance', 'GitHub Copilot', 'email 2,400 customers', 'ask', 'Review mass customer emails'],
+  ['Quality', 'Claude Code', 'merge PR #491 without review', 'ask', 'Review before merge'],
+  ['Quality', 'OpenAI ChatGPT / Codex', 'skip failing tests', 'block', 'Tests must pass'],
+  ['Quality', 'GitHub Copilot', 'merge without review', 'opt', 'Add a reviewer to unreviewed merges', 'add reviewer agent']
+];
+const ALLOWS = ['prompt: summarize PR #482', 'mcp jira.create_issue', 'npm test', 'write src/billing.ts', 'GET api.github.com', 'spawn test-runner', 'read tsconfig.json', 'resume session #771', 'load skill pdf-extract', 'run pre-commit hook', '/review'];
+const DUR = { allow: 2.6, ask: 3.6, block: 2.9, opt: 3.2 };
+let agents = [], tt = 0, last = 0, nextAct = 4.4, total = 0, lastUI = 0;
+const reset = () => {
+  const n = 32; agents = [];
+  for (let i = 0; i < n; i++) {
+    const left = i % 2 === 0, T = TOOLS[i % TOOLS.length];
+    agents.push({ x: left ? rnd(60, 180) : rnd(1262, 1380), y: rnd(112, 392), left, tool: T[0], mono: T[1], sanc: !!T[2], st: 'shadow', disc: .9 + i * (2.3 / n), ph: rnd(0, 6.3), tx: rnd(ZL + 20, ZR - 20), ty: rnd(ZT + 60, ZB), vx: rnd(-12, 12), vy: rnd(-8, 8), lt: 0, act: null, lastAct: null, trail: [], tcol: null, tEnd: -9 });
+  }
+  tt = 0; nextAct = 4.4; total = 0;
+};
+reset();
+const rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+const line = (a, b, c, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
+const fit = (s, font, max) => { x.font = font; if (x.measureText(s).width <= max) return s; let t = s; while (t.length > 3 && x.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; };
+const tile = (px, py, m, s, dark) => {
+  const im = images[m];
+  if (im && im.complete && im.naturalWidth) { x.fillStyle = '#FFFFFF'; rr(px - s / 2, py - s / 2, s, s, s * .24); x.fill(); x.strokeStyle = 'rgba(20,20,20,.14)'; x.lineWidth = 1; x.stroke(); const iw = im.naturalWidth, ih = im.naturalHeight, k = (s * .66) / Math.max(iw, ih); x.drawImage(im, px - iw * k / 2, py - ih * k / 2, iw * k, ih * k); return; }
+  x.fillStyle = dark ? '#141414' : '#FFFFFF'; rr(px - s / 2, py - s / 2, s, s, s * .24); x.fill(); x.fillStyle = dark ? '#D6F8A0' : '#141414'; x.font = '600 ' + Math.round(s * .42) + 'px ' + MONO; const w = x.measureText(m).width; x.fillText(m, px - w / 2, py + s * .16);
+};
+const pill = (px, py, text, chip, o) => {
+  o = o || {}; x.globalAlpha = o.alpha ?? 1;
+  x.font = '500 12px ' + MONO; const tw = x.measureText(text).width;
+  x.font = '600 10.5px ' + MONO; const cw = chip ? x.measureText(chip[0]).width + 12 : 0, w = tw + 16, total2 = w + (chip ? cw + 6 : 0);
+  let lx = o.leftSide ? px - 16 - total2 : px + 16; if (lx + total2 > 1400) lx = px - 16 - total2; if (lx < 36) lx = 36;
+  const ly = py - 36 + (o.dy || 0);
+  x.fillStyle = '#FFFFFF'; rr(lx, ly, w, 24, 4); x.fill();
+  x.font = '500 12px ' + MONO; x.fillStyle = '#1A1A1A'; x.fillText(text, lx + 8, ly + 16);
+  if (o.strike) { x.strokeStyle = '#1A1A1A'; x.lineWidth = 1; line(lx + 6, ly + 12, lx + w - 6, ly + 12); }
+  if (chip) { const cx = lx + w + 6; x.fillStyle = chip[1]; rr(cx, ly + 2, cw, 20, 3); x.fill(); x.font = '600 10.5px ' + MONO; x.fillStyle = chip[2]; x.fillText(chip[0], cx + 6, ly + 15.5); }
+  x.globalAlpha = 1;
+};
+const found = (px, py, a, alpha) => {
+  x.globalAlpha = alpha; x.font = '500 12px Montreal, sans-serif'; const nw = x.measureText(a.tool).width;
+  x.font = '600 9.5px ' + MONO; const tag = a.sanc ? 'SANCTIONED' : 'SHADOW', tw = x.measureText(tag).width + 10;
+  const w = 6 + 18 + 8 + nw + 8 + tw + 6; let lx = a.left ? px + 14 : px - 14 - w; const ly = py - 14;
+  x.fillStyle = '#FFFFFF'; rr(lx, ly, w, 28, 6); x.fill(); tile(lx + 14, ly + 14, a.mono, 18, true);
+  x.fillStyle = '#141414'; x.font = '500 12px Montreal, sans-serif'; x.fillText(a.tool, lx + 31, ly + 18);
+  x.fillStyle = a.sanc ? '#D6F8A0' : '#E9E0D4'; rr(lx + 31 + nw + 8, ly + 7, tw, 14, 3); x.fill();
+  x.fillStyle = a.sanc ? '#2C4A0A' : '#4A3B2C'; x.font = '600 9.5px ' + MONO; x.fillText(tag, lx + 36 + nw + 8, ly + 17.5);
+  x.globalAlpha = 1;
+};
+const assign = (a) => {
+  const mine = EV.filter((e) => e[1] === a.tool), useEv = mine.length && Math.random() > .4;
+  let c;
+  if (useEv) { const e = pick(mine); c = { k: e[3], cmd: e[2], alt: e[5], cat: e[0], pol: e[4] }; }
+  else c = { k: 'allow', cmd: pick(ALLOWS), cat: 'Normal work', pol: 'Within all policies' };
+  c.s = a.lt; c.d = DUR[c.k]; c.sx = a.x; c.sy = a.y;
+  if (c.k === 'block') { const o = [[a.x, ZT + 8, Math.abs(a.y - ZT), 'h'], [30, a.y, a.x - 24, 'v'], [1410, a.y, 1416 - a.x, 'v']].sort((p, q) => p[2] - q[2])[0]; c.wx = o[0]; c.wy = o[1]; c.wo = o[3]; }
+  if (c.k === 'opt') { const an = rnd(0, 6.28); c.fx = Math.max(ZL, Math.min(ZR, a.x + Math.cos(an) * 280)); c.fy = Math.max(ZT + 40, Math.min(ZB, a.y + Math.sin(an) * 140)); c.nx = lerp(a.x, c.fx, .45); c.ny = lerp(a.y, c.fy, .45); }
+  a.act = c; a.trail = []; a.tcol = COL[c.k];
+};
+const wander = (a, dt, boost) => {
+  const b = boost || 1; a.x += a.vx * dt * b; a.y += a.vy * dt * b;
+  if (a.x < ZL || a.x > ZR) { a.vx *= -1; a.x = Math.max(ZL, Math.min(ZR, a.x)); }
+  if (a.y < ZT + 40 || a.y > ZB) { a.vy *= -1; a.y = Math.max(ZT + 40, Math.min(ZB, a.y)); }
+};
+const update = (dt, hov) => {
+  for (const a of agents) {
+    if (a === hov) continue;
+    a.lt += dt;
+    if (a.st === 'shadow' || a.st === 'found') {
+      a.x += Math.sin(tt * .7 + a.ph) * .12; a.y += Math.cos(tt * .6 + a.ph) * .12;
+      if (a.st === 'shadow' && tt > a.disc) { a.st = 'found'; a.ft = tt; }
+      if (a.st === 'found' && tt > a.ft + .7) { a.st = 'enter'; a.sx = a.x; a.sy = a.y; a.et = tt; }
+      continue;
+    }
+    if (a.st === 'enter') { const k = ease(cl((tt - a.et) / 1.2)); a.x = lerp(a.sx, a.tx, k); a.y = lerp(a.sy, a.ty, k) - Math.sin(k * Math.PI) * 30; if (k >= 1) a.st = 'idle'; continue; }
+    const c = a.act;
+    if (!c) { wander(a, dt); continue; }
+    const p = (a.lt - c.s) / c.d;
+    if (c.k === 'allow') wander(a, dt, 4.5);
+    else if (c.k === 'ask') { if (p > .7) wander(a, dt, 4); }
+    else if (c.k === 'block') {
+      const ex = c.wo === 'h' ? c.sx : (c.wx < 700 ? c.wx + 14 : c.wx - 14), ey = c.wo === 'h' ? c.wy + 10 : c.sy;
+      if (p < .35) { const k = ease(p / .35); a.x = lerp(c.sx, ex, k); a.y = lerp(c.sy, ey, k); }
+      else if (p < .6) { a.x = ex; a.y = ey; }
+      else { const k = ease(cl((p - .6) / .4)); a.x = lerp(ex, c.sx, k); a.y = lerp(ey, c.sy, k); }
+    } else if (c.k === 'opt') { if (p > .3) { const k = ease(cl((p - .3) / .6)); a.x = lerp(c.sx, c.nx, k); a.y = lerp(c.sy, c.ny, k); } }
+    const tl = a.trail, lp = tl[tl.length - 1];
+    if (!lp || Math.hypot(lp.x - a.x, lp.y - a.y) > 2) tl.push({ x: a.x, y: a.y, t: tt });
+    if (p >= 1) { a.lastAct = c; a.act = null; a.tEnd = tt; }
+  }
+  if (tt > nextAct) {
+    const busy = agents.filter((a) => a.act).length, free = agents.filter((a) => a.st === 'idle' && !a.act && a !== hov);
+    if (busy < 4 && free.length) assign(pick(free));
+    nextAct = tt + rnd(.6, 1);
+  }
+  if (tt > 4) total += dt * 96;
+};
+const drawTrail = (a) => {
+  const tl = a.trail; if (tl.length < 2 || !a.tcol) return;
+  const life = 1.6, fadeAll = a.act ? 1 : 1 - cl((tt - a.tEnd) / .9);
+  if (fadeAll <= 0) { a.trail = []; return; }
+  while (tl.length > 2 && tt - tl[0].t > life) tl.shift();
+  x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = a.tcol;
+  for (let i = 1; i < tl.length; i++) { const age = (tt - tl[i].t) / life; x.globalAlpha = Math.max(0, 1 - age) * .9 * fadeAll; x.lineWidth = 1 + 2.2 * Math.max(0, 1 - age); line(tl[i - 1].x, tl[i - 1].y, tl[i].x, tl[i].y); }
+  x.globalAlpha = 1;
+};
+const card = (a) => {
+  const c = a.act || a.lastAct, w = 340, h = 182;
+  x.strokeStyle = '#FFFFFF'; x.lineWidth = 1.5; x.beginPath(); x.arc(a.x, a.y, 15, 0, 7); x.stroke();
+  let cx = a.x + 26, cy = a.y - 100; if (cx + w > 1400) cx = a.x - 26 - w; if (cy < 90) cy = 90; if (cy + h > 860) cy = 860 - h;
+  x.fillStyle = '#FFFFFF'; rr(cx, cy, w, h, 12); x.fill();
+  tile(cx + 31, cy + 31, a.mono, 30, true);
+  x.fillStyle = '#141414'; x.font = '600 15px Montreal, sans-serif'; x.fillText(fit(a.tool, '600 15px Montreal, sans-serif', w - 76), cx + 58, cy + 30);
+  x.fillStyle = '#6B6B62'; x.font = '500 10px ' + MONO; x.fillText(a.sanc ? 'SANCTIONED' : 'SHADOW · NOW IN ITS ZONE', cx + 58, cy + 45);
+  x.fillStyle = '#E6E4DC'; x.fillRect(cx + 16, cy + 58, w - 32, 1);
+  const act = c ? (c.k === 'opt' ? c.alt : c.cmd) : 'waiting for a task';
+  const rows = [['ACTION', act], ['CATEGORY', c ? c.cat : '—'], ['POLICY', c ? c.pol : '—']];
+  rows.forEach((r, i) => { const yy = cy + 80 + i * 22; x.font = '500 10px ' + MONO; x.fillStyle = '#6B6B62'; x.fillText(r[0], cx + 16, yy); const f = '500 11.5px ' + MONO, v = fit(r[1], f, w - 110); x.font = f; x.fillStyle = '#141414'; const tw = x.measureText(v).width; x.fillText(v, cx + w - 16 - tw, yy); });
+  let bx = cx + 16; const cur = c ? (c.k === 'ask' && (a.lt - c.s) / c.d > .7 ? 'allow' : c.k) : null;
+  ['allow', 'ask', 'block', 'opt'].forEach((k) => {
+    const ch = CH[k]; x.font = '600 10px ' + MONO; const bw = x.measureText(ch[0]).width + 14;
+    if (k === cur) { x.fillStyle = ch[1]; rr(bx, cy + h - 40, bw, 22, 4); x.fill(); x.fillStyle = ch[2]; }
+    else { x.strokeStyle = '#D9D7CE'; x.lineWidth = 1; rr(bx, cy + h - 40, bw, 22, 4); x.stroke(); x.fillStyle = '#8A897F'; }
+    x.fillText(ch[0], bx + 7, cy + h - 25); bx += bw + 6;
+  });
+};
+const draw = (hov) => {
+  const logos = document.body.dataset.markers === 'logos';
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+  x.save(); x.beginPath(); x.roundRect(24, 72, 1392, 804, 28); x.clip();
+  for (const a of agents) drawTrail(a);
+  for (const a of agents) {
+    const c = a.act; if (!c) continue; const p = (a.lt - c.s) / c.d;
+    if (c.k === 'ask' && p < .7) for (let r = 0; r < 2; r++) { const h = ((a.lt - c.s) * 1.1 + r * .5) % 1; x.globalAlpha = (1 - h) * .9; x.strokeStyle = COL.ask; x.lineWidth = 1.5; x.beginPath(); x.arc(a.x, a.y, 9 + h * 26, 0, 7); x.stroke(); }
+    if (c.k === 'block' && p > .3 && p < .66) { x.globalAlpha = 1 - Math.abs((p - .48) / .18); x.strokeStyle = COL.block; x.lineWidth = 3; x.lineCap = 'round'; if (c.wo === 'h') line(c.sx - 60, ZT, c.sx + 60, ZT); else line(c.wx < 700 ? 25 : 1415, c.sy - 60, c.wx < 700 ? 25 : 1415, c.sy + 60); }
+    if (c.k === 'opt' && p < .6) { x.globalAlpha = (p < .3 ? 1 : 1 - (p - .3) / .3) * .55; x.strokeStyle = '#FFFFFF'; x.setLineDash([4, 6]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(c.sx, c.sy); x.quadraticCurveTo((c.sx + c.fx) / 2 + (c.fy - c.sy) * .5, (c.sy + c.fy) / 2 - (c.fx - c.sx) * .5, c.fx, c.fy); x.stroke(); x.setLineDash([]); }
+    x.globalAlpha = 1;
+  }
+  for (const a of agents) {
+    if (a.st === 'found') { const h = cl((tt - a.ft) / .6); x.strokeStyle = 'rgba(20,20,20,' + (1 - h) + ')'; x.lineWidth = 1.5; x.beginPath(); x.arc(a.x, a.y, 6 + h * 22, 0, 7); x.stroke(); }
+    const inside = a.y > ZT + 20, big = a === hov;
+    if (a.st === 'shadow') { x.globalAlpha = .28; x.fillStyle = '#28281F'; x.beginPath(); x.arc(a.x, a.y, logos ? 6 : 4.5, 0, 7); x.fill(); x.globalAlpha = 1; continue; }
+    if (logos) tile(a.x, a.y, a.mono, big ? 28 : 22, !inside);
+    else { x.fillStyle = inside ? '#FFFFFF' : '#1E2A14'; x.beginPath(); x.arc(a.x, a.y, big ? 6.5 : 4.5, 0, 7); x.fill(); }
+  }
+  for (const a of agents) {
+    if (a.st === 'found' || (a.st === 'enter' && tt - a.et < .35)) { const al = a.st === 'enter' ? 1 - (tt - a.et) / .35 : cl((tt - a.ft) / .15); found(a.x, a.y, a, al); }
+    const c = a.act; if (!c || a === hov) continue; const p = (a.lt - c.s) / c.d, al = cl(p / .08) * (1 - cl((p - .88) / .12));
+    if (c.k === 'allow') pill(a.x, a.y, c.cmd, CH.allow, { alpha: al });
+    if (c.k === 'ask') pill(a.x, a.y, c.cmd, p > .7 ? CH.ok : CH.ask, { alpha: al });
+    if (c.k === 'block') pill(a.x, a.y, c.cmd, CH.block, { alpha: al });
+    if (c.k === 'opt') { if (p < .3) pill(a.x, a.y, c.cmd, null, { alpha: al }); else { pill(a.x, a.y, c.cmd, null, { alpha: al * .55, strike: true, dy: -30 }); pill(a.x, a.y, c.alt, CH.opt, { alpha: al }); } }
+  }
+  if (hov) card(hov);
+  x.restore();
+};
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+const loop = () => {
+  
+  const now = performance.now() / 1000, dt = Math.min(.05, last ? now - last : 0); last = now; tt += dt;
+  let hov = null;
+  if (mouse) { let best = 28; for (const a of agents) { if (a.st !== 'idle') continue; const d = Math.hypot(a.x - mouse.x, a.y - mouse.y); if (d < best) { best = d; hov = a; } } }
+  update(dt, hov); draw(hov);
+  if (tt - lastUI > .15) { lastUI = tt; counter.textContent = fmt(total); }
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+  
+</script>
+</body></html>

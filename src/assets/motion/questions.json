@@ -1,0 +1,26 @@
+[
+  [
+    "When should a company use OpenLatch?",
+    "When AI agent adoption is outpacing your controls, or you want to scale it without losing control. From your first power users to deployment across teams, OpenLatch makes agent activity and exposure visible and enforces your rules before actions run, so agents can do more while staying aligned with your company’s priorities."
+  ],
+  [
+    "What makes OpenLatch different?",
+    "OpenLatch checks each covered action against your rules before it runs. For example, an agent can read a file on its own, but need approval before it sends that file to an external service. Each decision leaves a record your team can review."
+  ],
+  [
+    "How does OpenLatch help at different levels of maturity?",
+    "If you’re just getting started, you can see which agents are in use and what they can access. As more teams adopt them, you can set rules for shared workflows and review how those rules apply across agents."
+  ],
+  [
+    "How is OpenLatch different from a model or MCP gateway?",
+    "A gateway sees requests that pass through it. An agent can also edit a local file or run a shell command without going through that gateway. OpenLatch runs inside the agent’s harness, where it can check those actions too."
+  ],
+  [
+    "Will OpenLatch slow down our agents or our teams?",
+    "You decide which actions need a person’s approval. Routine actions within your rules can proceed automatically. If a step needs review, the agent pauses there so your team can decide whether to continue."
+  ],
+  [
+    "How does OpenLatch fit our existing stack?",
+    "OpenLatch works with the agents and model providers you already use. You can start with one workflow, define which tools and files the agent may access, and apply the same rules to other agents as you expand."
+  ]
+]

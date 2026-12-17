@@ -30,6 +30,7 @@ interface Props extends HTMLAttributes<"section"> {
     | "home-hero"
     | "home-dark"
     | "home-cta"
+    | "home-band"
     | "home-team"
     | "home-matrix";
   /** Color theme of element and its children. */
@@ -114,6 +115,37 @@ const background = await slotContent(Astro.slots, "background");
 
 <style is:global>
   @layer components {
+    .section.home-band {
+      --button-background: var(--text);
+      --button-border: var(--button-background);
+      --button-text: var(--light-100);
+      --button-background-hover: var(--light-100);
+      --button-border-hover: var(--text);
+      --button-text-hover: var(--text);
+      background-color: var(--background-3);
+      padding-block: var(--space-5);
+      & > .container {
+        width: 100%;
+        max-width: var(--max-width-large);
+        padding-inline: var(--space-7);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      @media (width < 48rem) {
+        & > .container {
+          padding-inline: var(--space-4);
+        }
+      }
+      @media (width < 30rem) {
+        padding-block: var(--space-6);
+        & > .container {
+          flex-direction: column;
+          align-items: start;
+        }
+      }
+    }
+
     .section:is(
       .home,
       .home-panel,
