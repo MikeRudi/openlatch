@@ -1,10 +1,10 @@
 /** Page metadata for `BaseHead` and layouts. */
 export interface SeoProps {
-  /** Page title. The site name is appended. */
+  /** Page title. The site name is added as a prefix. */
   title?: string;
   /** Page and social description. Defaults to `SITE_DESCRIPTION`. */
   description?: string;
-  /** Social image. Defaults to `/og-image.jpg`. */
+  /** Social image. Defaults to `/openlatch-home.jpg`. */
   image?: string;
   /** Open Graph type. */
   type?: "website" | "article";

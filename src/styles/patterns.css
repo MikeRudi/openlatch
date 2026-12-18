@@ -14,6 +14,13 @@
   max-width: var(--_mw, none);
 }
 
+.word-reveal_word {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    --_ink: clamp(0%, (var(--_read, 0) - var(--_index)) * 100% / var(--_blend), 100%);
+    color: color-mix(in srgb, var(--home-text-subtle), var(--text) var(--_ink));
+  }
+}
+
 .heading {
   margin-top: var(--space-4);
   max-width: var(--_mw, none);

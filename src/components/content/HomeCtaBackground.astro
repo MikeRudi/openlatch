@@ -41,6 +41,10 @@ const { render = true, class: className, ...rest } = Astro.props;
         .home-cta-background_artwork {
           right: -8rem;
           top: -34.275rem;
+          @media (width >= 48rem) {
+            top: auto;
+            bottom: -57.5rem;
+          }
         }
       }
     }

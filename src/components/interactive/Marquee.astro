@@ -2,7 +2,6 @@
 import type { HTMLAttributes } from "astro/types";
 import Button from "@/components/Button.astro";
 import { slotContent } from "@/utils/slots.ts";
-import { mergeStyle } from "@/utils/style.ts";
 
 type Props = HTMLAttributes<"div"> & {
   /** Set to `false` to omit the component. */
@@ -11,18 +10,22 @@ type Props = HTMLAttributes<"div"> & {
   label?: string;
   /** Travel direction. */
   direction?: "forwards" | "backwards";
+  /** Show the play and pause button. */
+  controls?: boolean;
 };
 
 const {
   render = true,
   label = "Marquee",
   direction = "forwards",
+  controls = true,
   class: className,
   style,
   ...rest
 } = Astro.props;
 
 const items = await slotContent(Astro.slots);
+const secondRow = await slotContent(Astro.slots, "secondRow");
 
 /**
  * Elements at the top of the slot, counted so the animation can scale with
@@ -63,47 +66,46 @@ const countItems = (html: string) => {
   return count;
 };
 
-const count = countItems(items);
-
-/* The one thing the stylesheet cannot work out for itself. The pace it is
-   multiplied by is set there, beside the rest of the animation. */
-const locals = `--_count: ${count}`;
+const rows = [items, secondRow].filter(Boolean);
 ---
 
 {render && items && (
   <div
     class:list={[
       "marquee_wrap",
+      secondRow && "paired",
       direction !== "forwards" && direction,
       className,
     ]}
-    style={mergeStyle(locals, style)}
+    style={style}
     role="group"
     aria-label={label}
     {...rest}
   >
     <div class="marquee_viewport">
-      <div class="marquee_track">
-        <div class="marquee_panel">
-          <Fragment set:html={items} />
+      {rows.map((row) => (
+        <div class="marquee_track" style={`--_count: ${countItems(row)}`}>
+          <div class="marquee_panel">
+            <Fragment set:html={row} />
+          </div>
+          {/* Keep the loop copy out of the accessibility tree and tab order. */}
+          <div class="marquee_panel" aria-hidden="true" inert>
+            <Fragment set:html={row} />
+          </div>
         </div>
-        {/* The copy that carries the loop. Astro renders it, so the strip is
-            whole before any script runs, and it is held out of the accessibility
-            tree and the tab order so nothing here is met twice. */}
-        <div class="marquee_panel" aria-hidden="true" inert>
-          <Fragment set:html={items} />
-        </div>
-      </div>
+      ))}
     </div>
 
-    <Button
-      variant="play"
-      emphasis="secondary"
-      pressed={true}
-      element="button"
-      class="marquee_toggle"
-      data-marquee-toggle
-    />
+    {controls && (
+      <Button
+        variant="play"
+        emphasis="secondary"
+        pressed={true}
+        element="button"
+        class="marquee_toggle"
+        data-marquee-toggle
+      />
+    )}
   </div>
 )}
 
@@ -137,17 +139,29 @@ const locals = `--_count: ${count}`;
 <style is:global>
   @layer components {
     .marquee_wrap {
-      --_gap-size: var(--space-6);
+      --_gap-size: var(--marquee-gap, var(--space-6));
       --_item-height: 3rem;
       /* Seconds spent on each item, so a strip keeps its pace however many it
          holds — the count comes in on the element. */
-      --_speed: 4s;
-      --_count: 1;
-      --_duration: calc(var(--_count) * var(--_speed));
+      --_speed: var(--marquee-speed, 4s);
       display: flex;
       align-items: center;
       gap: var(--space-4);
       width: 100%;
+      &.paired {
+        flex-direction: column;
+        gap: var(--space-3);
+        & .marquee_viewport {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          gap: var(--_gap-size);
+          width: 100%;
+          flex: none;
+        }
+        .stacki-designer & .marquee_track {
+          animation-play-state: paused;
+        }
+      }
     }
 
     /* Clips the strip without swallowing the toggle beside it, and fades what
@@ -170,6 +184,7 @@ const locals = `--_count: ${count}`;
     /* Two panels and the gap between them, moved by exactly one panel and one
        gap, which lands the second where the first began. */
     .marquee_track {
+      --_duration: calc(var(--_count) * var(--_speed));
       display: flex;
       /* Sized by the two panels it holds, so half the track plus half the gap
          is one panel and one gap — the distance the keyframe travels, which
@@ -179,7 +194,11 @@ const locals = `--_count: ${count}`;
       gap: var(--_gap-size);
       animation: marquee var(--_duration) linear infinite;
 
-      .marquee_wrap.backwards & {
+      &:nth-child(2) {
+        --_speed: var(--marquee-second-speed, var(--marquee-speed, 4s));
+      }
+      .marquee_wrap.backwards &:first-child,
+      .marquee_wrap:not(.backwards) &:nth-child(2) {
         animation-direction: reverse;
       }
 
@@ -234,13 +253,27 @@ const locals = `--_count: ${count}`;
        track to its end. It holds still instead, and runs its full length only
        for someone who starts it themselves. */
     @media (prefers-reduced-motion: reduce) {
+      .marquee_wrap:not(:has([data-marquee-toggle])) .marquee_viewport {
+        overflow-x: auto;
+        & [inert] {
+          display: none;
+        }
+      }
       .marquee_track {
         animation-name: none;
       }
 
       .marquee_wrap[data-state="playing"] .marquee_track {
         animation-name: marquee;
+      }
+    }
+  }
+  /* Explicit Play must override the reduced-motion reset in its own layer. */
+  @layer base {
+    @media (prefers-reduced-motion: reduce) {
+      .marquee_wrap[data-state="playing"] .marquee_track {
         animation-duration: var(--_duration) !important;
+        animation-iteration-count: infinite !important;
       }
     }
   }

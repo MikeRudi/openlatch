@@ -8,8 +8,7 @@ import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Button from "@/components/Button.astro";
-import Img from "@/components/media/Img.astro";
-import TrustedLogos from "@/components/content/TrustedLogos.astro";
+import HeroAgents from "@/components/content/HeroAgents.astro";
 import RiskBento from "@/components/content/RiskBento.astro";
 import RiskCard from "@/components/content/RiskCard.astro";
 import ProductStep from "@/components/content/ProductStep.astro";
@@ -21,56 +20,48 @@ import FounderCard from "@/components/content/FounderCard.astro";
 import TeamBackers from "@/components/content/TeamBackers.astro";
 import FaqRow from "@/components/content/FaqRow.astro";
 import HomeCtaBackground from "@/components/content/HomeCtaBackground.astro";
-import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
 ---
 
 <Layout theme="light" title="Home" variant="home">
   <!-- Hero -->
-  <Section variant="home-hero" theme="brand" aria-labelledby="home-title">
-    <ContentWrapper centered>
-      <Eyebrow variant="label" class="text-color-medium">
-        AI native execution control
-      </Eyebrow>
-      <Heading tag="h1" variant="h1" id="home-title">
-        Free your agents.
-        <br />
-        Control the output.
+  <Section variant="home-hero" theme="brand" gap="0" aria-labelledby="home-title">
+    <ContentWrapper centered data-hero-copy>
+      <Heading
+        tag="h1"
+        variant="display"
+        id="home-title"
+        maxWidth={18}
+        class="text-box-normal"
+      >
+        The authority layer for enterprise AI agents
       </Heading>
-      <Paragraph variant="small" maxWidth={78} class="text-color-medium">
-        Finally, control that lives in the harness. OpenLatch turns your
-        business needs, in plain language, into deterministic guardrails,
-        enforced before each covered action runs, for agents from any AI
-        provider. Now agents can do more, even in your most sensitive workflows.
+      <Paragraph
+        variant="large"
+        maxWidth={49}
+        class="text-color-medium text-box-normal"
+      >
+        Every agent, sanctioned or shadow, operates within its Autonomy Zone.
+        Every action is decided on your terms before it runs.
       </Paragraph>
-      <ButtonWrapper>
-        <Button href="/meet-us/">Book A Demo</Button>
-        <Button href="#how-openlatch-works" variant="link">
-          How OpenLatch works
+      <ButtonWrapper marginTop="4">
+        <Button href="/meet-us/" class="padding-block-3 padding-inline-4">
+          Book a demo
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-    <Img
-      src={heroArtwork}
-      class="max-width-small"
-      transparent
-      loading="eager"
-      fetchPriority="high"
-    />
-    <TrustedLogos />
+    <HeroAgents />
   </Section>
 
   <!-- Introduction -->
   <Section variant="home">
-    <ContentWrapper>
-      <Paragraph variant="h3">
+    <ContentWrapper centered>
+      <Paragraph variant="h3" data-word-reveal>
         Agents act. They run commands, edit files, call tools, and push code,
-        often with the same access as the person who launched them.{" "}
-        <span class="text-color-subtle">
-          Between a prompt and its result, an agent can take hundreds of actions
-          a minute, and no one can say in advance exactly what they’ll be.
-          Sometimes, agents deliver results that no one saw coming. Sometimes,
-          they deliver results that no one wants.
-        </span>
+        often with the same access as the person who launched them. Between a
+        prompt and its result, an agent can take hundreds of actions a minute,
+        and no one can say in advance exactly what they’ll be. Sometimes, agents
+        deliver results that no one saw coming. Sometimes, they deliver results
+        that no one wants.
       </Paragraph>
     </ContentWrapper>
   </Section>
@@ -78,7 +69,7 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
   <!-- Risks -->
   <Section variant="home-panel" aria-labelledby="risks-title">
     <Heading tag="h2" variant="h3" id="risks-title">
-      The potential consequences are very real
+      Risks have already materialized
     </Heading>
     <RiskBento>
       <RiskCard
@@ -109,24 +100,18 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
     </RiskBento>
   </Section>
 
-  <!-- How OpenLatch works -->
+  <!-- The OpenLatch authority layer -->
   <Section
     variant="home-dark"
     theme="dark"
     id="how-openlatch-works"
+    data-product-story
     aria-labelledby="how-title"
   >
     <ContentWrapper centered>
       <Heading tag="h2" variant="h1" id="how-title">
-        How OpenLatch works
+        The OpenLatch authority layer
       </Heading>
-      <ButtonWrapper>
-        <Eyebrow variant="label-tag">Discover + Posture Management</Eyebrow>
-        <Eyebrow variant="label-tag">
-          Inspect + AI Detection and{" "}<br />Response (AIDR)
-        </Eyebrow>
-        <Eyebrow variant="label-tag">Monitor + Audit</Eyebrow>
-      </ButtonWrapper>
     </ContentWrapper>
     <ProductStep artwork="1-717-imgGroup1321314971.svg">
       <ContentWrapper>
@@ -135,6 +120,11 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
           Every agent, sanctioned or not: <span class="product-step_phrase">Their identity,</span> what they use, what
           they can reach
         </Heading>
+        <Button element="button" emphasis="secondary" data-step-more aria-controls="posture-details">
+          Read more
+        </Button>
+      </ContentWrapper>
+      <ContentWrapper data-step-details id="posture-details" tabindex="-1">
         <Paragraph variant="small" class="text-color-inverse-medium">
           Agents are already running in your company, some through your official
           subscriptions, some as shadow AI. OpenLatch tells you what they are,
@@ -161,6 +151,11 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
         <Heading tag="h3" variant="h3">
           Include every agent in an Autonomy Zone. <span class="product-step_phrase">Then let it work.</span>
         </Heading>
+        <Button element="button" emphasis="secondary" data-step-more aria-controls="runtime-details">
+          Read more
+        </Button>
+      </ContentWrapper>
+      <ContentWrapper data-step-details id="runtime-details" tabindex="-1">
         <Paragraph variant="small" class="text-color-inverse-medium">
           The operating envelope for a set of agents: Guardrails inside the
           Autonomy Zone are enforced deterministically, with hardwired rules,
@@ -189,7 +184,7 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
         </Paragraph>
         <ButtonWrapper>
           <Button href="/meet-us/">Book A Demo</Button>
-          <Button href="https://www.google.com" emphasis="secondary">
+          <Button render={false} href="https://www.google.com" emphasis="secondary">
             Use Cases
           </Button>
         </ButtonWrapper>
@@ -225,7 +220,7 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
   </Section>
 
   <!-- Integrations -->
-  <Section variant="home" aria-labelledby="agents-title">
+  <Section variant="home-agents" aria-labelledby="agents-title">
     <ContentWrapper centered>
       <Heading tag="h2" variant="h3" id="agents-title">
         Works with the agents you already run
@@ -264,7 +259,7 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
   </Section>
 
   <!-- Team -->
-  <Section variant="home-team" aria-labelledby="team-title">
+  <Section render={false} variant="home-team" aria-labelledby="team-title">
     <ContentWrapper variant="section-heading">
       <ContentWrapper>
         <Eyebrow variant="label" class="text-color-medium">
@@ -308,6 +303,7 @@ import heroArtwork from "@/assets/homepage/1-583-imgFrame2147234873.svg";
 
   <!-- FAQ -->
   <Section
+    render={false}
     variant="home"
     aria-labelledby="faq-title"
     containerClass="max-width-small"

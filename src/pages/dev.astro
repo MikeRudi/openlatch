@@ -1,5 +1,6 @@
 ---
 import MotionPreview from "@/components/content/MotionPreview.astro";
+import { SITE_NAME } from "@/consts.ts";
 ---
 
 <!doctype html>
@@ -8,8 +9,8 @@ import MotionPreview from "@/components/content/MotionPreview.astro";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>OpenLatch · Animation previews</title>
+    <link rel="icon" href="/favicon.svg?v=openlatch-mark" type="image/svg+xml" />
+    <title>{SITE_NAME} - Animation previews</title>
   </head>
   <body>
     <MotionPreview />

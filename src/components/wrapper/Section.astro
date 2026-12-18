@@ -28,6 +28,7 @@ interface Props extends HTMLAttributes<"section"> {
     | "home"
     | "home-panel"
     | "home-hero"
+    | "home-agents"
     | "home-dark"
     | "home-cta"
     | "home-band"
@@ -119,7 +120,7 @@ const background = await slotContent(Astro.slots, "background");
       --button-background: var(--text);
       --button-border: var(--button-background);
       --button-text: var(--light-100);
-      --button-background-hover: var(--light-100);
+      --button-background-hover: transparent;
       --button-border-hover: var(--text);
       --button-text-hover: var(--text);
       background-color: var(--background-3);
@@ -150,6 +151,7 @@ const background = await slotContent(Astro.slots, "background");
       .home,
       .home-panel,
       .home-hero,
+      .home-agents,
       .home-dark,
       .home-cta,
       .home-team,
@@ -172,21 +174,148 @@ const background = await slotContent(Astro.slots, "background");
       &.home-panel {
         background: var(--light-100);
       }
+      &.home-agents {
+        width: 100%;
+        max-width: none;
+        padding-inline: 0;
+        & > .container > :first-child {
+          width: calc(var(--site-width) - 2 * var(--_home-inset));
+          max-width: var(--max-width-main);
+          margin-inline: auto;
+        }
+      }
       &.home-matrix {
         background: var(--light-100);
-        --_home-inset: var(--space-8);
+        --_home-inset: calc(var(--space-8) + var(--space-1));
+        --_home-padding: calc(2 * var(--space-7));
+        --h1: clamp(2rem, 1.5rem + 2.25vw, 3.5rem);
+        --h1-line-height: 1;
+        & > .container {
+          gap: var(--space-7);
+        }
+        @media (width < 64rem) {
+          --_home-padding: calc(2 * var(--space-5));
+        }
       }
       &.home-hero {
-        background: var(--brand-500);
-        margin-top: var(--space-3);
+        --_home-inset: var(--space-4);
+        --_hero-gap: var(--space-3);
+        --display: min(var(--hero-heading), max(2rem, 18svh - 4rem));
+        --display-line-height: 1.02;
+        --display-letter-spacing: -0.025em;
+        --display-margin-bottom: clamp(
+          var(--space-2),
+          8svh - 2.5rem,
+          var(--space-4)
+        );
+        --home-text-medium: color-mix(in srgb, var(--text) 80%, var(--background));
+        --button-text: var(--light-100);
+        --button-border: var(--button-background);
+        --_hero-gradient: linear-gradient(
+          var(--background),
+          var(--hero-mint) 14%,
+          var(--hero-sky) 36%,
+          var(--hero-blue) 64%,
+          var(--hero-plum)
+        );
+        background: var(--background);
+        /* Leave room for the nav, its gap and the two outer site margins. */
+        max-height: calc(
+          100svh - var(--nav-height) - var(--_hero-gap) - 2 * var(--site-margin)
+        );
+        overflow: clip;
+        isolation: isolate;
+        padding-block: clamp(var(--space-3), 12svh - 3.5rem, var(--space-6)) 0;
+        margin-top: var(--_hero-gap);
         & > .container {
-          align-items: center;
-          gap: var(--space-8);
+          min-height: 0;
+        }
+        @media (height < 35rem) {
+          /* Give the controls enough room even in a shallow landscape window. */
+          --display: var(--h3);
+          --display-margin-bottom: var(--space-1);
+          --text-large: var(--text-main);
+          --space-3: var(--space-2);
+          --space-4: var(--space-2);
+          min-height: 24rem;
+          @media (width < 30rem) {
+            min-height: 26rem;
+          }
+        }
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: url("../../assets/agents/grain.svg");
+          opacity: var(--hero-grain);
+          mix-blend-mode: overlay;
+          pointer-events: none;
         }
       }
       &.home-dark {
         background: var(--dark-900);
         --_home-inset: calc(var(--space-8) * 2.5);
+        &[data-pinned] {
+          --_home-inset: var(--space-6);
+          --_story-bleed: calc(var(--radius-section) + var(--site-margin));
+          display: block;
+          flex-shrink: 0;
+          height: calc(100dvh + var(--_story-distance) + 2 * var(--_story-bleed));
+          padding-block: var(--_story-bleed);
+          scroll-margin-block-start: calc(-1 * var(--_story-bleed));
+          & > .container {
+            position: sticky;
+            top: 0;
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            /* Keep one site margin under the nav and center the slide in the remaining height. */
+            grid-template-rows: max-content minmax(max-content, 1fr);
+            place-items: center;
+            align-content: center;
+            height: 100dvh;
+            padding-block: calc(var(--nav-height) + 2 * var(--site-margin)) var(--space-3);
+            row-gap: var(--space-3);
+            @media (width < 64rem) {
+              grid-template-rows: max-content var(--_story-step-height, max-content);
+              row-gap: var(--space-6);
+            }
+            @media (48rem <= width < 64rem) {
+              padding-bottom: var(--space-4);
+              row-gap: clamp(
+                var(--space-4),
+                16svh - 7.5rem,
+                calc(1.5 * var(--space-8))
+              );
+            }
+            @media (height < 44rem) {
+              row-gap: var(--space-2);
+              padding-bottom: var(--space-2);
+            }
+          }
+          @media (height < 52rem) {
+            --space-6: var(--space-4);
+          }
+          @media (width < 48rem) {
+            --_home-inset: var(--space-3);
+            --_story-bleed: calc(2 * var(--space-8));
+            --h1: var(--h3);
+            & > .container {
+              grid-template-rows: 0 var(--_story-step-height, max-content);
+              row-gap: 0;
+              padding-top: calc(var(--nav-height) + 2 * var(--site-margin) + var(--space-3));
+              padding-bottom: var(--space-5);
+              & > :first-child {
+                position: absolute;
+                bottom: calc(100% + var(--space-1));
+              }
+              @media (height < 44rem) {
+                padding-top: calc(var(--nav-height) + 2 * var(--site-margin));
+                padding-bottom: var(--space-3);
+              }
+            }
+          }
+        }
       }
       &.home-cta {
         overflow: clip;
@@ -206,7 +335,7 @@ const background = await slotContent(Astro.slots, "background");
         --_home-inset: var(--space-4);
         --_home-padding: calc(var(--space-5) * 2);
         &.home-hero {
-          margin-top: var(--site-margin);
+          --_hero-gap: var(--site-margin);
         }
         &.home-dark {
           --_home-inset: var(--space-4);
@@ -216,6 +345,10 @@ const background = await slotContent(Astro.slots, "background");
         }
         &.home-cta {
           padding-bottom: calc(var(--space-8) * 4);
+          @media (width >= 48rem) {
+            padding-bottom: var(--space-5);
+            --space-6: calc(2 * var(--space-8));
+          }
         }
       }
     }

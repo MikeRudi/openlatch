@@ -13,15 +13,16 @@ const content = await slotContent(Astro.slots);
 ---
 
 {render && artwork && content && (
-  <div class:list={["product-step_wrap", className]} {...rest}>
+  <div class:list={["product-step_wrap", className]} data-product-step {...rest}>
     <img
       class="product-step_artwork"
+      data-step-art
       src={homeAsset(artwork)}
       alt=""
       width="487"
       height="532"
     />
-    <div class="product-step_content" set:html={content} />
+    <div class="product-step_content" data-step-copy set:html={content} />
   </div>
 )}
 <style is:global>
@@ -50,15 +51,43 @@ const content = await slotContent(Astro.slots);
     }
     .product-step_content {
       min-width: 0;
+      min-height: 0;
       max-width: 54ch;
       width: 100%;
       justify-self: center;
+      & :is([data-step-more], [data-step-details]) {
+        margin-top: var(--h3-margin-bottom);
+      }
+      & [data-step-more] {
+        display: none;
+      }
+    }
+    .product-step_wrap[data-collapsed] {
+      & [data-step-more] {
+        display: inline-flex;
+      }
+      & [data-step-details] {
+        display: none;
+      }
     }
     .product-step_wrap {
       @media (48rem <= width < 64rem) {
         --h3-text-wrap: balance;
         .product-step_content {
-          max-width: none;
+          --text-small-text-wrap: balance;
+          max-width: 52ch;
+          @media (height < 64rem) {
+            max-width: none;
+            --_mw: 32rem;
+            & [data-step-details] {
+              --_mw: none;
+            }
+            @media (height < 44rem) {
+              &:has([data-step-details]) {
+                --_mw: none;
+              }
+            }
+          }
         }
         .product-step_phrase {
           white-space: nowrap;
@@ -73,6 +102,9 @@ const content = await slotContent(Astro.slots);
         .product-step_artwork {
           max-width: 18rem;
           margin-inline: auto;
+          @media (width >= 48rem) {
+            max-width: 24rem;
+          }
         }
         .product-step_content {
           --content-alignment: center;
@@ -80,6 +112,56 @@ const content = await slotContent(Astro.slots);
         .product-step_points {
           padding-left: 0;
           list-style-position: inside;
+        }
+      }
+      &[data-staged] {
+        grid-area: 2 / 1;
+        align-self: stretch;
+        padding-block: 0;
+        & .product-step_artwork {
+          width: min(100%, 63svh - 1.5rem);
+          justify-self: center;
+          mix-blend-mode: plus-lighter;
+          @media (height < 44rem) {
+            width: min(100%, 60svh - 1rem);
+          }
+        }
+        &[inert] {
+          pointer-events: none;
+          & .product-step_artwork,
+          & .product-step_content {
+            opacity: 0;
+          }
+        }
+        @media (width >= 48rem) and (height < 48rem) {
+          --space-3: var(--space-2);
+          --space-4: var(--space-3);
+        }
+        @media (width < 64rem) {
+          grid-template-rows: auto 1fr;
+          gap: var(--space-4);
+          & .product-step_artwork {
+            max-width: clamp(9rem, 60svh - 18.5rem, 24rem);
+          }
+        }
+        @media (width < 48rem) {
+          --h3: var(--h4);
+          --h3-text-wrap: balance;
+          --h3-margin-bottom: var(--space-5);
+          --text-small-line-height: var(--line-height-large);
+          --mono-size: 0.6875rem;
+          --space-4: clamp(var(--space-3), 8svh - 2.75rem, var(--space-5));
+          gap: var(--space-7);
+          & .product-step_artwork {
+            width: auto;
+            max-width: min(100%, 16rem);
+            max-height: max(5rem, var(--_story-art-height, 16rem));
+          }
+          @media (height < 48rem) {
+            --h3-margin-bottom: var(--space-4);
+            --space-6: var(--space-5);
+            gap: var(--space-5);
+          }
         }
       }
     }

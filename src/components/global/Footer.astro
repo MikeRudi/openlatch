@@ -9,9 +9,14 @@ interface Props {
   render?: boolean;
   /** Show the booking link below the tagline. */
   showDemo?: boolean;
+  /**
+   * Seconds per logo loop. Set to 0 for a still mark.
+   * @min 0
+   */
+  logoDuration?: number;
 }
 
-const { render = true, showDemo = false } = Astro.props;
+const { render = true, showDemo = false, logoDuration = 1.2 } = Astro.props;
 ---
 
 {render && (
@@ -56,12 +61,12 @@ const { render = true, showDemo = false } = Astro.props;
           </ul>
         </nav>
         <div class="footer_brand">
-          <div class="footer_mark">
+          <div class="footer_mark" data-footer-mark={logoDuration}>
             <Icon src={mark} variant="full-width" aria-label="OpenLatch" />
           </div>
-          <p class="footer_tagline text-style-h3">
-            Free your agents. Control the actions.
-          </p>
+          <h2 class="footer_tagline text-style-h3">
+            Their autonomy. <span>Your authority.</span>
+          </h2>
           <Button render={showDemo} href="/meet-us/">
             Book a demo
           </Button>
@@ -89,7 +94,7 @@ const { render = true, showDemo = false } = Astro.props;
                 </a>
               </li>
               <li>
-                <a class="footer_link" href="https://www.google.com">
+                <a class="footer_link" href="https://www.linkedin.com/company/openlatch/">
                   LinkedIn
                 </a>
               </li>
@@ -360,6 +365,10 @@ const { render = true, showDemo = false } = Astro.props;
     }
 
     @media (width < 48rem) {
+      .footer_tagline > span {
+        display: block;
+      }
+
       .footer_inner {
         padding-inline: var(--site-margin);
       }

@@ -22,7 +22,14 @@
   --home-surface: #E9E4E0;
   --home-text-medium: #625852;
   --home-text-inverse-medium: color-mix(in srgb, var(--light-100) 70%, transparent);
-  --home-text-coverage: #736A66;
+  --home-text-coverage: var(--home-text-medium);
+  --hero-heading: clamp(2.125rem, 1.375rem + 3.1vw, 4.75rem);
+  --hero-field-height: clamp(20rem, min(33vw, 50svh), 34rem);
+  --hero-mint: #A6E6BE;
+  --hero-sky: #2BB0E8;
+  --hero-blue: #1E6FA8;
+  --hero-plum: #3D2B36;
+  --hero-grain: 0.08;
   --label-main: 0.9375rem;
   --team-photo-width: 10rem;
   --team-bio-width: 34.2ch;
@@ -60,8 +67,11 @@
   --calendar-accent: var(--brand-500);
   --calendar-accent-text: var(--brand-text);
   --calendar-control-radius: var(--radius-small);
-  --calendar-min-height: 23.875rem;
+  --calendar-min-height: 35.5625rem;
+  --calendar-stacked-details-height: 28.8125rem;
   --calendar-max-width: 65rem;
+  --calendar-reveal-duration: 250ms;
+  --calendar-reveal-ease: cubic-bezier(0.333333, 0, 0.666667, 0.333333);
 
   /* Letter spacing */
   --letter-spacing-tight: -0.03em;

@@ -1,29 +1,28 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { homeAsset } from "@/utils/homepage-assets";
+import Button from "@/components/Button.astro";
+import { columns, teams } from "@/scripts/coverage-data.js";
+import latch from "@/assets/homepage/1-768-imgLatch1.svg?url&no-inline";
+import claude from "@/assets/coverage/claude-code.svg?url";
+import chatgpt from "@/assets/coverage/chatgpt-work.svg?url";
+import codex from "@/assets/coverage/codex.svg?url";
+import bedrock from "@/assets/coverage/aws-bedrock.svg?url";
+import copilot from "@/assets/coverage/copilot.svg?url";
+import openclaw from "@/assets/coverage/openclaw.svg?url";
+import langchain from "@/assets/coverage/langchain.svg?url";
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
 }
 const { render = true, class: className, ...rest } = Astro.props;
-const columns = [
-  "Models & prompts",
-  "Tools & MCP",
-  "Shell & commands",
-  "Local files",
-  "Web & APIs",
-  "Subagents & tasks",
-  "Config & context",
-  "Sessions & approvals",
-];
 const agents = [
-  { name: "Claude Code", logo: "imgAgentLogoClaudeCode", status: "Sanctioned" },
-  { name: "ChatGPT Work", logo: "imgLogo", status: "Sanctioned" },
-  { name: "Codex", logo: "imgLogo1", status: "Shadow" },
-  { name: "AWS Bedrock", logo: "imgLogo2", status: "Sanctioned" },
-  { name: "Copilot", logo: "imgLogo3", status: "Sanctioned" },
-  { name: "OpenClaw", logo: "imgLogo4", status: "Shadow" },
-  { name: "LangChain", logo: "imgGroup1", status: "Shadow" },
+  { name: "Claude Code", logo: claude, status: "Sanctioned" },
+  { name: "ChatGPT Work", logo: chatgpt, status: "Sanctioned" },
+  { name: "Codex", logo: codex, status: "Shadow" },
+  { name: "AWS Bedrock", logo: bedrock, status: "Sanctioned" },
+  { name: "Copilot", logo: copilot, status: "Sanctioned" },
+  { name: "OpenClaw", logo: openclaw, status: "Shadow" },
+  { name: "LangChain", logo: langchain, status: "Shadow" },
 ];
 const decisions: Record<string, string> = {
   "0-7": "Ask",
@@ -62,31 +61,22 @@ const record = [
 ---
 
 {render && (
-  <div class:list={["coverage-matrix_wrap", className]} {...rest}>
-    <div
-      class="coverage-matrix_controls"
-      aria-label="Illustrative team filters"
-    >
-      <div class="coverage-matrix_filters">
-        {[
-          "All",
-          "Safety",
-          "Security",
-          "Finance",
-          "Compliance",
-          "Engineering",
-        ].map((name, index) => (
-          <span
-            class:list={["coverage-matrix_filter", index === 0 && "selected"]}
-          >
+  <div class:list={["coverage-matrix_wrap", className]} data-coverage {...rest}>
+    <div class="coverage-matrix_controls">
+      <div class="coverage-matrix_filters" role="group" aria-label="Filter decisions by team">
+        {teams.map((name) => (
+          <button type="button" class="coverage-matrix_filter" data-team={name} aria-pressed={name === "All"}>
             {name}
-          </span>
+          </button>
         ))}
       </div>
-      <span class="coverage-matrix_mobile-filter">
-        All teams <span aria-hidden="true">⌄</span>
-      </span>
-      <span class="coverage-matrix_compare">Compare: what a gateway sees</span>
+      <select data-team-select class="coverage-matrix_mobile-filter" aria-label="Filter decisions by team">
+        {teams.map((name) => <option value={name}>{name === "All" ? "All teams" : name}</option>)}
+      </select>
+      <button type="button" class="coverage-matrix_compare" data-compare aria-pressed="false">
+        <span>Compare: what a gateway sees</span>
+        <span>Back to OpenLatch</span>
+      </button>
     </div>
     <div
       class="coverage-matrix_viewport"
@@ -96,31 +86,25 @@ const record = [
     >
       <table class="coverage-matrix_table">
         <caption class="sr-only">
-          Illustrative coverage across agents and action types
+          Illustrative coverage across agents and action types. Use the arrow keys
+          to inspect cells and Escape to return to the team record.
         </caption>
         <thead>
           <tr>
             <th scope="col">
-              <span class="sr-only">Agent</span>
+              <span class="coverage-matrix_label">{agents.length} agents</span>
             </th>
             {columns.map((column) => (
-              <th scope="col">{column}</th>
+              <th scope="col" data-unseen={!column.gateway || undefined}>{column.name}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {agents.map((agent, row) => (
-            <tr>
+            <tr data-agent={agent.name}>
               <th scope="row">
                 <div class="coverage-matrix_agent">
-                  <span class="coverage-matrix_tile">
-                    <img
-                      src={homeAsset(`1-768-${agent.logo}.svg`)}
-                      alt=""
-                      width="16"
-                      height="16"
-                    />
-                  </span>
+                  <img class="coverage-matrix_tile" src={agent.logo} alt="" width="28" height="28" />
                   <span>{agent.name}</span>
                   <span
                     class:list={[
@@ -132,33 +116,30 @@ const record = [
                   </span>
                 </div>
               </th>
-              {columns.map((_, col) => {
+              {columns.map((column, col) => {
                 const key = `${row}-${col}`;
-                const decision = decisions[key];
+                const verdict = allowed.includes(key) ? "Allow" : decisions[key];
+                const gapLabel = row === Math.floor(agents.length / 2) && (col === 2 || col === 6);
                 return (
-                  <td>
-                    <span
-                      class:list={[
-                        "coverage-matrix_cell",
-                        decision?.toLowerCase(),
-                        allowed.includes(key) && "allowed",
-                      ]}
-                    >
-                      {decision || (
-                        <img
-                          class="coverage-matrix_latch"
-                          src={homeAsset(
-                            allowed.includes(key)
-                              ? "1-768-imgLatch1.svg"
-                              : "1-768-imgLatch.svg",
-                          )}
-                          alt="Covered"
-                          width="24"
-                          height="16"
-                        />
+                    <td data-unseen={!column.gateway || undefined}>
+                      {gapLabel && (
+                        <span class="coverage-matrix_blind coverage-matrix_label" data-blind>
+                          Not seen by a gateway
+                        </span>
                       )}
-                    </span>
-                  </td>
+                      <button
+                        type="button"
+                        class="coverage-matrix_cell"
+                        data-cell={col}
+                        aria-label={`Inspect ${agent.name}, ${column.name}`}
+                        tabindex={row === 0 && col === 0 ? 0 : -1}
+                      >
+                        <img class="coverage-matrix_latch" src={latch} alt="" width="24" height="16" />
+                        <span class="coverage-matrix_chip" data-chip data-verdict={verdict} aria-hidden="true">
+                          <img class="coverage-matrix_latch" src={latch} alt="" width="24" height="16" />
+                        </span>
+                      </button>
+                    </td>
                 );
               })}
             </tr>
@@ -169,35 +150,37 @@ const record = [
     <div class="coverage-matrix_summary">
       <div class="coverage-matrix_record">
         <div class="coverage-matrix_record-heading">
-          <p class="coverage-matrix_label">Decision record</p>
+          <p class="coverage-matrix_label" data-record-title aria-live="polite">Decision record</p>
           <p class="coverage-matrix_note">
             Same policy, same context, same decision. Every time.
           </p>
         </div>
-        <div class="coverage-matrix_entries">
-          {record.map((entry, index) => (
-            <div
-              class="coverage-matrix_entry"
-              style={`--_entry-opacity: ${1 - index * 0.3}`}
-            >
+        <div class="coverage-matrix_entries" data-record>
+          {record.map((entry) => (
+            <div class="coverage-matrix_entry" data-entry>
               {entry.map((value, col) => (
-                <span
-                  class:list={[
-                    "coverage-matrix_value",
-                    col === 3 && `verdict ${value.toLowerCase()}`,
-                  ]}
-                >
-                  {value}
+                <span class="coverage-matrix_value" data-verdict={col === 3 ? value : undefined}>
+                  {col === 1 ? (
+                    <>
+                      <img class="coverage-matrix_tile" src={agents.find((agent) => agent.name === value)?.logo} alt="" width="24" height="24" />
+                      <span>{value}</span>
+                    </>
+                  ) : value}
                 </span>
               ))}
             </div>
           ))}
+          <p class="coverage-matrix_note" data-empty hidden></p>
         </div>
       </div>
-      <div class="coverage-matrix_gaps theme-dark">
-        <p class="coverage-matrix_label">Gaps in coverage</p>
-        <p class="coverage-matrix_zero">0</p>
-        <p class="coverage-matrix_note">
+      <div class="coverage-matrix_gaps">
+        <div class="coverage-matrix_stat-heading">
+          <p class="coverage-matrix_label" data-stat-label>Gaps in coverage</p>
+          <Button element="button" variant="play" emphasis="secondary" pressed
+            label="Pause coverage animation" data-coverage-play />
+        </div>
+        <p class="coverage-matrix_zero" data-stat-number>0</p>
+        <p class="coverage-matrix_note" data-stat-note>
           6,808 decisions recorded this session
         </p>
       </div>
@@ -207,37 +190,65 @@ const record = [
 <style is:global>
   @layer components {
     .coverage-matrix_wrap {
+      --_row-radius: 0.75rem;
+      --_optimize: url("../../assets/coverage/noise.svg"),
+        linear-gradient(90deg, #347da9, #3291c2 8.8%, #2fa6dc 15.8%,
+          #3fb5df 24.6%, #59c2d5 33.3%, #73cecb 42.1%, #8ad9c2 49.1%,
+          #9fe3b9 57.9%, #b2ecb2 66.7%, #c1f3ac 75.4%, #ccf8a8 82.5%,
+          #d3fca5 91.2%, var(--brand-500));
       width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: var(--space-5);
+      gap: var(--space-7);
+      & [hidden],
+      &:not([data-coverage-ready]) [data-coverage-play] {
+        display: none;
+      }
     }
-    .coverage-matrix_controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-3);
-    }
+    .coverage-matrix_controls,
     .coverage-matrix_filters {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: var(--space-1);
+    }
+    .coverage-matrix_controls {
+      justify-content: space-between;
+      gap: var(--space-3);
     }
     .coverage-matrix_filter,
     .coverage-matrix_compare,
     .coverage-matrix_mobile-filter {
+      cursor: pointer;
+      background: var(--light-200);
+      color: var(--text);
       padding: var(--space-1) var(--space-3);
-      border: var(--border-width) solid var(--home-surface);
+      min-height: 2.1875rem;
+      border: 0;
       border-radius: var(--radius-round);
-      font-size: var(--text-small);
+      font: var(--primary-medium) var(--text-small)/1.214 var(--primary-family);
+      transition:
+        color var(--hover-duration) var(--hover-ease),
+        background-color var(--hover-duration) var(--hover-ease);
+      &:is(:hover, :focus-visible) {
+        background: var(--home-surface);
+      }
+      &[aria-pressed="true"] {
+        color: var(--light-100);
+        background: var(--dark-900);
+      }
     }
     .coverage-matrix_compare {
-      border-color: var(--home-text-medium);
-    }
-    .coverage-matrix_filter.selected {
-      color: var(--light-100);
-      background: var(--dark-900);
+      display: inline-grid;
+      place-items: center;
+      & > span {
+        grid-area: 1 / 1;
+      }
+      &[aria-pressed="false"] > :last-child,
+      &[aria-pressed="true"] > :first-child {
+        visibility: hidden;
+      }
     }
     .coverage-matrix_mobile-filter {
       display: none;
@@ -249,165 +260,313 @@ const record = [
     }
     .coverage-matrix_table {
       width: 100%;
-      min-width: 74rem;
-      border-collapse: collapse;
+      min-width: 64rem;
+      border-collapse: separate;
+      border-spacing: 0;
       table-layout: fixed;
-      font-size: var(--text-small);
+      font-size: var(--text-main);
       text-align: center;
-      th,
-      td {
-        border-bottom: var(--border-width) solid var(--home-surface);
+      th, td {
         font-weight: var(--primary-regular);
-        padding: var(--space-1) 0;
+        padding: 0;
       }
       thead th {
-        font-size: var(--mono-size);
-        line-height: 1.3;
-        padding: var(--space-3) var(--space-1);
+        font-size: var(--text-small);
+        line-height: 1.214;
+        padding: 0 var(--space-1) var(--space-1);
         vertical-align: bottom;
+        transition: opacity 300ms ease;
       }
       th:first-child {
-        width: 17rem;
+        width: 16.75rem;
         text-align: left;
+        padding-left: 0;
+      }
+      td {
+        position: relative;
+      }
+      tbody tr:nth-child(odd) > * {
+        background: var(--light-200);
+      }
+      tbody th {
+        border-radius: var(--_row-radius) 0 0 var(--_row-radius);
+      }
+      tbody td:last-child {
+        border-radius: 0 var(--_row-radius) var(--_row-radius) 0;
       }
     }
     .coverage-matrix_agent {
       display: flex;
       gap: var(--space-2);
       align-items: center;
-      padding-right: var(--space-3);
+      padding-left: var(--space-2);
+      & > :nth-child(2) {
+        width: 7.25rem;
+      }
     }
     .coverage-matrix_tile {
-      display: flex;
       flex: none;
-      align-items: center;
-      justify-content: center;
-      width: 2rem;
-      height: 2rem;
-      background: var(--dark-900);
-      border-radius: 0.375rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      object-fit: contain;
+      background: var(--home-surface);
+      border-radius: var(--radius-small);
     }
     .coverage-matrix_status {
-      font: var(--primary-medium) 0.625rem/1.2 var(--mono-family);
+      font: var(--primary-medium) 0.625rem/1.3 var(--mono-family);
+      letter-spacing: var(--mono-tracking);
       text-transform: uppercase;
       background: var(--brand-500);
-      padding: 0.25rem;
-      margin-left: auto;
+      padding: 0.1875rem 0.3125rem;
+      border-radius: 0.25rem;
       white-space: nowrap;
-    }
-    .coverage-matrix_status.shadow {
-      background: var(--light-300);
+      &.shadow {
+        background: color-mix(in srgb, var(--dark-900) 5%, transparent);
+        color: var(--home-text-medium);
+      }
     }
     .coverage-matrix_cell {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 3rem;
-      border-radius: 0.375rem;
-      font: var(--primary-medium) var(--mono-size)/1.2 var(--mono-family);
-      text-transform: uppercase;
-    }
-    .coverage-matrix_cell.allowed {
-      background: color-mix(in srgb, #65e4ac 20%, transparent);
-    }
-    .coverage-matrix_cell.ask,
-    .coverage-matrix_value.ask {
-      background: var(--home-surface);
-    }
-    .coverage-matrix_cell.block,
-    .coverage-matrix_value.block {
-      background: var(--dark-900);
-      color: var(--light-100);
-    }
-    .coverage-matrix_cell.optimize,
-    .coverage-matrix_value.optimize {
-      background: var(--brand-500);
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 3.5rem;
+      cursor: pointer;
+      background: transparent;
+      outline-offset: -0.25rem;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0.375rem var(--space-1);
+        border-radius: 0.625rem;
+        background: color-mix(in srgb, var(--dark-900) 6%, transparent);
+        opacity: 0;
+        transition: opacity 150ms ease;
+      }
+      &[data-inspecting]::before {
+        opacity: 1;
+      }
+      & > .coverage-matrix_latch {
+        filter: brightness(0);
+        opacity: 0.24;
+        transition: opacity 150ms ease;
+      }
+      &:has([data-verdict]:not([data-verdict="Allow"])) > .coverage-matrix_latch {
+        opacity: 0;
+      }
     }
     .coverage-matrix_latch {
-      width: 1.5rem;
+      width: 1.25rem;
       height: auto;
+    }
+    .coverage-matrix_wrap [data-verdict] {
+      font: var(--primary-medium) 0.6875rem/1.273 var(--mono-family);
+      letter-spacing: var(--mono-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem var(--space-1);
+      border-radius: 0.25rem;
+      white-space: nowrap;
+      color: var(--dark-900);
+      &[data-verdict="Allow"] {
+        background: var(--home-surface);
+      }
+      &[data-verdict="Ask"] {
+        background: var(--light-300);
+      }
+      &[data-verdict="Block"] {
+        background: var(--dark-900);
+        color: var(--light-100);
+      }
+      &[data-verdict="Optimize"] {
+        background: var(--_optimize);
+      }
+    }
+    .coverage-matrix_chip {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      &:not([data-verdict]),
+      &:not([data-verdict="Allow"]) img {
+        display: none;
+      }
+      &:not([data-verdict="Allow"])::before {
+        content: attr(data-verdict);
+      }
+    }
+    .coverage-matrix_wrap .coverage-matrix_chip[data-verdict="Allow"] {
+      width: 2.5rem;
+      height: 1.625rem;
+      border-radius: 0.375rem;
+      background: var(--brand-500);
+    }
+    .coverage-matrix_label {
+      font: var(--primary-medium) var(--mono-size)/1.4 var(--mono-family);
+      text-transform: uppercase;
+      letter-spacing: var(--mono-tracking);
+      color: var(--home-text-medium);
+      text-box: normal;
+    }
+    .coverage-matrix_blind {
+      display: none;
+      position: absolute;
+      inset: 0 -100%;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-size: 0.6875rem;
+      z-index: 1;
+    }
+    .coverage-matrix_wrap[data-gateway] {
+      & th[data-unseen] {
+        opacity: 0.3;
+      }
+      & td[data-unseen] button {
+        visibility: hidden;
+      }
+      & .coverage-matrix_blind {
+        display: flex;
+      }
+      & .coverage-matrix_zero {
+        font-size: min(6rem, 36cqi);
+        white-space: nowrap;
+      }
     }
     .coverage-matrix_summary {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-      gap: var(--space-3);
-    }
-    .coverage-matrix_record,
-    .coverage-matrix_gaps {
+      grid-template-columns: minmax(0, 1fr) clamp(12rem, 21%, 16.25rem);
+      gap: var(--space-7);
+      padding: var(--space-5);
+      background: var(--light-200);
       border-radius: var(--radius-main);
-      padding: var(--space-4);
-      min-width: 0;
     }
     .coverage-matrix_record {
-      background: var(--light-200);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
     }
-    .coverage-matrix_record-heading {
+    .coverage-matrix_record-heading,
+    .coverage-matrix_stat-heading {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: var(--space-2);
-      margin-bottom: var(--space-4);
-    }
-    .coverage-matrix_label {
-      font: var(--primary-medium) var(--mono-size)/1.2 var(--mono-family);
-      text-transform: uppercase;
-      letter-spacing: var(--mono-tracking);
-      color: var(--text);
-    }
-    .coverage-matrix_gaps .coverage-matrix_label {
-      color: color-mix(in srgb, var(--light-100) 65%, transparent);
+      align-items: center;
+      gap: var(--space-1);
     }
     .coverage-matrix_note {
       font-size: var(--text-small);
-      line-height: var(--text-small-line-height);
-      color: var(--home-text-coverage);
-    }
-    .coverage-matrix_gaps .coverage-matrix_note {
-      color: color-mix(in srgb, var(--light-100) 75%, transparent);
+      line-height: 1.214;
+      text-box: normal;
+      color: var(--home-text-medium);
     }
     .coverage-matrix_entries {
+      --_entry-height: 2.75rem;
       display: flex;
       flex-direction: column;
+      gap: 0.25rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-inline: contain;
+      min-height: calc(3 * var(--_entry-height) + 0.5rem);
+      & [data-empty] {
+        margin-block: auto;
+      }
     }
     .coverage-matrix_entry {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.6fr 0.65fr 1fr 0.9fr;
-      gap: var(--space-1);
+      grid-template-columns: 6.5rem 9.375rem minmax(11rem, 1.6fr) 5.375rem minmax(6rem, 1fr) 5rem;
+      min-width: 51rem;
+      flex: 0 0 var(--_entry-height);
+      gap: var(--space-3);
       align-items: center;
-      opacity: var(--_entry-opacity);
-      border-radius: var(--radius-small);
-      padding: var(--space-2) var(--space-1);
-      font: 0.75rem/1.4 var(--mono-family);
+      border-radius: var(--_row-radius);
+      padding-inline: var(--space-3);
+      font: 0.8125rem/1.23 var(--mono-family);
       color: var(--home-text-medium);
-    }
-    .coverage-matrix_entry:first-child {
-      background: var(--light-100);
+      white-space: nowrap;
+      &:first-child {
+        background: var(--light-100);
+      }
+      &:nth-child(2) {
+        opacity: 0.6;
+      }
+      &:nth-child(3) {
+        opacity: 0.38;
+      }
     }
     .coverage-matrix_value {
       min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .coverage-matrix_value.verdict {
-      text-transform: uppercase;
-      font-size: 0.625rem;
-      justify-self: start;
-      padding: 0.25rem;
-      border-radius: 0.125rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      &:nth-child(2) {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+        font: var(--label-main)/1 var(--primary-family);
+      }
+      & .coverage-matrix_tile {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.375rem;
+      }
+      &:nth-child(3) {
+        color: var(--dark-900);
+      }
+      &[data-verdict] {
+        justify-self: start;
+      }
+      &:last-child {
+        justify-self: end;
+        font: var(--text-small)/1 var(--primary-family);
+      }
     }
     .coverage-matrix_gaps {
+      container-type: inline-size;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: var(--space-3);
+      gap: var(--space-1);
+    }
+    .coverage-matrix_stat-heading .button_wrap {
+      width: 1.75rem;
+      height: 1.75rem;
+      margin-block: -0.34375rem;
+      padding: 0.375rem;
+      color: var(--home-text-medium);
+      border-color: transparent;
+      &:is(:hover, :focus-visible) {
+        color: var(--light-100);
+      }
     }
     .coverage-matrix_zero {
-      color: var(--brand-500);
-      font-size: 7rem;
+      color: var(--dark-900);
+      font-size: 7.5rem;
       font-weight: var(--primary-regular);
       line-height: 1;
+      letter-spacing: -0.03em;
+      text-box: normal;
     }
     .coverage-matrix_wrap {
+      @media (48rem <= width < 64rem) {
+        .coverage-matrix_table thead th {
+          font-size: var(--mono-size);
+        }
+      }
+      @media (width < 64rem) {
+        .coverage-matrix_viewport,
+        .coverage-matrix_entries {
+          padding-bottom: var(--space-2);
+        }
+        .coverage-matrix_summary {
+          gap: var(--space-4);
+          padding: var(--space-4);
+        }
+        .coverage-matrix_record-heading > .coverage-matrix_note {
+          display: none;
+        }
+      }
       @media (width < 48rem) {
+        gap: var(--space-5);
         .coverage-matrix_controls {
           flex-direction: column;
           align-items: start;
@@ -416,45 +575,37 @@ const record = [
           display: none;
         }
         .coverage-matrix_mobile-filter {
-          display: flex;
-          justify-content: space-between;
+          display: block;
+          appearance: auto;
           border-radius: var(--radius-small);
           width: 100%;
         }
         .coverage-matrix_table {
+          min-width: 74rem;
           th:first-child {
-            width: 10rem;
+            width: 11rem;
           }
         }
         .coverage-matrix_agent {
           display: grid;
-          grid-template-columns: 2rem 1fr;
-          gap: var(--space-1);
+          grid-template-columns: 1.75rem 1fr;
+          gap: 0 var(--space-1);
+          padding: var(--space-1);
+          & > :nth-child(2) {
+            width: auto;
+          }
+          .coverage-matrix_tile {
+            grid-row: span 2;
+          }
         }
         .coverage-matrix_status {
-          grid-column: 2;
-          margin-left: 0;
           justify-self: start;
         }
         .coverage-matrix_summary {
           grid-template-columns: minmax(0, 1fr);
         }
-        .coverage-matrix_record-heading {
-          flex-direction: column;
-        }
-        .coverage-matrix_record-heading > .coverage-matrix_note {
-          display: none;
-        }
-        .coverage-matrix_entries {
-          overflow-x: auto;
-          overscroll-behavior-inline: contain;
-          padding-bottom: var(--space-1);
-        }
-        .coverage-matrix_entry {
-          min-width: 45rem;
-        }
         .coverage-matrix_gaps {
-          min-height: 17rem;
+          min-height: 11rem;
         }
       }
     }

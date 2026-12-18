@@ -1,88 +1,136 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import Marquee from "@/components/interactive/Marquee.astro";
 import { homeAsset } from "@/utils/homepage-assets";
+import { mergeStyle } from "@/utils/style";
+
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /**
+   * Seconds per tile moving right. Larger values slow the top row.
+   * @min 0.25
+   * @max 12
+   */
+  topSeconds?: number;
+  /**
+   * Seconds per tile moving left. Larger values slow the bottom row.
+   * @min 0.25
+   * @max 12
+   */
+  bottomSeconds?: number;
 }
-const { render = true, class: className, ...rest } = Astro.props;
-const logos = [
+
+const { render = true, topSeconds = 3, bottomSeconds = 3, class: className, style, ...rest } = Astro.props;
+const speeds = {
+  "--marquee-speed": `${Math.max(0.25, topSeconds)}s`,
+  "--marquee-second-speed": `${Math.max(0.25, bottomSeconds)}s`,
+};
+
+const additions = import.meta.glob<string>("../../assets/integrations/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const logo = (file: string) =>
+  additions[`../../assets/integrations/${file}.svg`] ?? homeAsset(`1-924-${file}.svg`);
+
+const topRow = [
   ["Claude Code", "imgAgentLogoClaudeCode"],
-  ["OpenAI", "imgLogo"],
+  ["Codex CLI (OpenAI)", "imgLogo"],
   ["Cursor", "imgMark"],
-  ["GitHub Copilot", "imgLogo1"],
-  ["Cline", "imgGroup2"],
-  ["LangChain", "imgLogo2"],
-  ["OpenAI Codex", "imgMark1"],
-  ["Terminal", "imgLogo3"],
-  ["Mistral", "imgMark2"],
+  ["Microsoft Copilot", "imgLogo1"],
+  ["OpenCode", "imgGroup2"],
+  ["Devin", "imgLogo2"],
+  ["GitHub Copilot", "imgMark1"],
+  ["Gemini CLI", "imgLogo3"],
+  ["WorkBuddy", "workbuddy"],
+  ["Pi", "pi"],
+  ["Perplexity", "perplexity"],
+  ["Roo Code", "roocode"],
+  ["CrewAI", "crewai"],
+  ["Mistral Vibe", "mistral"],
+  ["Hugging Face", "huggingface"],
+  ["OpenRouter", "openrouter"],
+  ["Windsurf", "windsurf"],
+  ["Kilo Code", "kilocode"],
+  ["Ollama", "ollama"],
+  ["Goose", "goose"],
+];
+
+const bottomRow = [
+  ["Azure AI", "imgMark2"],
   ["Gemini", "imgGroup3"],
-  ["AI agent", "imgLogo4"],
-  ["AI provider", "imgLogo5"],
-  ["AI framework", "imgGroup15"],
+  ["Cline", "imgLogo4"],
+  ["OpenClaw", "imgLogo5"],
+  ["LangChain", "imgGroup15"],
   ["AI tools", "imgLogo6"],
-  ["Agent runtime", "imgLogo7"],
-  ["OpenClaw", "imgLogo8"],
+  ["Amazon Bedrock", "imgLogo7"],
+  ["Kiro", "imgLogo8"],
+  ["DeepSeek Harness", "deepseek"],
+  ["Google Antigravity", "google"],
+  ["Hermes Agent", "hermesagent"],
+  ["Claude", "claude"],
+  ["Replit", "replit"],
+  ["LangGraph", "langgraph"],
+  ["OpenHands", "openhands"],
+  ["Qwen", "qwen"],
+  ["n8n", "n8n"],
+  ["Grok", "grok"],
+  ["LlamaIndex", "llamaindex"],
+  ["Codex", "codex"],
 ];
 ---
 
 {render && (
-  <div class:list={["agent-logos_wrap", className]} {...rest}>
-    <div class="agent-logos_list">
-      {logos.map(([name, file]) => (
+  <div class:list={["agent-logos_wrap", className]} style={mergeStyle(speeds, style)} {...rest}>
+    <Marquee label="Agents and providers" direction="backwards" controls={false}>
+      {topRow.map(([name, file]) => (
         <div class="agent-logos_tile">
-          <img
-            class="agent-logos_logo"
-            src={homeAsset(`1-924-${file}.svg`)}
-            alt={name}
-            width="40"
-            height="40"
-          />
+          <img class="agent-logos_logo" src={logo(file)} alt={name} width="40" height="40" loading="lazy" />
         </div>
       ))}
-    </div>
+      <Fragment slot="secondRow">
+        {bottomRow.map(([name, file]) => (
+          <div class="agent-logos_tile">
+            <img class="agent-logos_logo" src={logo(file)} alt={name} width="40" height="40" loading="lazy" />
+          </div>
+        ))}
+      </Fragment>
+    </Marquee>
   </div>
 )}
+
 <style is:global>
   @layer components {
     .agent-logos_wrap {
+      --marquee-gap: var(--space-3);
+      --_row-width: 54rem;
       width: 100%;
-      overflow-x: auto;
+      min-width: 0;
       padding-block: var(--space-1);
-    }
-    .agent-logos_list {
-      display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: var(--space-3);
-      max-width: 54rem;
-      margin-inline: auto;
+      @media (width < 48rem) {
+        --marquee-gap: var(--space-2);
+        --_row-width: 43rem;
+      }
     }
     .agent-logos_tile {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      /* Match the original eight-column grid independently of the track length. */
+      width: calc((var(--_row-width) - 7 * var(--marquee-gap)) / 8);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
       background: var(--dark-900);
       border-radius: var(--radius-small);
-      aspect-ratio: 1;
-      min-width: 0;
     }
     .agent-logos_logo {
       width: 2.5rem;
       height: 2.5rem;
       object-fit: contain;
       filter: brightness(0) invert(1);
-    }
-    .agent-logos_wrap {
       @media (width < 48rem) {
-        padding-bottom: var(--space-3);
-        .agent-logos_list {
-          width: 43rem;
-          gap: var(--space-2);
-        }
-        .agent-logos_logo {
-          width: 1.75rem;
-          height: 1.75rem;
-        }
+        width: 1.75rem;
+        height: 1.75rem;
       }
     }
   }

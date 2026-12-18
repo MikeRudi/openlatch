@@ -29,7 +29,7 @@ const [
   backgroundMobile,
 ] = await Promise.all(
   [desktop1440, desktop1920, tablet, mobile].map((src) =>
-    getImage({ src, format: "webp", quality: 90 }),
+    getImage({ src, format: "webp", quality: 87 }),
   ),
 );
 const space = {
@@ -178,19 +178,29 @@ const space = {
       width: var(--site-width);
       max-width: calc(var(--max-width-large) - var(--site-margin) * 2);
       padding-inline: var(--meet-us-inset);
-      min-height: var(--meet-us-height);
+      min-height: max(100vh, var(--meet-us-height));
       margin: var(--site-margin) auto;
       border-radius: var(--meet-us-radius);
       overflow: clip;
       display: flex;
       align-items: start;
-      background-color: var(--dark-700);
+      background-color: var(--hero-sky);
     }
     .meet-us_background {
       position: absolute;
       inset: 0;
       z-index: -1;
       pointer-events: none;
+      background: url("../../assets/meet-us/desktop-1440-preview.webp?inline") center / 100% 100% no-repeat;
+      @media (width >= 100rem) {
+        background-image: url("../../assets/meet-us/desktop-1920-preview.webp?inline");
+      }
+      @media (width < 64rem) {
+        background-image: url("../../assets/meet-us/tablet-960-preview.webp?inline");
+      }
+      @media (width < 48rem) {
+        background-image: url("../../assets/meet-us/mobile-375-preview.webp?inline");
+      }
     }
     .meet-us_artwork {
       width: 100%;

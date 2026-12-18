@@ -1,0 +1,812 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { heroMotion, type Ease } from "@/scripts/hero/config";
+import { agents } from "@/scripts/hero/agents";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Play inside the Stacki canvas as well as in browser preview. */
+  animateInDesigner?: boolean;
+  /**
+   * Number of agents on desktop.
+   * @min 1
+   * @max 64
+   * @int
+   */
+  agentCount?: number;
+  /**
+   * Maximum number of agents on phones.
+   * @min 1
+   * @max 24
+   * @int
+   */
+  mobileCount?: number;
+  /**
+   * Playback speed. 1 is normal. Set to 0 for a still frame.
+   * @min 0
+   * @max 4
+   */
+  speed?: number;
+  /**
+   * Idle travel speed in CSS pixels per second.
+   * @min 0
+   * @max 80
+   */
+  driftSpeed?: number;
+  /**
+   * Seconds for the starting dots to fade in together.
+   * @min 0
+   * @max 5
+   */
+  dotFadeIn?: number;
+  /** Easing for the opening dots. */
+  dotEaseIn?: Ease;
+  /**
+   * Seconds before the first agent is identified.
+   * @min 0
+   * @max 15
+   */
+  startDelay?: number;
+  /**
+   * Seconds between the first and last agent reveal.
+   * @min 0
+   * @max 15
+   */
+  scanDuration?: number;
+  /**
+   * Seconds for each dot to pop up and reveal its logo.
+   * @min 0
+   * @max 8
+   */
+  revealDuration?: number;
+  /**
+   * Upward lift at the start of the pop in CSS pixels.
+   * @min 0
+   * @max 24
+   */
+  popLift?: number;
+  /**
+   * Largest scale during the pop. 1 is the resting size.
+   * @min 1
+   * @max 1.6
+   */
+  popScale?: number;
+  /**
+   * Seconds for the longest drop. Shorter paths settle sooner.
+   * @min 0.1
+   * @max 10
+   */
+  entryDuration?: number;
+  /** Easing for agent entry. */
+  entryEase?: Ease;
+  /**
+   * Height of each entry arc in CSS pixels.
+   * @min 0
+   * @max 120
+   */
+  entryArc?: number;
+  /**
+   * Seconds from the start to the first eligible decision.
+   * @min 0
+   * @max 30
+   */
+  firstDecision?: number;
+  /**
+   * Shortest wait between decisions in seconds.
+   * @min 0.1
+   * @max 10
+   */
+  intervalMin?: number;
+  /**
+   * Longest wait between decisions in seconds.
+   * @min 0.1
+   * @max 15
+   */
+  intervalMax?: number;
+  /**
+   * Maximum simultaneous decisions on desktop.
+   * @min 1
+   * @max 8
+   * @int
+   */
+  maxDecisions?: number;
+  /**
+   * Decision tag fade-in time in seconds.
+   * @min 0
+   * @max 5
+   */
+  tagFadeIn?: number;
+  /** Easing as each decision tag appears. */
+  tagEaseIn?: Ease;
+  /**
+   * Decision tag fade-out time in seconds.
+   * @min 0
+   * @max 5
+   */
+  tagFadeOut?: number;
+  /** Easing as each decision tag disappears. */
+  tagEaseOut?: Ease;
+  /**
+   * Allow duration in seconds.
+   * @min 0.1
+   * @max 20
+   */
+  allowDuration?: number;
+  /**
+   * Ask and approval duration in seconds.
+   * @min 0.1
+   * @max 20
+   */
+  askDuration?: number;
+  /**
+   * Block and return duration in seconds.
+   * @min 0.1
+   * @max 20
+   */
+  blockDuration?: number;
+  /**
+   * Optimize duration in seconds.
+   * @min 0.1
+   * @max 20
+   */
+  optimizeDuration?: number;
+  /** Easing for contact and rebound. */
+  blockEase?: Ease;
+  /** Easing for a shorter route. */
+  optimizeEase?: Ease;
+  /** Easing for agent names during the opening animation. */
+  labelEase?: Ease;
+  /**
+   * Seconds of travel visible behind an agent.
+   * @min 0
+   * @max 5
+   */
+  trailLifetime?: number;
+  /**
+   * Seconds before counting starts.
+   * @min 0
+   * @max 30
+   */
+  counterDelay?: number;
+  /**
+   * Illustrative decisions counted per second.
+   * @min 0
+   * @max 1000
+   */
+  actionsPerSecond?: number;
+  /**
+   * Speed of the waiting card's shimmer, dots and decision sequence.
+   * @min 0.1
+   * @max 4
+   */
+  waitingSpeed?: number;
+}
+
+const {
+  render = true,
+  animateInDesigner = false,
+  agentCount = heroMotion.agentCount,
+  mobileCount = heroMotion.mobileCount,
+  speed = heroMotion.speed,
+  driftSpeed = heroMotion.driftSpeed,
+  dotFadeIn = heroMotion.dotFadeIn,
+  dotEaseIn = heroMotion.dotEaseIn,
+  startDelay = heroMotion.startDelay,
+  scanDuration = heroMotion.scanDuration,
+  revealDuration = heroMotion.revealDuration,
+  popLift = heroMotion.popLift,
+  popScale = heroMotion.popScale,
+  entryDuration = heroMotion.entryDuration,
+  entryEase = heroMotion.entryEase,
+  entryArc = heroMotion.entryArc,
+  firstDecision = heroMotion.firstDecision,
+  intervalMin = heroMotion.intervalMin,
+  intervalMax = heroMotion.intervalMax,
+  maxDecisions = heroMotion.maxDecisions,
+  tagFadeIn = heroMotion.tagFadeIn,
+  tagEaseIn = heroMotion.tagEaseIn,
+  tagFadeOut = heroMotion.tagFadeOut,
+  tagEaseOut = heroMotion.tagEaseOut,
+  allowDuration = heroMotion.allowDuration,
+  askDuration = heroMotion.askDuration,
+  blockDuration = heroMotion.blockDuration,
+  optimizeDuration = heroMotion.optimizeDuration,
+  blockEase = heroMotion.blockEase,
+  optimizeEase = heroMotion.optimizeEase,
+  labelEase = heroMotion.labelEase,
+  trailLifetime = heroMotion.trailLifetime,
+  counterDelay = heroMotion.counterDelay,
+  actionsPerSecond = heroMotion.actionsPerSecond,
+  waitingSpeed = 1,
+  class: className,
+  ...rest
+} = Astro.props;
+const controls = {
+  agentCount,
+  mobileCount,
+  speed,
+  driftSpeed,
+  dotFadeIn,
+  dotEaseIn,
+  startDelay,
+  scanDuration,
+  revealDuration,
+  popLift,
+  popScale,
+  entryDuration,
+  entryEase,
+  entryArc,
+  firstDecision,
+  intervalMin,
+  intervalMax,
+  maxDecisions,
+  tagFadeIn,
+  tagEaseIn,
+  tagFadeOut,
+  tagEaseOut,
+  allowDuration,
+  askDuration,
+  blockDuration,
+  optimizeDuration,
+  blockEase,
+  optimizeEase,
+  labelEase,
+  trailLifetime,
+  counterDelay,
+  actionsPerSecond,
+};
+const marks = import.meta.glob<string>("../../assets/agents/*.svg", {
+  query: "?url&no-inline",
+  import: "default",
+  eager: true,
+});
+const count = Math.max(1, Math.min(64, Math.round(agentCount)));
+---
+
+{render && (
+  <div
+    class:list={["hero-agents_wrap", className]}
+    data-hero-agents={JSON.stringify(controls)}
+    data-animate-in-designer={animateInDesigner ? "true" : undefined}
+    {...rest}
+  >
+    <div class="hero-agents_scene" data-scene>
+      <canvas
+        class="hero-agents_trails"
+        data-trails
+        aria-hidden="true"
+      ></canvas>
+      {Array.from({ length: count }, (_, i) => {
+        const agent = agents[i % agents.length];
+        return (
+          <div class="hero-agents_item" data-agent>
+            <button
+              class="hero-agents_target"
+              type="button"
+              data-inspect
+              aria-label={agent.name}
+              tabindex="-1"
+            >
+              <img
+                class="hero-agents_logo"
+                src={marks[`../../assets/agents/${agent.icon}.svg`]}
+                alt=""
+                width="22"
+                height="22"
+                draggable="false"
+              />
+            </button>
+            <div class="hero-agents_note" data-note aria-hidden="true" hidden>
+              <span class="hero-agents_previous" data-previous hidden></span>
+              <span class="hero-agents_command" data-command></span>
+              <span class="hero-agents_badge" data-verdict></span>
+            </div>
+          </div>
+        );
+      })}
+      <div class="hero-agents_info" data-info role="tooltip" hidden
+        style={`--_waiting-speed: ${Math.max(0.1, waitingSpeed * speed)}`}>
+        <div class="hero-agents_identity">
+          <img alt="" width="30" height="30" data-icon />
+          <div>
+            <strong data-name></strong>
+            <div class="hero-agents_status">
+              <span data-status></span>
+              <span class="hero-agents_idle">Idle</span>
+            </div>
+          </div>
+        </div>
+        <dl>
+          <dt>Action</dt>
+          <dd>
+            <span data-action></span>
+            <span class="hero-agents_dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          </dd>
+          <dt>Category</dt>
+          <dd data-category></dd>
+          <dt>Policy</dt>
+          <dd data-policy></dd>
+        </dl>
+        <div class="hero-agents_outcomes">
+          {["Allow", "Ask", "Block", "Optimize"].map((label, index) => (
+            <span class="hero-agents_badge" data-outcome={label.toLowerCase()} style={`--_index: ${index}`}>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="hero-agents_stats" data-stats>
+      <div class="hero-agents_total" aria-hidden="true">
+        <span>Actions decided</span>
+        <div>
+          <strong data-total>0</strong>
+          <span>0 skipped</span>
+        </div>
+      </div>
+      <span class="sr-only">
+        Illustrative agent decisions. Focus an agent and use the arrow keys to
+        explore.
+      </span>
+      <div class="hero-agents_help">
+        <span>Hover an agent to see what it's doing</span>
+        <button
+          type="button"
+          class="hero-agents_pause"
+          data-pause
+          aria-label="Pause animation"
+          hidden
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2h3v12H4zM10 2h3v12h-3z" />
+            <path d="M4 2v12l10-6z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+<style is:global>
+  @layer components {
+    .hero-agents_wrap {
+      --_tile: clamp(1.25rem, 1.6vw, 1.5rem);
+      --_mono: var(--primary-medium) var(--mono-size) / 1.2 var(--mono-family);
+      --_allow: #cff3dd;
+      --_allow-text: #0e5a35;
+      --_ask: var(--light-300);
+      --_block: var(--brand-text);
+      --_optimize: var(--brand-500);
+      --_density: desktop;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      /* Let the field shrink with the hero and keep the gradient below the CTA. */
+      align-self: stretch;
+      margin-inline: calc(-1 * var(--_home-inset, 0rem));
+      padding-inline: var(--_home-inset, 0rem);
+      height: var(--hero-field-height);
+      min-height: 11rem;
+      background: var(--_hero-gradient, transparent);
+      color: var(--brand-text);
+
+      & [hidden] {
+        display: none;
+      }
+      & [data-kind="allow"],
+      & [data-kind="approved"] {
+        --_fill: var(--_allow);
+        --_ink: var(--_allow-text);
+      }
+      & [data-kind="ask"],
+      & [data-kind="shadow"] {
+        --_fill: var(--_ask);
+        --_ink: var(--brand-text);
+      }
+      & [data-kind="block"] {
+        --_fill: var(--_block);
+        --_ink: var(--light-100);
+      }
+      & [data-kind="optimize"],
+      & [data-kind="sanctioned"] {
+        --_fill: var(--_optimize);
+        --_ink: var(--brand-text);
+      }
+      @media (width < 64rem) {
+        --_density: tablet;
+      }
+      @media (width < 48rem) {
+        --_density: phone;
+      }
+    }
+    .hero-agents_scene {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      place-items: center;
+      flex: 1;
+      pointer-events: none;
+      @media (scripting: enabled) {
+        &:not([data-ready]) {
+          visibility: hidden;
+        }
+      }
+      &:not([data-mounted]) {
+        & .hero-agents_item:nth-of-type(even) {
+          translate: 0 var(--space-2);
+        }
+        @media (width < 48rem) {
+          grid-template-columns: repeat(4, 1fr);
+          & .hero-agents_item:nth-of-type(n + 13) {
+            display: none;
+          }
+        }
+      }
+      &[data-mounted] {
+        position: absolute;
+        inset: 0;
+        display: block;
+        & .hero-agents_item {
+          position: absolute;
+          inset: 0 auto auto 0;
+          width: 0;
+          height: 0;
+          will-change: transform;
+        }
+        & .hero-agents_target {
+          position: absolute;
+          translate: -50% -50%;
+          pointer-events: auto;
+        }
+      }
+    }
+    .hero-agents_trails {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-agents_target {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-round);
+      outline-offset: 0;
+    }
+    .hero-agents_logo {
+      width: var(--_tile);
+      height: var(--_tile);
+      padding: calc(var(--_tile) * 0.17);
+      border-radius: 24%;
+      background: var(--light-100);
+      box-shadow: 0 0 0 var(--border-width) var(--border);
+      object-fit: contain;
+      transition: scale var(--hover-duration) var(--hover-ease);
+    }
+    .hero-agents_item {
+      &:is([data-phase="shadow"], [data-phase="found"]) .hero-agents_target::before {
+        content: "";
+        position: absolute;
+        width: var(--mono-size);
+        height: var(--mono-size);
+        background: var(--brand-text);
+        border-radius: var(--radius-round);
+        opacity: calc(0.28 * var(--_dot-opacity, 1) * (1 - var(--_reveal, 0)));
+      }
+      &:is([data-phase="shadow"], [data-phase="found"]) .hero-agents_logo {
+        opacity: var(--_reveal, 0);
+        transform: scale(var(--_pop, 0.5));
+      }
+      &[data-active] {
+        z-index: 2;
+      }
+      &[data-selected] {
+        z-index: 3;
+        & .hero-agents_logo {
+          scale: 1.25;
+          outline: var(--border-width) solid var(--light-100);
+          outline-offset: var(--border-width);
+        }
+      }
+    }
+    .hero-agents_note {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: max-content;
+      max-width: var(--note-width);
+      font: var(--_mono);
+      &.identity {
+        max-width: var(--identity-width);
+        background: var(--light-100);
+        padding: 0.25rem;
+        border-radius: var(--radius-small);
+        & .hero-agents_command {
+          font-family: var(--primary-family);
+          padding-block: 0;
+        }
+      }
+    }
+    .hero-agents_command,
+    .hero-agents_previous,
+    .hero-agents_badge {
+      border-radius: 0.25rem;
+      white-space: nowrap;
+      background: var(--light-100);
+    }
+    .hero-agents_command,
+    .hero-agents_previous {
+      padding: 0.3125rem var(--space-1);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-agents_previous {
+      position: absolute;
+      max-width: 100%;
+      top: calc(-100% - var(--space-1));
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .hero-agents_badge {
+      font: var(--_mono);
+      font-size: 0.65625rem;
+      text-transform: uppercase;
+      padding: 0.25rem 0.375rem;
+      background: var(--_fill, transparent);
+      color: var(--_ink, var(--home-text-medium));
+    }
+    .hero-agents_info {
+      position: absolute;
+      z-index: 4;
+      width: min(100%, 21.25rem);
+      background: var(--light-100);
+      border-radius: var(--radius-main);
+      padding: var(--space-3);
+      font: var(--_mono);
+      box-shadow: 0 var(--space-1) var(--space-5) var(--border);
+      & dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--space-1);
+        border-top: var(--border-width) solid var(--border);
+        padding-top: var(--space-2);
+        margin-block: var(--space-2) var(--space-3);
+      }
+      & dd {
+        text-align: end;
+        overflow-wrap: anywhere;
+      }
+      & dt,
+      & .hero-agents_status {
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        color: var(--home-text-medium);
+      }
+    }
+    .hero-agents_status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem var(--space-2);
+    }
+    .hero-agents_idle,
+    .hero-agents_dots {
+      display: none;
+    }
+    .hero-agents_info[data-waiting] {
+      --_sweep: calc(2.4s / var(--_waiting-speed));
+      --_bar-delay: calc(0.12s / var(--_waiting-speed));
+      --_wave: calc(1.05s / var(--_waiting-speed));
+      --_ping: calc(1.6s / var(--_waiting-speed));
+      --_cycle: calc(3.2s / var(--_waiting-speed));
+      --_step: calc(0.45s / var(--_waiting-speed));
+      --_wait-tone: #8a897f;
+      & .hero-agents_idle {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        &::before, &::after {
+          content: "";
+          width: 0.375rem;
+          aspect-ratio: 1;
+          border-radius: var(--radius-round);
+          background: var(--_wait-tone);
+        }
+        &::after {
+          position: absolute;
+          background: none;
+          border: var(--border-width) solid var(--_wait-tone);
+        }
+      }
+      & dl {
+        grid-auto-rows: minmax(1.2em, auto);
+        align-items: center;
+      }
+      & dd:first-of-type {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        gap: 0.25rem;
+      }
+      & [data-action] {
+        color: var(--home-text-medium);
+      }
+      & .hero-agents_dots {
+        display: flex;
+        gap: 0.125rem;
+        & > span {
+          width: 0.1875rem;
+          aspect-ratio: 1;
+          border-radius: var(--radius-round);
+          background: var(--home-text-medium);
+        }
+      }
+      & :is([data-category], [data-policy]) {
+        justify-self: end;
+        width: min(100%, 4.5rem);
+        height: 0.5rem;
+        border-radius: var(--radius-round);
+        overflow: clip;
+        background: var(--home-surface);
+        color: transparent;
+      }
+      & [data-policy] {
+        width: min(100%, 6.5rem);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-agents_info[data-waiting][data-playing] {
+        --_base: #eeece5;
+        --_shine: #d9d6cb;
+        & .hero-agents_idle::after {
+          animation: agent-ping var(--_ping) linear infinite;
+        }
+        & :is([data-action], [data-category], [data-policy]) {
+          background: linear-gradient(90deg, var(--_base) 33%, var(--_shine) 50%, var(--_base) 67%) 100% 0 / 300% 100%;
+          animation: agent-shimmer var(--_sweep) linear infinite;
+        }
+        & [data-action] {
+          --_base: #a3a197;
+          --_shine: var(--dark-900);
+          background-clip: text;
+          color: transparent;
+        }
+        & [data-category] {
+          animation-delay: var(--_bar-delay);
+        }
+        & [data-policy] {
+          animation-delay: calc(2 * var(--_bar-delay));
+        }
+        & .hero-agents_dots span {
+          opacity: 0.45;
+          animation: agent-dot var(--_wave) ease-in-out infinite;
+          &:nth-child(2) { animation-delay: calc(var(--_wave) / 8); }
+          &:nth-child(3) { animation-delay: calc(var(--_wave) / 4); }
+        }
+        & .hero-agents_outcomes .hero-agents_badge {
+          color: var(--_wait-tone);
+          box-shadow: inset 0 0 0 var(--border-width) #d9d7ce;
+          animation: agent-ready var(--_cycle) linear infinite;
+          animation-delay: calc((var(--_index) - 0.5) * var(--_step));
+        }
+      }
+    }
+    @keyframes agent-shimmer {
+      0% { background-position: 100% 0; }
+      66.67%, 100% { background-position: 0 0; }
+    }
+    @keyframes agent-dot {
+      25% { translate: 0 -0.15625rem; opacity: 1; }
+      50%, 100% { translate: 0 0; opacity: 0.45; }
+    }
+    @keyframes agent-ping {
+      from { scale: 1; opacity: 0.55; }
+      to { scale: 3; opacity: 0; }
+    }
+    @keyframes agent-ready {
+      15.5% {
+        color: var(--dark-900);
+        background-color: var(--light-200);
+        box-shadow: inset 0 0 0 var(--border-width) var(--_wait-tone);
+      }
+      31%, 100% {
+        color: var(--_wait-tone);
+        background-color: transparent;
+        box-shadow: inset 0 0 0 var(--border-width) #d9d7ce;
+      }
+    }
+    .hero-agents_identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      & img {
+        width: 1.875rem;
+        height: 1.875rem;
+        object-fit: contain;
+      }
+      & strong {
+        display: block;
+        font: var(--primary-medium) var(--label-main) / var(--line-height-large)
+          var(--primary-family);
+      }
+    }
+    .hero-agents_outcomes {
+      display: flex;
+      justify-content: flex-start;
+      gap: var(--space-1);
+      & .hero-agents_badge {
+        padding-inline: var(--space-1);
+      }
+      & .hero-agents_badge:not([data-kind]) {
+        box-shadow: inset 0 0 0 var(--border-width) var(--border);
+      }
+      @media (width < 30rem) {
+        & .hero-agents_badge {
+          font-size: 0.625rem;
+        }
+      }
+    }
+    .hero-agents_stats {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      font: var(--_mono);
+      color: var(--home-text-inverse-medium);
+    }
+    .hero-agents_total {
+      & > span {
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.6875rem;
+      }
+      & > div {
+        display: flex;
+        gap: var(--space-2);
+        align-items: baseline;
+        color: var(--brand-500);
+        margin-top: var(--space-1);
+      }
+      & strong {
+        color: var(--light-100);
+        font: var(--primary-medium) var(--h3) / var(--line-height-small)
+          var(--primary-family);
+        font-variant-numeric: tabular-nums;
+        min-width: 7ch;
+      }
+    }
+    .hero-agents_help {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      @media (hover: none), (width < 48rem) {
+        & > span {
+          display: none;
+        }
+      }
+    }
+    .hero-agents_pause {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      aspect-ratio: 1;
+      border-radius: var(--radius-round);
+      box-shadow: inset 0 0 0 var(--border-width) currentColor;
+      & svg {
+        width: 0.875rem;
+      }
+      &:hover,
+      &:focus-visible {
+        color: var(--light-100);
+      }
+      &[data-paused] path:first-child,
+      &:not([data-paused]) path:last-child {
+        display: none;
+      }
+    }
+  }
+</style>

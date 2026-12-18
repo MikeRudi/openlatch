@@ -12,6 +12,7 @@ components, styles, or shared content.
 
 Adapted from `C:/Users/miker/OneDrive/Desktop/github repos/mharris-webflow/AGENTS.md`.
 
+- Michael alone publishes to Vercel through Stacki. Keep all work local. Never publish, deploy, or push changes to Vercel, including through a Git push.
 - Michael builds the site in Stacki. Make only the changes he requests and preserve his existing layout, content, component bindings, and animation hooks.
 - Prefer file edits and background tools. Ask before taking over his mouse, keyboard, or foreground app, wait for his go-ahead, and tell him when control is released.
 - Keep this site self-contained. Reference code from other projects is a starting point to copy and adapt, never a live runtime dependency.

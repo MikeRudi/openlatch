@@ -44,6 +44,58 @@ const {
 <script>
   import EmbedSnippet from "@calcom/embed-snippet";
 
+  const calendarLoad = {
+    settleMs: 160,
+    partialHeightMs: 1600,
+    timeoutMs: 8000,
+  };
+
+  function trackCalendarLoad(root: HTMLElement, mount: HTMLElement) {
+    mount.inert = true;
+    let settleTimer: number;
+    const timeout = window.setTimeout(fail, calendarLoad.timeoutMs);
+    const observer = new ResizeObserver(([entry]) => {
+      clearTimeout(settleTimer);
+      const height = entry.contentRect.height;
+      if (height <= 0) return;
+      clearTimeout(timeout);
+      const delay =
+        height + 2 >= root.offsetHeight
+          ? calendarLoad.settleMs
+          : calendarLoad.partialHeightMs;
+      settleTimer = window.setTimeout(() => finish("ready"), delay);
+    });
+
+    function finish(state: "ready" | "error") {
+      clearTimeout(timeout);
+      clearTimeout(settleTimer);
+      observer.disconnect();
+      mount.inert = false;
+      root.dataset.state = state;
+    }
+
+    function fail() {
+      const status = root.querySelector("[data-cal-status]");
+      if (status)
+        status.textContent =
+          "The calendar could not load. Open it directly to choose a time.";
+      finish("error");
+    }
+
+    function onLinkReady() {
+      if (root.dataset.state !== "loading") return;
+      const frame = mount.querySelector("iframe");
+      if (frame) {
+        frame.title = "Book a meeting with the OpenLatch founders";
+        frame.style.backgroundColor = "transparent";
+        frame.style.colorScheme = "light";
+      }
+      observer.observe(mount);
+    }
+
+    return { onLinkReady, fail };
+  }
+
   function initBookingCalendars() {
     const calendars = document.querySelectorAll<HTMLElement>(
       "[data-booking-calendar]",
@@ -83,28 +135,9 @@ const {
         radius: `calc(${token("--radius-main")} + 0.125rem)`,
       };
       if (!initialized) {
-        cal("on", {
-          action: "linkReady",
-          callback: () => {
-            root.dataset.state = "ready";
-            const frame = root.querySelector("iframe");
-            if (frame) {
-              frame.title = "Book a meeting with the OpenLatch founders";
-              frame.style.backgroundColor = "transparent";
-              frame.style.colorScheme = "light";
-            }
-          },
-        });
-        cal("on", {
-          action: "linkFailed",
-          callback: () => {
-            root.dataset.state = "error";
-            const status = root.querySelector("[data-cal-status]");
-            if (status)
-              status.textContent =
-                "The calendar could not load. Open it directly to choose a time.";
-          },
-        });
+        const load = trackCalendarLoad(root, mount);
+        cal("on", { action: "linkReady", callback: load.onLinkReady });
+        cal("on", { action: "linkFailed", callback: load.fail });
         cal("inline", {
           elementOrSelector: mount,
           calLink: root.dataset.calLink!,
@@ -145,21 +178,37 @@ const {
   @layer components {
     .cal-booking_wrap {
       width: var(--calendar-max-width);
+      container-type: inline-size;
       max-width: 100%;
       align-self: flex-start;
       min-width: 0;
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
+      transition:
+        opacity var(--calendar-reveal-duration) var(--calendar-reveal-ease);
     }
     .cal-booking_panel {
       min-width: 0;
-      min-height: var(--calendar-min-height);
+      min-height: clamp(
+        33.375rem,
+        100cqi * 6 / 7 - 15.875rem,
+        var(--calendar-min-height)
+      );
       border-radius: var(--radius-main);
       overflow: clip;
       background-color: transparent;
       color: var(--calendar-text);
       color-scheme: light;
+      @container (width < 48rem) {
+        min-height: calc(var(--calendar-stacked-details-height) + 100cqi * 6 / 7);
+      }
+      @container (width < 18rem) {
+        --calendar-stacked-details-height: 31.1875rem;
+      }
+      @container (40rem <= width < 48rem) {
+        --calendar-stacked-details-height: 27.375rem;
+      }
     }
     .cal-booking_embed {
       width: 100%;
@@ -176,6 +225,16 @@ const {
     }
     .cal-booking_wrap[data-state="ready"] .cal-booking_fallback {
       display: none;
+    }
+    @media (scripting: enabled) {
+      :root:not(.stacki-designer) .cal-booking_wrap[data-state="loading"] {
+        opacity: 0;
+        pointer-events: none;
+        transition: none;
+      }
+      .cal-booking_wrap[data-state="loading"] .cal-booking_fallback {
+        display: none;
+      }
     }
     .cal-booking_wrap[data-state="error"] .cal-booking_embed {
       display: none;
