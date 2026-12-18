@@ -128,9 +128,15 @@ export function createEffects(canvas: HTMLCanvasElement, motion: Motion) {
 
   return {
     resize,
-    paint(actors: Actor[], field: Field) {
+    paint(actors: Actor[], field: Field, playing: boolean) {
       ctx.clearRect(0, 0, field.width, field.height);
-      for (const actor of actors) draw(actor, field);
+      for (const actor of actors) {
+        if (!playing) {
+          const action = actor.decision ?? actor.previous;
+          if (actor.phase === "found" || action?.kind === "block") continue;
+        }
+        draw(actor, field);
+      }
     },
   };
 }

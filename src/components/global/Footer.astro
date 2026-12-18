@@ -29,32 +29,32 @@ const { render = true, showDemo = false, logoDuration = 1.2 } = Astro.props;
         <nav class="footer_nav" aria-label="Footer">
           <ul class="footer_links">
             <li>
-              <a class="footer_link" href="/">
+              <a class="footer_link" href="/" target="_blank" rel="noopener noreferrer">
                 Home
               </a>
             </li>
             <li class="hide">
-              <a class="footer_link" href="https://www.google.com">
+              <a class="footer_link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
                 Product
               </a>
             </li>
             <li class="hide">
-              <a class="footer_link" href="https://www.google.com">
+              <a class="footer_link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
                 Use cases
               </a>
             </li>
             <li class="hide">
-              <a class="footer_link" href="https://www.google.com">
+              <a class="footer_link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">
                 About us
               </a>
             </li>
             <li>
-              <a class="footer_link" href="/meet-us/">
+              <a class="footer_link" href="/meet-us/" target="_blank" rel="noopener noreferrer">
                 Meet us
               </a>
             </li>
             <li class="hide">
-              <a class="footer_link" href="https://www.google.com">
+              <a class="footer_link" href="https://docs.openlatch.ai/" target="_blank" rel="noopener noreferrer">
                 Docs
               </a>
             </li>
@@ -67,7 +67,7 @@ const { render = true, showDemo = false, logoDuration = 1.2 } = Astro.props;
           <h2 class="footer_tagline text-style-h3">
             Their autonomy. <span>Your authority.</span>
           </h2>
-          <Button render={showDemo} href="/meet-us/">
+          <Button render={showDemo} href="/meet-us/" target="_blank" rel="noopener noreferrer">
             Book a demo
           </Button>
         </div>
@@ -77,24 +77,44 @@ const { render = true, showDemo = false, logoDuration = 1.2 } = Astro.props;
               &copy; <span data-footer-year>{new Date().getFullYear()}</span>{" "}
               OpenLatch
             </p>
-            <a class="footer_link" href="https://www.google.com">
+            <a
+              class="footer_link"
+              href="mailto:hello@openlatch.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               hello@openlatch.ai
             </a>
           </div>
           <nav class="footer_legal" aria-label="Legal and social">
             <ul class="footer_links">
               <li>
-                <a class="footer_link" href="https://www.google.com">
+                <a
+                  class="footer_link"
+                  href="https://openlatch.ai/legal/privacy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Privacy
                 </a>
               </li>
               <li>
-                <a class="footer_link" href="https://www.google.com">
+                <a
+                  class="footer_link"
+                  href="https://openlatch.ai/legal/terms/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Legal
                 </a>
               </li>
               <li>
-                <a class="footer_link" href="https://www.linkedin.com/company/openlatch/">
+                <a
+                  class="footer_link"
+                  href="https://www.linkedin.com/company/openlatch/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   LinkedIn
                 </a>
               </li>

@@ -108,7 +108,6 @@ export function initHero(root: HTMLElement, designing: boolean) {
         height: 16,
       });
     });
-    effects.paint(actors, field);
     actors.forEach((actor, i) => {
       placeAgent(views[i], actor, motion);
       if (
@@ -158,6 +157,7 @@ export function initHero(root: HTMLElement, designing: boolean) {
     });
     keepApart(actors, field, selected, dt);
     schedule();
+    effects.paint(actors, field, true);
     paint();
     if (elapsed - lastCount >= motion.counterRefresh) {
       total.textContent = format.format(
@@ -182,6 +182,7 @@ export function initHero(root: HTMLElement, designing: boolean) {
       !staticMode()
     )
       frame = requestAnimationFrame(tick);
+    if (!frame && actors.length) effects.paint(actors, field, false);
     info.toggleAttribute("data-playing", Boolean(frame));
   }
 
