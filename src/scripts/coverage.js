@@ -3,6 +3,7 @@ import { columns } from "./coverage-data.js";
 // Milliseconds. The homepage uses sample decisions, never live agent data.
 const coverageMotion = {
   allowInterval: 1000 / 3.5,
+  singleAgentInterval: 1000,
   allowFade: 1800,
   firstDecision: 1200,
   decisionInterval: [1500, 2300],
@@ -122,6 +123,9 @@ export function initCoverage(root) {
   const get = (selector) => root.querySelector(selector);
   const filters = all("[data-team]");
   const select = get("[data-team-select]");
+  const agentSelect = get("[data-agent-select]");
+  const rows = all("[data-agent]");
+  const singleAgent = matchMedia("(width < 64rem)");
   const compare = get("[data-compare]");
   const playback = get("[data-coverage-play]");
   const statNote = get("[data-stat-note]");
@@ -142,7 +146,9 @@ export function initCoverage(root) {
     .flatMap((cell) => cell.history)
     .sort((a, b) => b.timestamp - a.timestamp);
   const recent = [];
-  const visible = (cell) => !gateway || cell.column.gateway;
+  const visible = (cell) =>
+    (!singleAgent.matches || cell.agent === agentSelect.value) &&
+    (!gateway || cell.column.gateway);
   const matches = (action) =>
     team === "All" ? action.verdict !== "Allow" : action.team === team;
   const latest = () =>
@@ -154,9 +160,7 @@ export function initCoverage(root) {
     const list = inspected ? inspected.history : latest();
     const context = inspected
       ? [inspected.agent, inspected.column.name]
-      : team === "All"
-        ? []
-        : [team];
+      : [singleAgent.matches && agentSelect.value, team !== "All" && team].filter(Boolean);
     const heading = ["Decision record", ...context].join(" · ");
     if (title.textContent !== heading) title.textContent = heading;
     empty.hidden = list.length > 0;
@@ -180,9 +184,10 @@ export function initCoverage(root) {
   }
 
   function navigate(event, cell) {
+    const verticalStep = singleAgent.matches ? 1 : columns.length;
     const arrows = {
-      ArrowUp: -columns.length,
-      ArrowDown: columns.length,
+      ArrowUp: -verticalStep,
+      ArrowDown: verticalStep,
       ArrowLeft: -1,
       ArrowRight: 1,
     };
@@ -321,7 +326,7 @@ export function initCoverage(root) {
     lastTick = now;
     if (elapsed >= nextAllow) {
       if (team === "All" || team === "Engineering") emit(true);
-      nextAllow = elapsed + motion.allowInterval;
+      nextAllow = elapsed + (singleAgent.matches ? motion.singleAgentInterval : motion.allowInterval);
     }
     if (elapsed >= nextDecision) {
       emit(team === "Engineering", true);
@@ -360,12 +365,15 @@ export function initCoverage(root) {
     pinned = null;
     inspect(null);
     select.value = team;
+    for (const row of rows) {
+      row.toggleAttribute("data-selected", row.dataset.agent === agentSelect.value);
+    }
     filters.forEach((button) =>
       button.setAttribute("aria-pressed", String(button.dataset.team === team)),
     );
     compare.setAttribute("aria-pressed", String(gateway));
     root.toggleAttribute("data-gateway", gateway);
-    if (!visible(focusCell)) setFocus(cells[0]);
+    if (!visible(focusCell)) setFocus(cells.find(visible));
     get("[data-stat-label]").textContent = gateway
       ? "Seen by a gateway"
       : "Gaps in coverage";
@@ -394,6 +402,8 @@ export function initCoverage(root) {
       options,
     );
   }
+  agentSelect.addEventListener("change", refresh, options);
+  singleAgent.addEventListener("change", refresh, options);
   select.addEventListener(
     "change",
     () => {
@@ -449,6 +459,7 @@ export function initCoverage(root) {
     paused = true;
     gateway = false;
     team = "All";
+    agentSelect.selectedIndex = 0;
     recent.length = 0;
     elapsed = 0;
     refresh();

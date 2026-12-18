@@ -80,10 +80,12 @@ const record = [
     </div>
     <div
       class="coverage-matrix_viewport"
-      tabindex="0"
       role="region"
-      aria-label="Agent coverage table; scroll horizontally to view all action types"
+      aria-label="Agent coverage"
     >
+      <select class="coverage-matrix_picker" data-agent-select aria-label="Choose an agent">
+        {agents.map((agent) => <option value={agent.name}>{agent.name}</option>)}
+      </select>
       <table class="coverage-matrix_table">
         <caption class="sr-only">
           Illustrative coverage across agents and action types. Use the arrow keys
@@ -101,7 +103,7 @@ const record = [
         </thead>
         <tbody>
           {agents.map((agent, row) => (
-            <tr data-agent={agent.name}>
+            <tr data-agent={agent.name} data-selected={row === 0 || undefined}>
               <th scope="row">
                 <div class="coverage-matrix_agent">
                   <img class="coverage-matrix_tile" src={agent.logo} alt="" width="28" height="28" />
@@ -122,6 +124,8 @@ const record = [
                 const gapLabel = row === Math.floor(agents.length / 2) && (col === 2 || col === 6);
                 return (
                     <td data-unseen={!column.gateway || undefined}>
+                      <span class="coverage-matrix_action">{column.name}</span>
+                      {!column.gateway && <span class="coverage-matrix_unseen">Not seen</span>}
                       {gapLabel && (
                         <span class="coverage-matrix_blind coverage-matrix_label" data-blind>
                           Not seen by a gateway
@@ -250,7 +254,10 @@ const record = [
         visibility: hidden;
       }
     }
-    .coverage-matrix_mobile-filter {
+    .coverage-matrix_mobile-filter,
+    .coverage-matrix_picker,
+    .coverage-matrix_action,
+    .coverage-matrix_unseen {
       display: none;
     }
     .coverage-matrix_viewport {
@@ -547,15 +554,100 @@ const record = [
       text-box: normal;
     }
     .coverage-matrix_wrap {
-      @media (48rem <= width < 64rem) {
-        .coverage-matrix_table thead th {
-          font-size: var(--mono-size);
-        }
-      }
       @media (width < 64rem) {
-        .coverage-matrix_viewport,
-        .coverage-matrix_entries {
-          padding-bottom: var(--space-2);
+        gap: var(--space-5);
+        .coverage-matrix_viewport {
+          --_picker-height: 3.5rem;
+          --_decision-width: 5rem;
+          position: relative;
+          overflow: visible;
+        }
+        .coverage-matrix_picker {
+          display: block;
+          position: absolute;
+          inset: 0 0 auto;
+          z-index: 1;
+          width: 100%;
+          height: var(--_picker-height);
+          font-size: var(--text-main);
+          cursor: pointer;
+          opacity: 0;
+          &:focus-visible + table .coverage-matrix_agent {
+            outline: var(--focus-width) solid var(--text);
+            outline-offset: var(--focus-offset);
+          }
+        }
+        .coverage-matrix_table {
+          display: block;
+          min-width: 0;
+          thead,
+          tbody tr:not([data-selected]) {
+            display: none;
+          }
+          tbody, tr, th:first-child {
+            display: block;
+            width: 100%;
+          }
+          tbody tr > * {
+            border-radius: var(--_row-radius);
+            background: transparent;
+          }
+          tbody td {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) var(--_decision-width);
+            align-items: center;
+            padding-inline: var(--space-3) var(--space-1);
+            &:nth-of-type(odd) {
+              background: var(--light-200);
+            }
+          }
+        }
+        .coverage-matrix_agent {
+          height: var(--_picker-height);
+          padding-inline: var(--space-2) var(--space-3);
+          margin-bottom: var(--space-3);
+          border: var(--border-width) solid var(--light-300);
+          border-radius: var(--_row-radius);
+          & > :nth-child(2) {
+            width: auto;
+            margin-right: auto;
+            font-weight: var(--primary-medium);
+          }
+          &::after {
+            content: "";
+            width: 0.5rem;
+            height: 0.5rem;
+            border: solid currentColor;
+            border-width: 0 var(--focus-width) var(--focus-width) 0;
+            transform: translateY(-25%) rotate(45deg);
+          }
+        }
+        .coverage-matrix_action {
+          display: block;
+          grid-area: 1 / 1;
+          text-align: left;
+          line-height: var(--line-height-large);
+          padding-block: var(--space-1);
+        }
+        .coverage-matrix_cell {
+          grid-area: 1 / 1 / 2 / -1;
+          grid-template-columns: minmax(0, 1fr) var(--_decision-width);
+          height: 100%;
+          min-height: 3rem;
+          & > * {
+            grid-area: 1 / 2;
+          }
+        }
+        &[data-gateway] {
+          .coverage-matrix_blind {
+            display: none;
+          }
+          .coverage-matrix_unseen {
+            display: block;
+            grid-area: 1 / 2;
+            font-size: var(--text-small);
+            color: var(--home-text-medium);
+          }
         }
         .coverage-matrix_summary {
           gap: var(--space-4);
@@ -564,12 +656,38 @@ const record = [
         .coverage-matrix_record-heading > .coverage-matrix_note {
           display: none;
         }
+        .coverage-matrix_entries {
+          --_entry-height: 5.75rem;
+          overflow: clip;
+        }
+        .coverage-matrix_entry {
+          min-width: 0;
+          flex-basis: auto;
+          min-height: var(--_entry-height);
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: var(--space-1);
+          padding: var(--space-2);
+          font-size: var(--mono-size);
+          white-space: normal;
+        }
+        .coverage-matrix_value {
+          overflow-wrap: anywhere;
+          &:nth-child(2) {
+            display: none;
+          }
+          &:nth-child(3) {
+            grid-column: 1 / -1;
+            font-size: 0.8125rem;
+          }
+          &[data-verdict] {
+            grid-area: 1 / 2;
+            justify-self: end;
+          }
+        }
       }
       @media (width < 48rem) {
-        gap: var(--space-5);
         .coverage-matrix_controls {
-          flex-direction: column;
-          align-items: start;
+          gap: var(--space-2);
         }
         .coverage-matrix_filters {
           display: none;
@@ -577,29 +695,15 @@ const record = [
         .coverage-matrix_mobile-filter {
           display: block;
           appearance: auto;
-          border-radius: var(--radius-small);
-          width: 100%;
+          font-size: var(--text-main);
+          flex: 1 1 auto;
         }
-        .coverage-matrix_table {
-          min-width: 74rem;
-          th:first-child {
-            width: 11rem;
-          }
+        .coverage-matrix_mobile-filter,
+        .coverage-matrix_compare {
+          min-height: 2.75rem;
         }
-        .coverage-matrix_agent {
-          display: grid;
-          grid-template-columns: 1.75rem 1fr;
-          gap: 0 var(--space-1);
-          padding: var(--space-1);
-          & > :nth-child(2) {
-            width: auto;
-          }
-          .coverage-matrix_tile {
-            grid-row: span 2;
-          }
-        }
-        .coverage-matrix_status {
-          justify-self: start;
+        .coverage-matrix_compare {
+          flex-grow: 1;
         }
         .coverage-matrix_summary {
           grid-template-columns: minmax(0, 1fr);
